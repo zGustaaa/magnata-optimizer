@@ -843,3 +843,57 @@ main, .topbar, .footer { position: relative; z-index: 1; }
   .mock__crosshair { right: 24px; }
 }
 @media (max-width: 340px) { .mock .toggle { display: none; } }
+
+/* ---------- Marca do topo/rodapé em 3D (mesmo relevo do wordmark do hero) ---------- */
+.brand__text b {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EEF1F6 38%, #C9D0DB 62%, #9EA7B5 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter:
+    drop-shadow(0 1px 0 rgba(139, 255, 60, .5))
+    drop-shadow(0 1px 0 #4A525E)
+    drop-shadow(0 2px 0 #3E4651)
+    drop-shadow(0 3px 0 #2B313A)
+    drop-shadow(0 5px 7px rgba(0, 0, 0, .75));
+  padding-bottom: 2px;
+}
+.brand__text span {
+  text-shadow:
+    0 1px 0 #3F7A1A,
+    0 2px 0 #2B5512,
+    0 4px 6px rgba(0, 0, 0, .7),
+    0 0 12px rgba(139, 255, 60, .45);
+  padding-bottom: 1px;
+}
+.brand__logo {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .10),
+    0 1px 0 #2B313A,
+    0 2px 0 #232830,
+    0 3px 0 #161A20,
+    0 4px 0 #090B0D,
+    0 9px 14px -4px rgba(0, 0, 0, .8),
+    0 0 16px rgba(139, 255, 60, .22);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.brand:hover .brand__logo { transform: translateY(-1px); }
+.brand:hover .brand__text b {
+  filter:
+    drop-shadow(0 1px 0 rgba(139, 255, 60, .7))
+    drop-shadow(0 1px 0 #4A525E)
+    drop-shadow(0 2px 0 #3E4651)
+    drop-shadow(0 3px 0 #2B313A)
+    drop-shadow(0 5px 7px rgba(0, 0, 0, .75))
+    drop-shadow(0 0 10px rgba(139, 255, 60, .35));
+}
+@media (max-width: 420px) {
+  .brand__text b {
+    filter:
+      drop-shadow(0 1px 0 rgba(139, 255, 60, .5))
+      drop-shadow(0 1px 0 #4A525E)
+      drop-shadow(0 2px 0 #3E4651)
+      drop-shadow(0 4px 6px rgba(0, 0, 0, .75));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand:hover .brand__logo { transform: none; }
+}

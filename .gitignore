@@ -1,0 +1,8 @@
+.ghtoken
+dc2.txt
+devflow.txt
+ghlogin.log
+poll*.log
+poll*.py
+pollresult.log
+preview*.png

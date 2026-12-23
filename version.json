@@ -1,7 +1,7 @@
 {
-  "version": "1.1.2",
+  "version": "1.1.3",
   "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "8131d4e9384e7be66f57b6a08cfd4f32b4cb79027c7fb5a99beab47f85c87704",
-  "notes": "v1.1.2: Remove aba FPS da barra lateral, novo icone customizado com wordmark MTA, card Destravar FPS do MTA (fps_limit=0 e vsync=0 com backup/restauracao), previa + seletor de mira integrados dentro do card de previa do HUD, campo de processo oculto no modo Basico, dica recolhida em chip e painel lateral limpo.",
-  "releasedAt": "2026-12-23T08:47:57.775Z"
+  "sha256": "7c260704a0b241cd548bf29a79fdd963a82550641e7e645a48b23b96e15ddac0",
+  "notes": "v1.1.3: Novo icone 3D cristal facetado verde-lima na aba MTA da barra lateral e nova arte 3D dinamica MAGNATA OPTIMIZER na tela inicial (com fade-in leve e versao real no rodape).",
+  "releasedAt": "2026-12-23T08:57:13.117Z"
 }

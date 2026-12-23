@@ -6,3 +6,4 @@ poll*.log
 poll*.py
 pollresult.log
 preview*.png
+preview-*.png

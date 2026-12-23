@@ -1,92 +1,79 @@
-/* Magnata Optimizer — landing page (vanilla JS, opcional) */
 (function () {
   "use strict";
 
-  // Menu mobile
-  var btn = document.querySelector(".menu-btn");
+  // Mobile menu toggle
+  var menuBtn = document.querySelector(".menu-btn");
   var nav = document.getElementById("menu");
-  if (btn && nav) {
-    btn.addEventListener("click", function () {
-      var open = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", String(!open));
-      btn.setAttribute("aria-label", open ? "Abrir menu" : "Fechar menu");
-      nav.classList.toggle("is-open", !open);
+  if (menuBtn && nav) {
+    menuBtn.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
     });
     nav.addEventListener("click", function (e) {
-      if (e.target.closest("a")) {
-        btn.setAttribute("aria-expanded", "false");
-        btn.setAttribute("aria-label", "Abrir menu");
+      if (e.target && e.target.tagName === "A") {
         nav.classList.remove("is-open");
-      }
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.classList.contains("is-open")) {
-        nav.classList.remove("is-open");
-        btn.setAttribute("aria-expanded", "false");
-        btn.focus();
+        menuBtn.setAttribute("aria-expanded", "false");
       }
     });
   }
 
-  // Borda da barra superior ao rolar
-  var topbar = document.querySelector(".topbar");
-  if (topbar) {
-    var onScroll = function () { topbar.classList.toggle("is-scrolled", window.scrollY > 8); };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+  // Copy Discord username buttons
+  var copyStatus = document.getElementById("copy-status");
+  var copyButtons = document.querySelectorAll(".copy-btn[data-copy]");
+  for (var i = 0; i < copyButtons.length; i++) {
+    (function (btn) {
+      var timer = 0;
+      btn.addEventListener("click", function () {
+        var text = btn.getAttribute("data-copy") || "";
+        var label = btn.querySelector("span");
+        var done = function () {
+          btn.classList.add("is-copied");
+          if (label) label.textContent = "Copiado!";
+          if (copyStatus) copyStatus.textContent = "Usuário " + text + " copiado.";
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            btn.classList.remove("is-copied");
+            if (label) label.textContent = "Copiar";
+          }, 2200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, done);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (_) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    })(copyButtons[i]);
   }
 
-  // Copiar usuário do Discord
-  var status = document.getElementById("copy-status");
-  function fallbackCopy(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }
-  function done(b, ok, text) {
-    var label = b.querySelector("span");
-    if (ok) {
-      b.classList.add("is-copied");
-      if (label) label.textContent = "Copiado!";
-      if (status) status.textContent = "Usuário " + text + " copiado.";
-      setTimeout(function () {
-        b.classList.remove("is-copied");
-        if (label) label.textContent = "Copiar";
-      }, 1800);
-    } else if (status) {
-      status.textContent = "Não deu pra copiar. Selecione o nome e copie manualmente.";
-    }
-  }
-  var buttons = document.querySelectorAll(".copy-btn[data-copy]");
-  for (var i = 0; i < buttons.length; i++) {
-    buttons[i].addEventListener("click", function () {
-      var b = this;
-      var text = b.getAttribute("data-copy");
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(
-          function () { done(b, true, text); },
-          function () { done(b, fallbackCopy(text), text); }
-        );
-      } else {
-        done(b, fallbackCopy(text), text);
+  // Scroll-reveal (GTA poster sections)
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && reveals.length) {
+    var io = new IntersectionObserver(function (entries) {
+      for (var j = 0; j < entries.length; j++) {
+        if (entries[j].isIntersecting) {
+          entries[j].target.classList.add("is-visible");
+          io.unobserve(entries[j].target);
+        }
       }
-    });
+    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+    for (var k = 0; k < reveals.length; k++) io.observe(reveals[k]);
+  } else {
+    for (var m = 0; m < reveals.length; m++) reveals[m].classList.add("is-visible");
   }
 
-  // Efeitos 3D (opcionais; desligados com "reduzir movimento")
+  // 3D tilt on desktop pointer devices
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var finePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
   if (!reduceMotion && finePointer) {
-    // Inclinação 3D dos cards de recursos
-    var cards = document.querySelectorAll(".features .card");
+    var cards = document.querySelectorAll(".card");
     for (var c = 0; c < cards.length; c++) {
       (function (card) {
         var raf = 0, px = 0, py = 0;
@@ -97,10 +84,8 @@
           if (raf) return;
           raf = requestAnimationFrame(function () {
             raf = 0;
-            card.style.setProperty("--ry", ((px - 0.5) * 12).toFixed(2) + "deg");
-            card.style.setProperty("--rx", ((0.5 - py) * 12).toFixed(2) + "deg");
-            card.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
-            card.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+            card.style.setProperty("--ry", ((px - 0.5) * 10).toFixed(2) + "deg");
+            card.style.setProperty("--rx", ((0.5 - py) * 10).toFixed(2) + "deg");
           });
         });
         card.addEventListener("pointerleave", function () {
@@ -111,9 +96,7 @@
       })(cards[c]);
     }
 
-    // Parallax do mouse no mockup do hero
-    var mock = document.querySelector(".mock");
-    var scene = mock && mock.querySelector(".mock__scene");
+    var scene = document.querySelector(".mock__scene");
     var hero = document.querySelector(".hero");
     if (scene && hero) {
       var mraf = 0, mx = 0, my = 0;

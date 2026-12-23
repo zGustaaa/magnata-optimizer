@@ -1,6 +1,7 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "50ba6f05c2bcf80414831a4731874df8521f350eabb0455eed76fe8b1c74ade7",
-  "notes": "Auto-update automatico, ajuste seguro de graficos do MTA:SA 1.6, placa de video dedicada para o MTA e Teste de FPS Antes/Depois (60 s)."
+  "sha256": "7dc6b52545127d8df2ee477b6271ccb52a0f74bf0050cecb31df98080c0c6377",
+  "notes": "v1.1.1: Redesign profissional das abas Mira na Tela, HUD na Tela e Otimizador do PC (fluxo guiado em 3 passos, PT-BR limpo) + bloqueio automatico em tempo real quando a licenca expira ou e revogada.",
+  "releasedAt": "2026-12-23T08:22:08.666Z"
 }

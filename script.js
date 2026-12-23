@@ -117,4 +117,23 @@
       });
     }
   }
+
+  // Crosshair color swatch picker (#miras + hero mini-card)
+  var mirasGrid = document.getElementById("miras-grid");
+  var heroMiras = document.querySelector(".mock__miras");
+  var swatches = document.querySelectorAll(".swatch[data-color]");
+  for (var s = 0; s < swatches.length; s++) {
+    (function (sw) {
+      sw.addEventListener("click", function () {
+        var col = sw.getAttribute("data-color") || "#8BFF3C";
+        if (mirasGrid) mirasGrid.style.setProperty("--mira-color", col);
+        if (heroMiras) heroMiras.style.setProperty("--mira-color", col);
+        for (var u = 0; u < swatches.length; u++) {
+          var active = swatches[u] === sw;
+          swatches[u].classList.toggle("is-active", active);
+          swatches[u].setAttribute("aria-pressed", active ? "true" : "false");
+        }
+      });
+    })(swatches[s]);
+  }
 })();

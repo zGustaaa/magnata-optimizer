@@ -767,7 +767,7 @@
           <div class="buy__copy">
             <p class="eyebrow">Licença · Missão de inauguração</p>
             <h2 id="comprar-title">Comprar a key</h2>
-            <p>Pra usar o Magnata Optimizer você precisa de uma key de licença. Pra comprar, é só adicionar um de nós no Discord que você recebe o nosso <strong>Discord oficial</strong>.</p>
+            <p>Pra usar o Magnata Optimizer você precisa de uma key de licença. Pague no Pix pelo QR code aqui embaixo e mande o comprovante no Discord, ou adicione um de nós no Discord que você recebe o nosso <strong>Discord oficial</strong>.</p>
 
             <!-- GTA Money Counter HUD Price Display -->
             <div class="price">
@@ -807,11 +807,37 @@
               </button>
             </div>
 
-            <p class="buy__foot">Depois de adicionar, você recebe o nosso Discord oficial pra fechar a compra da key.</p>
+            <p class="buy__foot">Depois de adicionar, você recebe o nosso Discord oficial pra fechar a compra da key. Se já pagou no Pix, manda o comprovante pro <strong>gustamalandrex</strong>.</p>
             <p class="sr-only" role="status" aria-live="polite" id="copy-status"></p>
           </div>
         </div>
       </div>
+
+        <!-- PIX: QR estático de R$ 16,99. A key Pix é o CPF do Gusta (vai dentro do código, é o esperado pra receber Pix).
+             Nome do recebedor e cidade ficam dentro do código copia e cola. Pra trocar "MAGNATA OPTIMIZER" ou "SAO PAULO",
+             é preciso gerar o código de novo (com o CRC certo) e gerar o QR de novo — não basta editar o texto da página. -->
+        <div class="pix reveal" id="pix">
+          <div class="pix__qr">
+            <img src="assets/pix-qr.png" width="588" height="588" alt="QR code Pix de R$ 16,99 do Magnata Optimizer">
+            <p class="pix__amount">Pix <strong>R$ 16,99</strong></p>
+          </div>
+          <div class="pix__info">
+            <p class="eyebrow">Pagamento via Pix</p>
+            <h3 class="pix__title">Pague no Pix e receba sua key</h3>
+            <ol class="pix__steps">
+              <li><span>1</span><p>Pague os <strong>R$ 16,99</strong> no Pix (escaneie o QR ou use o copia e cola).</p></li>
+              <li><span>2</span><p>Mande o comprovante no Discord pro <strong>gustamalandrex</strong>.</p></li>
+              <li><span>3</span><p>Receba sua key e ative no app.</p></li>
+            </ol>
+            <p class="pix__ref">Foi indicado por um amigo? Você paga <strong>R$ 14,99</strong> — o desconto é combinado no Discord.</p>
+            <label class="pix__label" for="pix-code">Pix copia e cola</label>
+            <div class="pix__copy">
+              <input class="pix__code" id="pix-code" type="text" readonly spellcheck="false" value="00020126330014br.gov.bcb.pix011120271291702520400005303986540516.995802BR5917MAGNATA OPTIMIZER6009SAO PAULO62070503***630414FF" aria-label="Código Pix copia e cola">
+              <button class="btn btn--primary pix__btn" type="button" id="pix-copy">Copiar código Pix</button>
+            </div>
+            <p class="pix__msg" id="pix-msg" role="status" aria-live="polite"></p>
+          </div>
+        </div>
     </section>
     <!-- INDIQUE E GANHE -->
     <section class="section section--ref" id="indique" aria-labelledby="indique-title">
@@ -892,6 +918,7 @@
   </footer>
 
   <script src="script.js" defer></script>
+  <script src="pix.js" defer></script>
   <script src="reviews.js" defer></script>
   <script src="referral.js" defer></script>
 </body>

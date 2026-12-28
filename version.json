@@ -1,7 +1,7 @@
 {
-  "version": "1.1.9",
+  "version": "1.2.0",
   "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "fb62b4f0478a7f905ef4e9c68b645bef88278e2f0b2c530a62e9270dd22bc317",
-  "notes": "Novo: configurar a placa de vídeo pro máximo desempenho num clique (aba MTA), usando os ajustes do próprio driver, com cópia de segurança e opção de desfazer.",
-  "releasedAt": "2026-12-28T07:42:09.960823Z"
+  "sha256": "2e8399404db39e097d7236ab6e4d6795cf749ae95bffd3f2e35767cf397be91d",
+  "notes": "Novo: Limpeza Completa (Segura) na aba Limpeza. Além dos arquivos temporários, agora limpa a Lixeira, arquivos de atualizações do Windows, miniaturas e ícones, cache de fontes, relatórios de erro, caches de jogos e da placa de vídeo, cache dos navegadores e registros antigos. Depois de varrer, mostra o que será removido por categoria e pede confirmação. Histórico, cookies e senhas salvas dos navegadores não são apagados.",
+  "releasedAt": "2026-12-28T07:49:31.860925Z"
 }

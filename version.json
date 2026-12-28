@@ -1,7 +1,7 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "97a41bc7d8613cf254f042a82b662f6d45fda142a1fd61fca1e8580babf55ba8",
-  "notes": "Novo: 'Prioridade automática do MTA' na aba MTA. Você pode ligar com o jogo fechado; quando o MTA ou o GTA abrir, o jogo recebe prioridade no processador e usa os núcleos certos sozinho, inclusive se você fechar e abrir de novo. Se o jogo já estiver aberto ao ligar, aplica na hora. Desligue quando quiser. Funciona mesmo sem o modo 'Manter meus ajustes sempre ativos', só com licença válida, e é desligada quando a licença termina.",
-  "releasedAt": "2026-12-28T09:39:15.210648Z"
+  "sha256": "827c93460d9bf1f96d26eba1f4af7ba0c17a564a2f94604f1c2a9ae0d5790e03",
+  "notes": "Novo: 'Resolução do MTA:SA 1.6' na aba MTA. Escolha 'Igual ao monitor' ou uma resolução menor para ganhar FPS (ótimo para PC fraco) e clique em 'Aplicar resolução', com o jogo fechado. A resolução atual aparece na tela e 'Voltar resolução original' desfaz, com cópia de segurança guardada antes. O perfil recomendado da placa de vídeo agora é ligado sozinho, uma vez, quando o programa abre com licença válida e como administrador. Tudo é salvo antes, pode ser desfeito, e se você desfizer na mão ele não volta a ligar sozinho. Quando a licença termina, a placa volta ao estado original.",
+  "releasedAt": "2026-12-28T09:53:51.983873Z"
 }

@@ -1,7 +1,7 @@
 {
-  "version": "1.7.0",
+  "version": "1.8.0",
   "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "999b4b01ac30b11629cb5fe86695e01c3375722a10d4f4b9b36b2b0a0c97eccb",
-  "notes": "Novo HUD na tela: uma barra fininha no topo, com fundo transparente, mostrando numa linha só o FPS do jogo, o uso do processador (CPU), o uso da placa de vídeo (GPU), o tempo de cada quadro (ms) e o relógio, cada rótulo com sua cor. Os números são lidos do próprio PC e atualizados uma vez por segundo; quando algo não pode ser lido, aparece \"Indisponível\". A barra deixa os cliques passarem e fica sempre por cima. Para ela aparecer em tela cheia, use o botão \"Tela cheia sem bordas no MTA\" na aba HUD, com o jogo fechado: ele muda só a opção de tela do próprio MTA, guarda cópia de segurança antes e confere depois. \"Voltar ao normal\" devolve o modo de tela que você tinha antes.",
-  "releasedAt": "2026-12-28T10:06:28.817050Z"
+  "sha256": "df323fd93fee5a02d7521ffc9948d842d3530aa972797bb86d7cc16f33b7a0bc",
+  "notes": "O cartão \"Modo PC Fraco\" saiu do Painel e agora fica na aba Memória RAM, logo acima da limpeza automática de memória. Ele continua igual: um clique ativa os ajustes para deixar o PC e o MTA mais leves, e \"Desfazer Modo PC Fraco\" volta só o que esse modo mudou. O resto do Painel continua como estava.",
+  "releasedAt": "2026-12-28T17:08:50.136830Z"
 }

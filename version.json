@@ -1,7 +1,7 @@
 {
-  "version": "1.8.0",
+  "version": "1.9.0",
   "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "df323fd93fee5a02d7521ffc9948d842d3530aa972797bb86d7cc16f33b7a0bc",
-  "notes": "O cartão \"Modo PC Fraco\" saiu do Painel e agora fica na aba Memória RAM, logo acima da limpeza automática de memória. Ele continua igual: um clique ativa os ajustes para deixar o PC e o MTA mais leves, e \"Desfazer Modo PC Fraco\" volta só o que esse modo mudou. O resto do Painel continua como estava.",
-  "releasedAt": "2026-12-28T17:08:50.136830Z"
+  "sha256": "a4d290e62c8fb526eb7fd052d89ae0f6a0e9ad2fd94d6c523c1ce5682d7b992f",
+  "notes": "A limpeza completa e segura agora também encontra os arquivos grandes que sobram no PC: a versão anterior do Windows, os restos de instalação do Windows, os instaladores antigos da placa de vídeo, o histórico antigo do antivírus e os registros antigos de instalação. Também entram os componentes antigos de atualização do Windows, marcados como EXPERIMENTAL porque pode levar alguns minutos e não dá para desfazer. Como antes, primeiro aparece a lista do que será removido com o tamanho real de cada item, e nada é apagado sem a sua confirmação. O espaço liberado depende do estado de cada PC.",
+  "releasedAt": "2026-12-28T17:14:18.377893Z"
 }

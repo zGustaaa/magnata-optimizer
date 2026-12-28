@@ -34,6 +34,7 @@
         <a href="#miras">Miras</a>
         <a href="#como-funciona">Como funciona</a>
         <a href="#depoimentos">Depoimentos</a>
+        <a href="#indique">Indique e ganhe</a>
         <a href="#download">Download</a>
         <a href="#comprar">Comprar key</a>
       </nav>
@@ -812,6 +813,61 @@
         </div>
       </div>
     </section>
+    <!-- INDIQUE E GANHE -->
+    <section class="section section--ref" id="indique" aria-labelledby="indique-title">
+      <div class="container">
+        <div class="section__head section__head--center reveal">
+          <p class="eyebrow">Programa de indicação</p>
+          <h2 id="indique-title">Indique e ganhe</h2>
+          <p class="section__sub">Indique um amigo: ele paga <strong>R$ 14,99</strong> na primeira compra (R$ 2 a menos) e você ganha <strong>7 dias grátis</strong> na sua licença quando ele comprar.</p>
+        </div>
+
+        <ol class="ref-steps">
+          <li class="ref-step reveal">
+            <span class="ref-step__num">1</span>
+            <h3>Pegue seu código</h3>
+            <p>Digite sua key na caixa <a href="#minhas-indicacoes">Minhas indicações</a> aqui embaixo e copie seu código de indicação.</p>
+          </li>
+          <li class="ref-step reveal">
+            <span class="ref-step__num">2</span>
+            <h3>Mande pro amigo</h3>
+            <p>Passe seu código pro amigo que quer deixar o PC liso pro MTA e pros outros jogos.</p>
+          </li>
+          <li class="ref-step reveal">
+            <span class="ref-step__num">3</span>
+            <h3>Ele fala o código na compra</h3>
+            <p>Na hora de comprar pelo Discord (<strong>gustamalandrex</strong> ou <strong>silva666157</strong>), seu amigo fala o seu código e paga R$ 14,99.</p>
+          </li>
+          <li class="ref-step reveal">
+            <span class="ref-step__num">4</span>
+            <h3>Você ganha 7 dias</h3>
+            <p>Quando a key do seu amigo é criada, os 7 dias grátis entram na sua licença. Cada amigo que comprar vale mais 7 dias.</p>
+          </li>
+        </ol>
+
+        <form class="depo-form ref-form reveal" id="ref-form" novalidate>
+          <h3 class="depo-form__title" id="minhas-indicacoes">Minhas indicações</h3>
+          <p class="depo-form__sub">Digite sua key de licença (ou seu código de indicação) pra ver seu código e quantos dias você já ganhou.</p>
+          <label class="depo-form__label" for="ref-input">Sua key ou código de indicação</label>
+          <input class="depo-form__input" id="ref-input" name="q" type="text" maxlength="128" autocomplete="off" spellcheck="false" placeholder="Ex: MAGNATA-XXXX-XXXX-XXXX" required>
+          <button class="btn btn--primary depo-form__send" type="submit" id="ref-send">Ver minhas indicações</button>
+          <p class="depo-form__msg" id="ref-msg" role="status" aria-live="polite"></p>
+
+          <div class="ref-result" id="ref-result" hidden>
+            <p class="ref-result__label">Seu código pra compartilhar</p>
+            <div class="ref-result__code-row">
+              <span class="ref-result__code" id="ref-code">—</span>
+              <button class="btn btn--primary btn--sm" type="button" id="ref-copy">Copiar código</button>
+            </div>
+            <div class="ref-result__stats">
+              <div class="ref-stat"><b id="ref-count">0</b><span>Amigos indicados</span></div>
+              <div class="ref-stat"><b id="ref-days">0</b><span>Dias grátis ganhos</span></div>
+            </div>
+            <p class="ref-result__note" id="ref-note"></p>
+          </div>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -826,6 +882,7 @@
         <a href="#recursos-novos">Novidades</a>
         <a href="#miras">Miras</a>
         <a href="#depoimentos">Depoimentos</a>
+        <a href="#indique">Indique e ganhe</a>
         <a href="#download">Download</a>
         <a href="#comprar">Comprar key</a>
       </nav>
@@ -836,5 +893,6 @@
 
   <script src="script.js" defer></script>
   <script src="reviews.js" defer></script>
+  <script src="referral.js" defer></script>
 </body>
 </html>

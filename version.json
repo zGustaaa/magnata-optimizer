@@ -1,7 +1,7 @@
 {
-  "version": "1.1.3",
+  "version": "1.1.4",
   "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "7c260704a0b241cd548bf29a79fdd963a82550641e7e645a48b23b96e15ddac0",
-  "notes": "v1.1.3: Novo icone 3D cristal facetado verde-lima na aba MTA da barra lateral e nova arte 3D dinamica MAGNATA OPTIMIZER na tela inicial (com fade-in leve e versao real no rodape).",
-  "releasedAt": "2026-12-23T08:57:13.117Z"
+  "sha256": "28bcd28a5722dc9a379936ab2617954d433dc0d0fdf7622faaf00609619ffd7a",
+  "notes": "v1.1.4: Remove seletor e previa de mira duplicados da aba HUD (mantendo a aba dedicada Mira na Tela intacta).",
+  "releasedAt": "2026-12-28T05:21:34.637Z"
 }

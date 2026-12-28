@@ -27,26 +27,32 @@
         <img class="brand__logo" src="assets/logo-256.png" alt="" width="40" height="40">
         <span class="brand__text"><b>MAGNATA</b><span>OPTIMIZER</span></span>
       </a>
-      <nav class="nav" id="menu" aria-label="Menu principal">
-        <a href="#mta-e-pc">MTA &amp; PC</a>
-        <a href="#recursos">Recursos</a>
-        <a href="#recursos-novos">Novidades</a>
-        <a href="#miras">Miras</a>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#depoimentos">Depoimentos</a>
-        <a href="#indique">Indique e ganhe</a>
-        <a href="#download">Download</a>
-        <a href="#comprar">Comprar key</a>
-      </nav>
       <a class="btn btn--primary btn--sm topbar__cta" href="#download">Baixar grátis</a>
       <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
         <span></span><span></span><span></span>
       </button>
     </div>
+    <div class="tabbar">
+      <div class="container tabbar__inner">
+    <nav class="nav tabs" id="menu" aria-label="Abas do site" role="tablist">
+          <a class="tab" role="tab" id="tab-inicio" href="#inicio" data-tab="inicio" aria-controls="inicio"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Início</span></a>
+          <a class="tab" role="tab" id="tab-mta-e-pc" href="#mta-e-pc" data-tab="mta-e-pc" aria-controls="mta-e-pc"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg><span>MTA &amp; PC</span></a>
+          <a class="tab" role="tab" id="tab-recursos" href="#recursos" data-tab="recursos" aria-controls="recursos"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span>Recursos</span></a>
+          <a class="tab" role="tab" id="tab-recursos-novos" href="#recursos-novos" data-tab="recursos-novos" aria-controls="recursos-novos"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg><span>Novidades</span></a>
+          <a class="tab" role="tab" id="tab-miras" href="#miras" data-tab="miras" aria-controls="miras"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span>Miras</span></a>
+          <a class="tab" role="tab" id="tab-como-funciona" href="#como-funciona" data-tab="como-funciona" aria-controls="como-funciona"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5Z"/></svg><span>Como funciona</span></a>
+          <a class="tab" role="tab" id="tab-depoimentos" href="#depoimentos" data-tab="depoimentos" aria-controls="depoimentos"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/></svg><span>Depoimentos</span></a>
+          <a class="tab" role="tab" id="tab-indique" href="#indique" data-tab="indique" aria-controls="indique"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8c-1.5-4-6-4-6-1.5C6 8 9 8 12 8Zm0 0c1.5-4 6-4 6-1.5C18 8 15 8 12 8Z"/></svg><span>Indique e ganhe</span></a>
+          <a class="tab" role="tab" id="tab-download" href="#download" data-tab="download" aria-controls="download"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Download</span></a>
+          <a class="tab" role="tab" id="tab-comprar" href="#comprar" data-tab="comprar" aria-controls="comprar"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 12h11.2L21 7H6"/></svg><span>Comprar key</span></a>
+      </nav>
+      </div>
+    </div>
   </header>
 
   <main id="conteudo">
-    <!-- CINEMATIC POSTER HERO -->
+    <!-- INÍCIO (hero + faixa de destaques) -->
+    <div class="tab-panel tab-panel--inicio" id="inicio" role="tabpanel" aria-labelledby="tab-inicio">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__sky" aria-hidden="true"></div>
       <div class="hero__glow" aria-hidden="true"></div>
@@ -249,8 +255,10 @@
       </div>
     </div>
 
+    </div>
+
     <!-- POSTER SPLIT: MTA:SA 1.6 RP + PC INTEIRO -->
-    <section class="section section--poster" id="mta-e-pc" aria-labelledby="mta-pc-title">
+    <section class="section section--poster tab-panel" id="mta-e-pc" role="tabpanel" aria-labelledby="mta-pc-title">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow">Cidade &amp; Sistema</p>
@@ -291,7 +299,7 @@
     </section>
 
     <!-- RECURSOS -->
-    <section class="section" id="recursos" aria-labelledby="recursos-title">
+    <section class="section tab-panel" id="recursos" role="tabpanel" aria-labelledby="recursos-title">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow">Arsenal completo</p>
@@ -388,7 +396,7 @@
          troque o ícone, o título e o texto. Mantenha o texto em português
          simples, sem nomes técnicos.
          ============================================================ -->
-    <section class="section section--alt section--novos" id="recursos-novos" aria-labelledby="novos-title">
+    <section class="section section--alt section--novos tab-panel" id="recursos-novos" role="tabpanel" aria-labelledby="novos-title">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow">Novidades · Atualizações recentes</p>
@@ -463,7 +471,7 @@
     </section>
 
     <!-- MIRAS SHOWCASE (18 MODELOS REAIS DO APP) -->
-    <section class="section section--miras" id="miras" aria-labelledby="miras-title">
+    <section class="section section--miras tab-panel" id="miras" role="tabpanel" aria-labelledby="miras-title">
       <div class="container">
         <div class="miras-head reveal">
           <div class="section__head" style="margin-bottom:0">
@@ -654,7 +662,7 @@
     </section>
 
     <!-- COMO FUNCIONA -->
-    <section class="section section--alt" id="como-funciona" aria-labelledby="como-title">
+    <section class="section section--alt tab-panel" id="como-funciona" role="tabpanel" aria-labelledby="como-title">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow">Missão rápida</p>
@@ -687,7 +695,7 @@
          pelo script.js usando textContent (nunca innerHTML com texto
          de cliente). REGRA: só entra aqui depoimento REAL de cliente.
          ============================================================ -->
-    <section class="section section--depo" id="depoimentos" aria-labelledby="depo-title">
+    <section class="section section--depo tab-panel" id="depoimentos" role="tabpanel" aria-labelledby="depo-title">
       <div class="container">
         <div class="section__head section__head--center reveal">
           <p class="eyebrow">Quem já usou</p>
@@ -736,7 +744,7 @@
     </section>
 
     <!-- DOWNLOAD -->
-    <section class="section" id="download" aria-labelledby="download-title">
+    <section class="section tab-panel" id="download" role="tabpanel" aria-labelledby="download-title">
       <div class="container">
         <div class="panel panel--download reveal">
           <div class="panel__copy">
@@ -761,7 +769,7 @@
     </section>
 
     <!-- COMPRAR KEY -->
-    <section class="section section--alt" id="comprar" aria-labelledby="comprar-title">
+    <section class="section section--alt tab-panel" id="comprar" role="tabpanel" aria-labelledby="comprar-title">
       <div class="container">
         <div class="buy reveal">
           <div class="buy__copy">
@@ -840,7 +848,7 @@
         </div>
     </section>
     <!-- INDIQUE E GANHE -->
-    <section class="section section--ref" id="indique" aria-labelledby="indique-title">
+    <section class="section section--ref tab-panel" id="indique" role="tabpanel" aria-labelledby="indique-title">
       <div class="container">
         <div class="section__head section__head--center reveal">
           <p class="eyebrow">Programa de indicação</p>
@@ -918,6 +926,7 @@
   </footer>
 
   <script src="script.js" defer></script>
+  <script src="tabs.js" defer></script>
   <script src="pix.js" defer></script>
   <script src="reviews.js" defer></script>
   <script src="referral.js" defer></script>

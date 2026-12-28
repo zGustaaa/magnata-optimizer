@@ -1,7 +1,7 @@
 {
-  "version": "1.1.7",
+  "version": "1.1.8",
   "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "6012a470157af6f3ad93955470a186f7d8f81051ee11d97ada491043494da6cf",
-  "notes": "Nova arte de inicialização (coroa + wordmark Magnata Optimizer) e novo ícone lateral do MTA.",
-  "releasedAt": "2026-12-28T07:23:56.405Z"
+  "sha256": "e086d878e3b42954368240e143850bd20b02d5041b7e03c741bd6e87a4fc2e31",
+  "notes": "Painel do sistema mais limpo: recomendação em linguagem simples com \"Ver detalhes\", layout reequilibrado e visual no verde-lima.",
+  "releasedAt": "2026-12-28T07:28:48.675682Z"
 }

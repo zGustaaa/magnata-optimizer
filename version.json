@@ -1,7 +1,7 @@
 {
-  "version": "1.1.4",
+  "version": "1.1.5",
   "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "28bcd28a5722dc9a379936ab2617954d433dc0d0fdf7622faaf00609619ffd7a",
-  "notes": "v1.1.4: Remove seletor e previa de mira duplicados da aba HUD (mantendo a aba dedicada Mira na Tela intacta).",
-  "releasedAt": "2026-12-28T05:21:34.637Z"
+  "sha256": "2e44a8776ece216e568ee08d7c06d9b1d6dc1acccbbd8ce11d8ef37e5bdc94f4",
+  "notes": "v1.1.5: Adiciona opcao opt-in 'Iniciar com o Windows' na aba Config (tarefa agendada com privilegio maximo no logon, sem UAC, com leitura de estado real).",
+  "releasedAt": "2026-12-28T05:42:37.845Z"
 }

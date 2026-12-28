@@ -1,7 +1,7 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "827c93460d9bf1f96d26eba1f4af7ba0c17a564a2f94604f1c2a9ae0d5790e03",
-  "notes": "Novo: 'Resolução do MTA:SA 1.6' na aba MTA. Escolha 'Igual ao monitor' ou uma resolução menor para ganhar FPS (ótimo para PC fraco) e clique em 'Aplicar resolução', com o jogo fechado. A resolução atual aparece na tela e 'Voltar resolução original' desfaz, com cópia de segurança guardada antes. O perfil recomendado da placa de vídeo agora é ligado sozinho, uma vez, quando o programa abre com licença válida e como administrador. Tudo é salvo antes, pode ser desfeito, e se você desfizer na mão ele não volta a ligar sozinho. Quando a licença termina, a placa volta ao estado original.",
-  "releasedAt": "2026-12-28T09:53:51.983873Z"
+  "sha256": "999b4b01ac30b11629cb5fe86695e01c3375722a10d4f4b9b36b2b0a0c97eccb",
+  "notes": "Novo HUD na tela: uma barra fininha no topo, com fundo transparente, mostrando numa linha só o FPS do jogo, o uso do processador (CPU), o uso da placa de vídeo (GPU), o tempo de cada quadro (ms) e o relógio, cada rótulo com sua cor. Os números são lidos do próprio PC e atualizados uma vez por segundo; quando algo não pode ser lido, aparece \"Indisponível\". A barra deixa os cliques passarem e fica sempre por cima. Para ela aparecer em tela cheia, use o botão \"Tela cheia sem bordas no MTA\" na aba HUD, com o jogo fechado: ele muda só a opção de tela do próprio MTA, guarda cópia de segurança antes e confere depois. \"Voltar ao normal\" devolve o modo de tela que você tinha antes.",
+  "releasedAt": "2026-12-28T10:06:28.817050Z"
 }

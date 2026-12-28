@@ -1,7 +1,7 @@
 {
-  "version": "1.4.1",
+  "version": "1.5.0",
   "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "009678cfa9e881eba2e4069daf7cd787d280e99c5468d443d6e73e3e590b5327",
-  "notes": "Limpeza automática de memória (EXPERIMENTAL) na aba Memória RAM: agora vem ligada e libera a memória em espera a cada 8 minutos, inclusive com o app na bandeja e ao entrar no Windows. Você pode desligar quando quiser. Ela só funciona com licença válida e para quando a licença termina. Também disponível: 'Modo PC Fraco' no Painel, que num clique libera a memória e aplica os ajustes leves para PC fraco ou sem placa de vídeo, com 'Desfazer Modo PC Fraco' para voltar só o que esse modo mudou.",
-  "releasedAt": "2026-12-28T09:31:39.615240Z"
+  "sha256": "97a41bc7d8613cf254f042a82b662f6d45fda142a1fd61fca1e8580babf55ba8",
+  "notes": "Novo: 'Prioridade automática do MTA' na aba MTA. Você pode ligar com o jogo fechado; quando o MTA ou o GTA abrir, o jogo recebe prioridade no processador e usa os núcleos certos sozinho, inclusive se você fechar e abrir de novo. Se o jogo já estiver aberto ao ligar, aplica na hora. Desligue quando quiser. Funciona mesmo sem o modo 'Manter meus ajustes sempre ativos', só com licença válida, e é desligada quando a licença termina.",
+  "releasedAt": "2026-12-28T09:39:15.210648Z"
 }

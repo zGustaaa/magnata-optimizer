@@ -51,6 +51,17 @@
   </header>
 
   <main id="conteudo">
+    <!-- Banner exibido quando o visitante chegou por link de indicação (?ref=CODE) -->
+    <div class="ref-banner" id="ref-banner-top" hidden role="status" aria-live="polite">
+      <div class="container ref-banner__inner">
+        <p class="ref-banner__text">Você foi indicado! Mande este código no Discord ao pagar pra garantir o desconto (<strong>R$ 14,99</strong>): <strong class="ref-banner__code" id="ref-banner-top-code">—</strong></p>
+        <div class="ref-banner__actions">
+          <button class="btn btn--primary btn--sm" type="button" id="ref-banner-top-copy">Copiar código</button>
+          <a class="btn btn--ghost btn--sm" href="#comprar">Ir pra Comprar</a>
+        </div>
+      </div>
+    </div>
+
     <!-- INÍCIO (hero + faixa de destaques) -->
     <div class="tab-panel tab-panel--inicio" id="inicio" role="tabpanel" aria-labelledby="tab-inicio">
     <section class="hero" aria-labelledby="hero-title">
@@ -771,6 +782,12 @@
     <!-- COMPRAR KEY -->
     <section class="section section--alt tab-panel" id="comprar" role="tabpanel" aria-labelledby="comprar-title">
       <div class="container">
+        <div class="ref-banner ref-banner--inline" id="ref-banner-buy" hidden role="status" aria-live="polite">
+          <div class="ref-banner__inner">
+            <p class="ref-banner__text">Você foi indicado! Mande este código no Discord (<strong>gustamalandrex</strong>) ao pagar pra garantir o valor de <strong>R$ 14,99</strong>: <strong class="ref-banner__code" id="ref-banner-buy-code">—</strong></p>
+            <button class="btn btn--primary btn--sm" type="button" id="ref-banner-buy-copy">Copiar código</button>
+          </div>
+        </div>
         <div class="buy reveal">
           <div class="buy__copy">
             <p class="eyebrow">Licença · Missão de inauguração</p>
@@ -853,7 +870,7 @@
         <div class="section__head section__head--center reveal">
           <p class="eyebrow">Programa de indicação</p>
           <h2 id="indique-title">Indique e ganhe</h2>
-          <p class="section__sub">Indique um amigo: ele paga <strong>R$ 14,99</strong> na primeira compra (R$ 2 a menos) e você ganha <strong>7 dias grátis</strong> na sua licença quando ele comprar.</p>
+          <p class="section__sub">Indique um amigo: ele paga <strong>R$ 14,99</strong> (R$ 2 a menos) e você ganha <strong>7 dias grátis</strong>. E se criar sua conta de <strong>afiliado</strong> aqui embaixo (grátis, entra na hora), você ganha <strong>7 dias grátis + R$ 5</strong> por cada amigo que comprar com seu link ou código!</p>
         </div>
 
         <ol class="ref-steps">
@@ -878,6 +895,102 @@
             <p>Quando a key do seu amigo é criada, os 7 dias grátis entram na sua licença. Cada amigo que comprar vale mais 7 dias.</p>
           </li>
         </ol>
+
+        <!-- ÁREA DE AFILIADOS (cadastro próprio sem aprovação, link exclusivo, 7 dias + R$ 5 por indicação) -->
+        <div class="depo-form aff-card reveal" id="afiliado">
+          <div id="aff-entry">
+            <p class="eyebrow">Área de afiliados · 7 dias + R$ 5 por indicação</p>
+            <h3 class="depo-form__title">Ganhe 7 dias grátis + R$ 5 por cada amigo</h3>
+            <p class="depo-form__sub">Crie sua conta de afiliado em segundos (sem precisar de aprovação) e pegue seu <strong>link exclusivo</strong> pra divulgar no WhatsApp, Discord ou grupos. A cada compra confirmada com seu código, entram <strong>+7 dias grátis</strong> e <strong>+R$ 5</strong> no seu painel.</p>
+            <div class="aff-entry__actions">
+              <button class="btn btn--primary" type="button" id="aff-open-login">Sou afiliado / Entrar</button>
+              <button class="btn btn--ghost" type="button" id="aff-open-signup">Quero ser afiliado (criar conta)</button>
+            </div>
+          </div>
+
+          <div id="aff-auth" hidden>
+            <div class="aff-tabs" role="tablist" aria-label="Acesso de afiliado">
+              <button class="aff-tab is-active" type="button" role="tab" id="aff-tab-login" aria-selected="true">Entrar</button>
+              <button class="aff-tab" type="button" role="tab" id="aff-tab-signup" aria-selected="false">Criar conta grátis</button>
+            </div>
+
+            <form id="aff-login-form" novalidate>
+              <label class="depo-form__label" for="aff-login-email">E-mail</label>
+              <input class="depo-form__input" id="aff-login-email" type="email" maxlength="120" autocomplete="email" placeholder="seu@email.com" required>
+              <label class="depo-form__label" for="aff-login-pass">Senha</label>
+              <input class="depo-form__input" id="aff-login-pass" type="password" maxlength="128" autocomplete="current-password" placeholder="Sua senha" required>
+              <button class="btn btn--primary depo-form__send" type="submit">Entrar no painel</button>
+              <p class="depo-form__msg" id="aff-login-msg" role="status" aria-live="polite"></p>
+            </form>
+
+            <form id="aff-signup-form" hidden novalidate>
+              <label class="depo-form__label" for="aff-signup-name">Seu nome ou apelido</label>
+              <input class="depo-form__input" id="aff-signup-name" type="text" maxlength="60" autocomplete="name" placeholder="Ex: Lucas RP" required>
+              <label class="depo-form__label" for="aff-signup-email">E-mail (usado pra entrar)</label>
+              <input class="depo-form__input" id="aff-signup-email" type="email" maxlength="120" autocomplete="email" placeholder="seu@email.com" required>
+              <label class="depo-form__label" for="aff-signup-pass">Crie uma senha (mínimo 6 caracteres)</label>
+              <input class="depo-form__input" id="aff-signup-pass" type="password" maxlength="128" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required>
+              <label class="depo-form__label" for="aff-signup-pix">Chave Pix pra receber (opcional)</label>
+              <input class="depo-form__input" id="aff-signup-pix" type="text" maxlength="120" autocomplete="off" placeholder="CPF, e-mail, telefone ou chave aleatória">
+              <label class="depo-form__label" for="aff-signup-key">Sua key Magnata (opcional — se já tem, os 7 dias entram nela)</label>
+              <input class="depo-form__input" id="aff-signup-key" type="text" maxlength="128" autocomplete="off" spellcheck="false" placeholder="Ex: MAGNATA-XXXX-XXXX-XXXX (pode deixar vazio)">
+              <button class="btn btn--primary depo-form__send" type="submit">Criar conta e entrar</button>
+              <p class="depo-form__msg" id="aff-signup-msg" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div id="aff-dash" hidden>
+            <div class="aff-dash__head">
+              <div>
+                <p class="eyebrow">Painel do afiliado</p>
+                <h3 class="depo-form__title">Salve, <span id="aff-name">Afiliado</span>!</h3>
+              </div>
+              <div class="aff-dash__btns">
+                <button class="btn btn--ghost btn--sm" type="button" id="aff-refresh">Atualizar</button>
+                <button class="btn btn--ghost btn--sm" type="button" id="aff-logout">Sair</button>
+              </div>
+            </div>
+
+            <div class="aff-share">
+              <label class="depo-form__label" for="aff-link">Seu link exclusivo de indicação</label>
+              <div class="aff-share__row">
+                <input class="depo-form__input aff-share__input" id="aff-link" type="text" readonly spellcheck="false" aria-label="Seu link exclusivo de indicação">
+                <button class="btn btn--primary btn--sm" type="button" id="aff-copy-link">Copiar link</button>
+              </div>
+              <div class="aff-code-bar">
+                <span>Seu código: <strong class="ref-result__code aff-code-inline" id="aff-code">—</strong></span>
+                <button class="btn btn--ghost btn--sm" type="button" id="aff-copy-code">Copiar código</button>
+              </div>
+            </div>
+
+            <div class="aff-stats">
+              <div class="ref-stat"><b id="aff-count">0</b><span>Indicações confirmadas</span></div>
+              <div class="ref-stat"><b id="aff-days">0</b><span>Dias grátis ganhos</span></div>
+              <div class="ref-stat aff-stat--money"><b id="aff-receivable">R$ 0</b><span>R$ a receber</span></div>
+            </div>
+            <p class="ref-result__note" id="aff-days-note"></p>
+
+            <div class="aff-section">
+              <h4 class="aff-section__title">Pedir pra receber / Entrar em contato</h4>
+              <p class="aff-muted">Quando tiver saldo, clique no botão abaixo pra registrar seu pedido e chame o <strong>gustamalandrex</strong> no Discord pra receber.</p>
+              <form id="aff-payout-form" class="aff-payout-form" novalidate>
+                <input class="depo-form__input" id="aff-payout-note" type="text" maxlength="200" placeholder="Seu Discord ou chave Pix (opcional)">
+                <div class="aff-payout-form__actions">
+                  <button class="btn btn--primary" type="submit" id="aff-payout-btn">Pedir pra receber / Entrar em contato</button>
+                  <button class="btn btn--ghost btn--sm" type="button" id="aff-copy-discord">Copiar gustamalandrex</button>
+                </div>
+                <p class="depo-form__msg" id="aff-payout-msg" role="status" aria-live="polite"></p>
+              </form>
+              <div class="aff-payout-list" id="aff-payout-list"></div>
+            </div>
+
+            <div class="aff-section" id="aff-templates">
+              <h4 class="aff-section__title">Mensagens prontas pra divulgar</h4>
+              <p class="aff-muted">Já preenchidas com o seu link e o seu código. Só copiar e mandar no WhatsApp, Discord ou grupos!</p>
+              <div class="aff-templates-list" id="aff-templates-list"></div>
+            </div>
+          </div>
+        </div>
 
         <form class="depo-form ref-form reveal" id="ref-form" novalidate>
           <h3 class="depo-form__title" id="minhas-indicacoes">Minhas indicações</h3>
@@ -930,5 +1043,6 @@
   <script src="pix.js" defer></script>
   <script src="reviews.js" defer></script>
   <script src="referral.js" defer></script>
+  <script src="affiliate.js" defer></script>
 </body>
 </html>

@@ -14,7 +14,8 @@
   // Qual aba um endereço (#...) abre. Sub-itens (ex.: #minhas-indicacoes) abrem a aba onde estão.
   function resolve(hash) {
     var id = "";
-    try { id = decodeURIComponent((hash || "").replace(/^#/, "")); } catch (_) { id = (hash || "").replace(/^#/, ""); }
+    var rawHash = (hash || "").replace(/^#/, "").split("?")[0];
+    try { id = decodeURIComponent(rawHash); } catch (_) { id = rawHash; }
     if (!id || id === "topo" || id === "conteudo" || id === HOME) return { tab: HOME, target: null };
     if (ids.indexOf(id) !== -1) return { tab: id, target: null };
     var el = document.getElementById(id);

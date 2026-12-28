@@ -1,7 +1,7 @@
 {
-  "version": "1.9.0",
+  "version": "1.10.0",
   "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "a4d290e62c8fb526eb7fd052d89ae0f6a0e9ad2fd94d6c523c1ce5682d7b992f",
-  "notes": "A limpeza completa e segura agora também encontra os arquivos grandes que sobram no PC: a versão anterior do Windows, os restos de instalação do Windows, os instaladores antigos da placa de vídeo, o histórico antigo do antivírus e os registros antigos de instalação. Também entram os componentes antigos de atualização do Windows, marcados como EXPERIMENTAL porque pode levar alguns minutos e não dá para desfazer. Como antes, primeiro aparece a lista do que será removido com o tamanho real de cada item, e nada é apagado sem a sua confirmação. O espaço liberado depende do estado de cada PC.",
-  "releasedAt": "2026-12-28T17:14:18.377893Z"
+  "sha256": "a78abf2f0dec183bad50fac496c7b27a4da81322306440c2d53541d9a804dad9",
+  "notes": "Aba Mira renovada: novos fundos realistas na prévia (Cidade noite, Céu claro, Deserto e Parede) com movimento suave animado, além de 10 novas miras divertidas (Caveira, Pata de gato, Coroa, Diamante, Chama, Fantasma, Colchetes, Borboleta, Lua crescente e Espadas), todas compatíveis com cores, contorno, zoom e código compartilhável.",
+  "releasedAt": "2026-12-28T19:49:41.487Z"
 }

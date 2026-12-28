@@ -1,7 +1,7 @@
 {
-  "version": "1.1.8",
+  "version": "1.1.9",
   "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "e086d878e3b42954368240e143850bd20b02d5041b7e03c741bd6e87a4fc2e31",
-  "notes": "Painel do sistema mais limpo: recomendação em linguagem simples com \"Ver detalhes\", layout reequilibrado e visual no verde-lima.",
-  "releasedAt": "2026-12-28T07:28:48.675682Z"
+  "sha256": "fb62b4f0478a7f905ef4e9c68b645bef88278e2f0b2c530a62e9270dd22bc317",
+  "notes": "Novo: configurar a placa de vídeo pro máximo desempenho num clique (aba MTA), usando os ajustes do próprio driver, com cópia de segurança e opção de desfazer.",
+  "releasedAt": "2026-12-28T07:42:09.960823Z"
 }

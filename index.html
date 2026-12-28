@@ -714,41 +714,46 @@
           <p class="section__sub">Aqui só entra o que cliente falou de verdade.</p>
         </div>
 
-        <div class="depo-grid" id="depo-grid" aria-live="polite">
-          <!-- Depoimento real: usuário BOB MARLEY, no Discord, sobre o Painel. Fica aqui como base caso a lista ao vivo não carregue; o script troca pela lista do servidor. -->
-          <article class="depo-card reveal">
-            <blockquote class="depo-card__text">“Melhorou”</blockquote>
-            <p class="depo-card__name">BOB MARLEY</p>
-            <p class="depo-card__meta">No Discord, sobre o Painel</p>
-          </article>
-        </div>
+        <div class="depo-layout">
+          <form class="depo-form depo-layout__form reveal" id="depo-form" novalidate>
+            <h3 class="depo-form__title">Deixe sua avaliação</h3>
+            <p class="depo-form__sub">Já usa o Magnata Optimizer? Conta pra gente o que achou. Sua avaliação aparece aqui na hora.</p>
 
-        <form class="depo-form reveal" id="depo-form" novalidate>
-          <h3 class="depo-form__title">Deixe sua avaliação</h3>
-          <p class="depo-form__sub">Já usa o Magnata Optimizer? Conta pra gente o que achou. Sua avaliação aparece aqui na hora.</p>
+            <label class="depo-form__label" for="depo-name">Seu nome</label>
+            <input class="depo-form__input" id="depo-name" name="name" type="text" maxlength="40" autocomplete="nickname" placeholder="Como quer aparecer" required>
 
-          <label class="depo-form__label" for="depo-name">Seu nome</label>
-          <input class="depo-form__input" id="depo-name" name="name" type="text" maxlength="40" autocomplete="nickname" placeholder="Como quer aparecer" required>
+            <span class="depo-form__label" id="depo-stars-label">Sua nota</span>
+            <div class="depo-stars-pick" id="depo-stars" role="radiogroup" aria-labelledby="depo-stars-label">
+              <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="1" aria-label="1 estrela">★</button>
+              <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="2" aria-label="2 estrelas">★</button>
+              <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="3" aria-label="3 estrelas">★</button>
+              <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="4" aria-label="4 estrelas">★</button>
+              <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="5" aria-label="5 estrelas">★</button>
+            </div>
 
-          <span class="depo-form__label" id="depo-stars-label">Sua nota</span>
-          <div class="depo-stars-pick" id="depo-stars" role="radiogroup" aria-labelledby="depo-stars-label">
-            <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="1" aria-label="1 estrela">★</button>
-            <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="2" aria-label="2 estrelas">★</button>
-            <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="3" aria-label="3 estrelas">★</button>
-            <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="4" aria-label="4 estrelas">★</button>
-            <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="5" aria-label="5 estrelas">★</button>
+            <label class="depo-form__label" for="depo-comment">Seu comentário</label>
+            <textarea class="depo-form__input depo-form__textarea" id="depo-comment" name="comment" maxlength="300" rows="3" placeholder="O que você achou do Magnata Optimizer?" required></textarea>
+            <p class="depo-form__count"><span id="depo-count">0</span>/300</p>
+
+            <!-- armadilha simples contra robôs (fica escondida para pessoas) -->
+            <div class="depo-hp" aria-hidden="true"><label>Não preencha<input type="text" id="depo-website" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+            <button class="btn btn--primary depo-form__send" type="submit" id="depo-send">Enviar avaliação</button>
+            <p class="depo-form__msg" id="depo-msg" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="depo-layout__list">
+            <h3 class="depo-list__title">Comentários dos clientes</h3>
+            <div class="depo-grid" id="depo-grid" aria-live="polite">
+              <!-- Depoimento real: usuário BOB MARLEY, no Discord, sobre o Painel. Fica aqui como base caso a lista ao vivo não carregue; o script troca pela lista do servidor. -->
+              <article class="depo-card reveal">
+                <blockquote class="depo-card__text">“Melhorou”</blockquote>
+                <p class="depo-card__name">BOB MARLEY</p>
+                <p class="depo-card__meta">No Discord, sobre o Painel</p>
+              </article>
+            </div>
           </div>
-
-          <label class="depo-form__label" for="depo-comment">Seu comentário</label>
-          <textarea class="depo-form__input depo-form__textarea" id="depo-comment" name="comment" maxlength="300" rows="3" placeholder="O que você achou do Magnata Optimizer?" required></textarea>
-          <p class="depo-form__count"><span id="depo-count">0</span>/300</p>
-
-          <!-- armadilha simples contra robôs (fica escondida para pessoas) -->
-          <div class="depo-hp" aria-hidden="true"><label>Não preencha<input type="text" id="depo-website" name="website" tabindex="-1" autocomplete="off"></label></div>
-
-          <button class="btn btn--primary depo-form__send" type="submit" id="depo-send">Enviar avaliação</button>
-          <p class="depo-form__msg" id="depo-msg" role="status" aria-live="polite"></p>
-        </form>
+        </div>
 
         <p class="depo-invite reveal">Prefere falar direto com a gente? Chama no Discord: <strong>gustamalandrex</strong> ou <strong>silva666157</strong>.</p>
       </div>

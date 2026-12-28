@@ -413,7 +413,6 @@
     var email = (document.getElementById("aff-signup-email").value || "").trim();
     var password = document.getElementById("aff-signup-pass").value || "";
     var pixKey = (document.getElementById("aff-signup-pix").value || "").trim();
-    var licKey = (document.getElementById("aff-signup-key").value || "").trim();
 
     if (name.length < 2) { say(signupMsg, "Digite seu nome ou apelido (mínimo 2 letras).", "err"); return; }
     if (!email) { say(signupMsg, "Digite um e-mail válido.", "err"); return; }
@@ -427,8 +426,7 @@
         name: name,
         email: email,
         password: password,
-        pix_key: pixKey || undefined,
-        license_key: licKey || undefined
+        pix_key: pixKey || undefined
       })
     }).then(function (r) {
       if (r.ok && r.data && r.data.token && r.data.affiliate) {

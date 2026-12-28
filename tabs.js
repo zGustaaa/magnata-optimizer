@@ -11,7 +11,7 @@
   var HOME = "inicio";
   var current = null;
 
-  // Qual aba um endereço (#...) abre. Sub-itens (ex.: #minhas-indicacoes) abrem a aba onde estão.
+  // Qual aba um endereço (#...) abre. Sub-itens (ex.: #afiliado) abrem a aba onde estão.
   function resolve(hash) {
     var id = "";
     var rawHash = (hash || "").replace(/^#/, "").split("?")[0];

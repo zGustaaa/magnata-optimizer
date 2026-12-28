@@ -1,7 +1,7 @@
 {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "ce47cb599f1037ee3b55cea47c4b6e560525a593c78011c03de28275596ecd36",
-  "notes": "Novo: 'Modo PC Fraco' no Painel. Um clique libera a memória RAM e aplica os ajustes leves para PC fraco ou sem placa de vídeo: efeitos visuais em melhor desempenho, apps em segundo plano desativados, gravação de jogo em segundo plano desativada, Modo de Jogo do Windows, plano de energia de desempenho máximo e gráficos leves do MTA. Cada item mostra o estado real (Aplicado, Pendente ou Indisponível), e 'Desfazer Modo PC Fraco' volta só o que esse modo mudou, usando as cópias de segurança. Na aba Memória RAM há a opção 'Liberar memória RAM sozinho de tempos em tempos' (EXPERIMENTAL): vem desligada e só liga com o seu clique; ligada, libera a memória a cada 15 minutos. Nada é aplicado sozinho.",
-  "releasedAt": "2026-12-28T09:19:08.752469Z"
+  "sha256": "009678cfa9e881eba2e4069daf7cd787d280e99c5468d443d6e73e3e590b5327",
+  "notes": "Limpeza automática de memória (EXPERIMENTAL) na aba Memória RAM: agora vem ligada e libera a memória em espera a cada 8 minutos, inclusive com o app na bandeja e ao entrar no Windows. Você pode desligar quando quiser. Ela só funciona com licença válida e para quando a licença termina. Também disponível: 'Modo PC Fraco' no Painel, que num clique libera a memória e aplica os ajustes leves para PC fraco ou sem placa de vídeo, com 'Desfazer Modo PC Fraco' para voltar só o que esse modo mudou.",
+  "releasedAt": "2026-12-28T09:31:39.615240Z"
 }

@@ -1043,3 +1043,98 @@ a { color: inherit; }
   .miras-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
   .swatch-bar { width: 100%; justify-content: flex-start; }
 }
+
+/* ==================== RECURSOS NOVOS ==================== */
+.section--novos { position: relative; }
+.features--novos .card { padding-top: 22px; }
+.novo-badge {
+  position: absolute; top: 22px; right: 20px;
+  font-family: var(--font-hud); font-size: 0.82rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #08060E;
+  background: linear-gradient(180deg, var(--lime), var(--lime-dark));
+  padding: 2px 10px; border-radius: 999px;
+}
+.features--novos .card h3 { padding-right: 58px; }
+.card--wide { grid-column: 1 / -1; }
+.card__foot {
+  margin: 14px 0 0 !important;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.card__foot strong { color: var(--lime); }
+
+/* Miniatura da HUD fininha (exemplo ilustrativo, fundo transparente) */
+.hud-demo {
+  display: inline-flex; flex-wrap: wrap; align-items: center;
+  gap: 6px 22px;
+  margin-top: 16px;
+  padding: 6px 4px;
+  font-family: "Consolas", "DejaVu Sans Mono", monospace;
+  font-size: 0.95rem; font-weight: 700;
+  color: #fff;
+  background: transparent;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+.hud-demo b { font-weight: 800; margin-right: 4px; }
+.hud-demo__fps { color: #FF9A3C; }
+.hud-demo__cpu { color: #4DA3FF; }
+.hud-demo__gpu { color: #B8E62E; }
+.hud-demo__ms { color: #FF4FD8; }
+
+/* ==================== DEPOIMENTOS ==================== */
+.section--depo {
+  background:
+    radial-gradient(55% 50% at 50% 0%, rgba(255, 181, 77, 0.08), transparent 70%),
+    var(--bg);
+}
+.section__head--center { margin-inline: auto; text-align: center; }
+.depo-grid {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 18px;
+}
+.depo-card {
+  position: relative;
+  flex: 1 1 300px; max-width: 380px;
+  background: linear-gradient(180deg, rgba(27, 21, 45, 0.85) 0%, rgba(18, 14, 30, 0.95) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 24px 22px;
+  text-align: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.depo-grid .depo-card:only-child { flex-basis: 420px; max-width: 520px; }
+.depo-card:hover {
+  border-color: rgba(255, 181, 77, 0.45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+}
+.depo-card::before {
+  content: "“";
+  position: absolute; top: 6px; left: 18px;
+  font-family: var(--font-display); font-size: 3.4rem; line-height: 1;
+  color: rgba(139, 255, 60, 0.35);
+}
+.depo-stars {
+  margin: 0 0 10px;
+  color: var(--gold); font-size: 1.15rem; letter-spacing: 0.16em;
+}
+.depo-card__text {
+  margin: 6px 0 14px;
+  font-family: var(--font-display);
+  font-size: 1.9rem; letter-spacing: 0.02em; line-height: 1.15;
+  color: #fff;
+}
+.depo-card__name {
+  margin: 0;
+  font-weight: 800; color: var(--lime); letter-spacing: 0.04em;
+}
+.depo-card__meta { margin: 2px 0 0; font-size: 0.84rem; color: var(--dim); }
+.depo-invite {
+  max-width: 640px; margin: 28px auto 0;
+  text-align: center; color: var(--muted); font-size: 0.95rem;
+}
+.depo-invite strong { color: var(--teal); }
+
+@media (max-width: 720px) {
+  .hud-demo { gap: 4px 14px; font-size: 0.86rem; }
+  .depo-card__text { font-size: 1.6rem; }
+}

@@ -1,7 +1,7 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "52dce1e798d2553cbdf0530e6f70ecfddf583eed991a590778f96e86e62dae22",
-  "notes": "Novo: 'Manter meus ajustes sempre ativos' na aba Configurações. Alguns ajustes só valem enquanto o app ou o jogo está aberto; ao ativar essa opção, o Magnata Optimizer abre em segundo plano ao entrar no Windows e reaplica sozinho apenas os ajustes de sessão que você escolheu, e faz o mesmo sempre que o MTA ou o GTA abre. Vem desligado e só liga com o seu clique. Quando a licença termina, as otimizações aplicadas são removidas e o PC volta ao estado original de antes do app, e essa opção é desligada. O período offline de 3 dias continua valendo.",
-  "releasedAt": "2026-12-28T08:09:18.411825Z"
+  "sha256": "ce47cb599f1037ee3b55cea47c4b6e560525a593c78011c03de28275596ecd36",
+  "notes": "Novo: 'Modo PC Fraco' no Painel. Um clique libera a memória RAM e aplica os ajustes leves para PC fraco ou sem placa de vídeo: efeitos visuais em melhor desempenho, apps em segundo plano desativados, gravação de jogo em segundo plano desativada, Modo de Jogo do Windows, plano de energia de desempenho máximo e gráficos leves do MTA. Cada item mostra o estado real (Aplicado, Pendente ou Indisponível), e 'Desfazer Modo PC Fraco' volta só o que esse modo mudou, usando as cópias de segurança. Na aba Memória RAM há a opção 'Liberar memória RAM sozinho de tempos em tempos' (EXPERIMENTAL): vem desligada e só liga com o seu clique; ligada, libera a memória a cada 15 minutos. Nada é aplicado sozinho.",
+  "releasedAt": "2026-12-28T09:19:08.752469Z"
 }

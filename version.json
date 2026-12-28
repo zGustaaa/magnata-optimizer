@@ -1,7 +1,7 @@
 {
-  "version": "1.1.5",
+  "version": "1.1.6",
   "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "2e44a8776ece216e568ee08d7c06d9b1d6dc1acccbbd8ce11d8ef37e5bdc94f4",
-  "notes": "v1.1.5: Adiciona opcao opt-in 'Iniciar com o Windows' na aba Config (tarefa agendada com privilegio maximo no logon, sem UAC, com leitura de estado real).",
-  "releasedAt": "2026-12-28T05:42:37.845Z"
+  "sha256": "6f488aea8588084885e52fc17d4c634653e4ed9e5a96e1ad171d2114d3336127",
+  "notes": "Nota do PC (0-100) com medição real Antes/Depois no Painel e cartão PNG compartilhável do resultado.",
+  "releasedAt": "2026-12-28T07:15:07.180Z"
 }

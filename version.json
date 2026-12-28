@@ -1,7 +1,7 @@
 {
-  "version": "1.10.0",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "a78abf2f0dec183bad50fac496c7b27a4da81322306440c2d53541d9a804dad9",
-  "notes": "Aba Mira renovada: novos fundos realistas na prévia (Cidade noite, Céu claro, Deserto e Parede) com movimento suave animado, além de 10 novas miras divertidas (Caveira, Pata de gato, Coroa, Diamante, Chama, Fantasma, Colchetes, Borboleta, Lua crescente e Espadas), todas compatíveis com cores, contorno, zoom e código compartilhável.",
-  "releasedAt": "2026-12-28T19:49:41.487Z"
+  "version": "1.11.0",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.0/MagnataOptimizer.zip",
+  "sha256": "5fdd24fed377b84b6d4d49d211db007f746614fe78cec455ccc579e56b48371d",
+  "notes": "Novidades da v1.11.0:\n• Contador de FPS e ms na tela agora funciona de verdade dentro do jogo\n• Prévia do HUD com cenário animado (igual à aba de mira)\n• Nova limpeza: histórico de pastas do Windows e remoção de arquivos antigos por idade\n• A mira agora começa desligada ao abrir o app (você liga quando quiser)\n• Vários ajustes de estabilidade e desempenho",
+  "releasedAt": "2026-12-28T23:44:17.403Z"
 }

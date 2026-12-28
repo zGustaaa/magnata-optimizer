@@ -1,7 +1,7 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.0.0/MagnataOptimizer.zip",
-  "sha256": "2e8399404db39e097d7236ab6e4d6795cf749ae95bffd3f2e35767cf397be91d",
-  "notes": "Novo: Limpeza Completa (Segura) na aba Limpeza. Além dos arquivos temporários, agora limpa a Lixeira, arquivos de atualizações do Windows, miniaturas e ícones, cache de fontes, relatórios de erro, caches de jogos e da placa de vídeo, cache dos navegadores e registros antigos. Depois de varrer, mostra o que será removido por categoria e pede confirmação. Histórico, cookies e senhas salvas dos navegadores não são apagados.",
-  "releasedAt": "2026-12-28T07:49:31.860925Z"
+  "sha256": "52dce1e798d2553cbdf0530e6f70ecfddf583eed991a590778f96e86e62dae22",
+  "notes": "Novo: 'Manter meus ajustes sempre ativos' na aba Configurações. Alguns ajustes só valem enquanto o app ou o jogo está aberto; ao ativar essa opção, o Magnata Optimizer abre em segundo plano ao entrar no Windows e reaplica sozinho apenas os ajustes de sessão que você escolheu, e faz o mesmo sempre que o MTA ou o GTA abre. Vem desligado e só liga com o seu clique. Quando a licença termina, as otimizações aplicadas são removidas e o PC volta ao estado original de antes do app, e essa opção é desligada. O período offline de 3 dias continua valendo.",
+  "releasedAt": "2026-12-28T08:09:18.411825Z"
 }

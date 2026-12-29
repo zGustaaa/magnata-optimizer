@@ -1,7 +1,7 @@
 {
-  "version": "1.11.4",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.4/MagnataOptimizer.zip",
-  "sha256": "d8194d2f422cd46a3de1ed372e173a892ee8c14635625f7e3ec49bb7d1adebe3",
-  "notes": "Novidades da v1.11.4:\n• O app agora se ajusta sozinho à tela de quem abre: em telas pequenas ou com zoom ele diminui por igual, sem esticar nem cortar\n• Novo: Hz máximo do monitor — mostra quanto seu monitor aguenta e coloca no máximo com um clique (e pode manter sempre no máximo)",
-  "releasedAt": "2026-12-29T09:21:11.330Z"
+  "version": "1.11.5",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.5/MagnataOptimizer.zip",
+  "sha256": "b2d93775d8b92e745e1390048c3031138f4d500f589b8cb50178b9bb2272c2d6",
+  "notes": "Novidades da v1.11.5:\n• Tema de Ano Novo: faíscas douradas, fogos discretos e o selo Feliz 2027 (pode desligar em Configurações)\n• Agora dá pra colocar o código de quem te indicou na hora de ativar a licença",
+  "releasedAt": "2026-12-29T09:30:31.933Z"
 }

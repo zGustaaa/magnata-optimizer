@@ -1,7 +1,7 @@
 {
-  "version": "1.11.3",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.3/MagnataOptimizer.zip",
-  "sha256": "fabec057875ecc6df7702dba20a35c57b8b6891fcf4692625b71a521ba103295",
-  "notes": "Novidades da v1.11.3:\n• A barra de monitoramento agora começa desligada ao abrir o app (você liga quando quiser)\n• FPS na área de trabalho estável, sem cair quando você mexe nas janelas",
-  "releasedAt": "2026-12-29T02:30:00.000Z"
+  "version": "1.11.4",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.4/MagnataOptimizer.zip",
+  "sha256": "d8194d2f422cd46a3de1ed372e173a892ee8c14635625f7e3ec49bb7d1adebe3",
+  "notes": "Novidades da v1.11.4:\n• O app agora se ajusta sozinho à tela de quem abre: em telas pequenas ou com zoom ele diminui por igual, sem esticar nem cortar\n• Novo: Hz máximo do monitor — mostra quanto seu monitor aguenta e coloca no máximo com um clique (e pode manter sempre no máximo)",
+  "releasedAt": "2026-12-29T09:21:11.330Z"
 }

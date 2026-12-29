@@ -1,7 +1,7 @@
 {
-  "version": "1.11.5",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.5/MagnataOptimizer.zip",
-  "sha256": "b2d93775d8b92e745e1390048c3031138f4d500f589b8cb50178b9bb2272c2d6",
-  "notes": "Novidades da v1.11.5:\n• Tema de Ano Novo: faíscas douradas, fogos discretos e o selo Feliz 2027 (pode desligar em Configurações)\n• Agora dá pra colocar o código de quem te indicou na hora de ativar a licença",
-  "releasedAt": "2026-12-29T09:30:31.933Z"
+  "version": "1.11.6",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.6/MagnataOptimizer.zip",
+  "sha256": "a740aad9e763d56bb8fd15f4888b95736fb410f6dbd8d8ff61ad22620123fd33",
+  "notes": "Novidades da v1.11.6:\n• App bem mais leve no PC, com menos uso de processador no dia a dia e com o HUD ligado\n• Limpeza automática de RAM agora verifica a cada 20 min e só limpa quando a memória passa de 75%\n• Animações das abas pausam sozinhas quando o app está minimizado ou em segundo plano",
+  "releasedAt": "2026-12-29T16:34:15.615Z"
 }

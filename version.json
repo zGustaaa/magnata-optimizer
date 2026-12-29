@@ -1,7 +1,7 @@
 {
-  "version": "1.11.1",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.1/MagnataOptimizer.zip",
-  "sha256": "6e5d0384725700af4faada536b8b3296c1726faedd0326b660b0b907d9ec6e86",
-  "notes": "Novidades da v1.11.1:\n• Contador de FPS e ms não trava mais depois dos primeiros segundos no jogo\n• FPS e ms agora funcionam também no Windows e na área de trabalho, não só no jogo\n• Acompanha o jogo em foco automaticamente (inclusive a troca de processo do MTA)\n• Mais estabilidade na captura ao vivo",
-  "releasedAt": "2026-12-29T01:23:07.740Z"
+  "version": "1.11.2",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.2/MagnataOptimizer.zip",
+  "sha256": "6ef49145e4fa28ca30fe337b1bf66400a4213ea98cba69dd37ab4edbcecbf423",
+  "notes": "Novidades da v1.11.2:\n• Latência (ms) agora mostra o ping real da sua conexão, não um valor fixo\n• Contador de FPS mostrando valor real também na área de trabalho\n• Vários ajustes finos na faixa de monitoramento",
+  "releasedAt": "2026-12-29T01:43:21.613Z"
 }

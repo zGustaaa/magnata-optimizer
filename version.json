@@ -1,7 +1,7 @@
 {
-  "version": "1.11.6",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.6/MagnataOptimizer.zip",
-  "sha256": "a740aad9e763d56bb8fd15f4888b95736fb410f6dbd8d8ff61ad22620123fd33",
-  "notes": "Novidades da v1.11.6:\n• App bem mais leve no PC, com menos uso de processador no dia a dia e com o HUD ligado\n• Limpeza automática de RAM agora verifica a cada 20 min e só limpa quando a memória passa de 75%\n• Animações das abas pausam sozinhas quando o app está minimizado ou em segundo plano",
-  "releasedAt": "2026-12-29T16:34:15.615Z"
+  "version": "1.11.7",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.7/MagnataOptimizer.zip",
+  "sha256": "fa03ab7dea17029af2c857627ae02b6a664f9940a12595a05aa0bc59b6e8a445",
+  "notes": "Novidades da v1.11.7:\n• Limpeza automática de RAM mais esperta: confere a memória a cada 2 minutos e limpa quando passa de 75%, com pelo menos 5 minutos entre uma limpeza e outra.",
+  "releasedAt": "2026-12-29T16:40:19.217Z"
 }

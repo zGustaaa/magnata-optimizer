@@ -1,7 +1,7 @@
 {
-  "version": "1.11.2",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.2/MagnataOptimizer.zip",
-  "sha256": "6ef49145e4fa28ca30fe337b1bf66400a4213ea98cba69dd37ab4edbcecbf423",
-  "notes": "Novidades da v1.11.2:\n• Latência (ms) agora mostra o ping real da sua conexão, não um valor fixo\n• Contador de FPS mostrando valor real também na área de trabalho\n• Vários ajustes finos na faixa de monitoramento",
-  "releasedAt": "2026-12-29T01:43:21.613Z"
+  "version": "1.11.3",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.3/MagnataOptimizer.zip",
+  "sha256": "fabec057875ecc6df7702dba20a35c57b8b6891fcf4692625b71a521ba103295",
+  "notes": "Novidades da v1.11.3:\n• A barra de monitoramento agora começa desligada ao abrir o app (você liga quando quiser)\n• FPS na área de trabalho estável, sem cair quando você mexe nas janelas",
+  "releasedAt": "2026-12-29T02:30:00.000Z"
 }

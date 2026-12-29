@@ -1,7 +1,7 @@
 {
-  "version": "1.11.0",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.0/MagnataOptimizer.zip",
-  "sha256": "5fdd24fed377b84b6d4d49d211db007f746614fe78cec455ccc579e56b48371d",
-  "notes": "Novidades da v1.11.0:\n• Contador de FPS e ms na tela agora funciona de verdade dentro do jogo\n• Prévia do HUD com cenário animado (igual à aba de mira)\n• Nova limpeza: histórico de pastas do Windows e remoção de arquivos antigos por idade\n• A mira agora começa desligada ao abrir o app (você liga quando quiser)\n• Vários ajustes de estabilidade e desempenho",
-  "releasedAt": "2026-12-28T23:44:17.403Z"
+  "version": "1.11.1",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.1/MagnataOptimizer.zip",
+  "sha256": "6e5d0384725700af4faada536b8b3296c1726faedd0326b660b0b907d9ec6e86",
+  "notes": "Novidades da v1.11.1:\n• Contador de FPS e ms não trava mais depois dos primeiros segundos no jogo\n• FPS e ms agora funcionam também no Windows e na área de trabalho, não só no jogo\n• Acompanha o jogo em foco automaticamente (inclusive a troca de processo do MTA)\n• Mais estabilidade na captura ao vivo",
+  "releasedAt": "2026-12-29T01:23:07.740Z"
 }

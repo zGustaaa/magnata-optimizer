@@ -37,7 +37,15 @@
     document.body.removeChild(ta);
   }
 
-  // ==================== 1) LINK DE INDICAÇÃO (?ref=CODE) ====================
+  // ==================== 1) LINK DE INDICAÇÃO (?ref=CODE) + CAMPO NA COMPRA ====================
+  var REF_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 dias
+  var PIX_CODE_NORMAL = "00020126330014br.gov.bcb.pix011120271291702520400005303986540516.995802BR5917MAGNATA OPTIMIZER6009SAO PAULO62070503***630414FF";
+  var PIX_CODE_REF    = "00020126330014br.gov.bcb.pix011120271291702520400005303986540514.995802BR5917MAGNATA OPTIMIZER6009SAO PAULO62070503***63044E62";
+  var PIX_QR_NORMAL   = "assets/pix-qr.png";
+  var PIX_QR_REF      = "assets/pix-qr-1499.png";
+
+  var activeRefCode = "";
+
   function extractRefFromUrl() {
     try {
       var params = new URLSearchParams(window.location.search || "");
@@ -61,38 +69,241 @@
     return clean;
   }
 
-  function initRefBanner() {
-    var fromUrl = normalizeRef(extractRefFromUrl());
-    var stored = "";
+  function readRefCookie() {
     try {
-      if (fromUrl) {
-        localStorage.setItem(REF_STORAGE_KEY, fromUrl);
-        stored = fromUrl;
-      } else {
-        stored = normalizeRef(localStorage.getItem(REF_STORAGE_KEY) || "");
-      }
-    } catch (_) {
-      stored = fromUrl;
-    }
-    if (!stored) return;
+      var m = document.cookie.match(/(?:^|;\s*)magnata_ref_code=([^;]+)/);
+      return m ? normalizeRef(decodeURIComponent(m[1])) : "";
+    } catch (_) { return ""; }
+  }
 
-    var banners = [
-      { wrap: document.getElementById("ref-banner-top"), code: document.getElementById("ref-banner-top-code"), btn: document.getElementById("ref-banner-top-copy") },
-      { wrap: document.getElementById("ref-banner-buy"), code: document.getElementById("ref-banner-buy-code"), btn: document.getElementById("ref-banner-buy-copy") }
-    ];
-    banners.forEach(function (b) {
-      if (!b.wrap || !b.code) return;
-      b.code.textContent = stored;
-      b.wrap.hidden = false;
-      if (b.btn) {
-        b.btn.addEventListener("click", function () {
-          copyText(stored, b.btn, "Copiar código");
-        });
+  function saveStoredRef(code) {
+    var clean = normalizeRef(code);
+    if (!clean) return;
+    try {
+      localStorage.setItem(REF_STORAGE_KEY, JSON.stringify({ code: clean, exp: Date.now() + REF_TTL_MS }));
+    } catch (_) {}
+    try {
+      document.cookie = "magnata_ref_code=" + encodeURIComponent(clean) + "; max-age=2592000; path=/; SameSite=Lax";
+    } catch (_) {}
+  }
+
+  function clearStoredRef() {
+    try { localStorage.removeItem(REF_STORAGE_KEY); } catch (_) {}
+    try { document.cookie = "magnata_ref_code=; max-age=0; path=/; SameSite=Lax"; } catch (_) {}
+  }
+
+  function loadStoredRef() {
+    try {
+      var raw = localStorage.getItem(REF_STORAGE_KEY);
+      if (raw) {
+        if (raw.charAt(0) === "{") {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.code && (!parsed.exp || Date.now() <= Number(parsed.exp))) {
+            var c = normalizeRef(parsed.code);
+            if (c) return c;
+          }
+          clearStoredRef();
+        } else {
+          // Compatibilidade com código salvo no formato antigo
+          var legacy = normalizeRef(raw);
+          if (legacy) {
+            saveStoredRef(legacy);
+            return legacy;
+          }
+        }
       }
+    } catch (_) {}
+    return readRefCookie();
+  }
+
+  var buyRefForm = document.getElementById("buy-ref-form");
+  var buyRefInput = document.getElementById("buy-ref-input");
+  var buyRefApplyBtn = document.getElementById("buy-ref-apply");
+  var buyRefClearBtn = document.getElementById("buy-ref-clear");
+  var buyRefMsg = document.getElementById("buy-ref-msg");
+  var buyRefDiscordWrap = document.getElementById("buy-ref-discord-wrap");
+  var buyRefCopyDiscordBtn = document.getElementById("buy-ref-copy-discord");
+
+  var buyPriceOldEl = document.getElementById("buy-price-old");
+  var buyPriceValEl = document.getElementById("buy-price-value");
+  var buyPriceNoteEl = document.getElementById("buy-price-note");
+  var pixQrImg = document.getElementById("pix-qr-img");
+  var pixAmountVal = document.getElementById("pix-amount-value");
+  var pixStep1Price = document.getElementById("pix-step1-price");
+  var pixStep2Text = document.getElementById("pix-step2-text");
+  var pixRefNote = document.getElementById("pix-ref-note");
+  var pixCodeInput = document.getElementById("pix-code");
+
+  var refBanners = [
+    { wrap: document.getElementById("ref-banner-top"), code: document.getElementById("ref-banner-top-code"), btn: document.getElementById("ref-banner-top-copy") },
+    { wrap: document.getElementById("ref-banner-buy"), code: document.getElementById("ref-banner-buy-code"), btn: document.getElementById("ref-banner-buy-copy") }
+  ];
+
+  refBanners.forEach(function (b) {
+    if (b.btn) {
+      b.btn.addEventListener("click", function () {
+        if (activeRefCode) copyText(activeRefCode, b.btn, "Copiar código");
+      });
+    }
+  });
+
+  function setBuyRefMessage(text, kind) {
+    if (!buyRefMsg) return;
+    buyRefMsg.textContent = text || "";
+    buyRefMsg.classList.remove("is-ok", "is-err");
+    if (kind === "ok") buyRefMsg.classList.add("is-ok");
+    else if (kind === "err") buyRefMsg.classList.add("is-err");
+  }
+
+  function applyDiscountUi(code) {
+    activeRefCode = code || "";
+    var hasRef = !!activeRefCode;
+
+    if (buyRefForm) buyRefForm.classList.toggle("is-applied", hasRef);
+    if (buyRefInput && hasRef) buyRefInput.value = activeRefCode;
+    if (buyRefClearBtn) buyRefClearBtn.hidden = !hasRef;
+    if (buyRefDiscordWrap) buyRefDiscordWrap.hidden = !hasRef;
+
+    if (buyPriceOldEl) buyPriceOldEl.hidden = !hasRef;
+    if (buyPriceValEl) buyPriceValEl.textContent = hasRef ? "R$ 14,99" : "R$ 16,99";
+    if (buyPriceNoteEl) buyPriceNoteEl.textContent = hasRef ? ("Desconto de indicação (" + activeRefCode + ") aplicado!") : "Preço que cabe no bolso";
+
+    if (pixQrImg) {
+      pixQrImg.src = hasRef ? PIX_QR_REF : PIX_QR_NORMAL;
+      pixQrImg.alt = hasRef ? "QR code Pix de R$ 14,99 do Magnata Optimizer (com desconto de indicação)" : "QR code Pix de R$ 16,99 do Magnata Optimizer";
+    }
+    if (pixAmountVal) pixAmountVal.textContent = hasRef ? "R$ 14,99" : "R$ 16,99";
+    if (pixStep1Price) pixStep1Price.textContent = hasRef ? "R$ 14,99" : "R$ 16,99";
+    if (pixStep2Text) {
+      pixStep2Text.textContent = "";
+      pixStep2Text.appendChild(document.createTextNode(hasRef ? "Mande o comprovante e o código " : "Mande o comprovante no Discord pro "));
+      if (hasRef) {
+        var codeStrong = document.createElement("strong");
+        codeStrong.textContent = activeRefCode;
+        pixStep2Text.appendChild(codeStrong);
+        pixStep2Text.appendChild(document.createTextNode(" no Discord pro "));
+      }
+      var gustaStrong = document.createElement("strong");
+      gustaStrong.textContent = "gustamalandrex";
+      pixStep2Text.appendChild(gustaStrong);
+      pixStep2Text.appendChild(document.createTextNode("."));
+    }
+    if (pixRefNote) {
+      pixRefNote.textContent = hasRef
+        ? ("Código " + activeRefCode + " aplicado! O QR code e o copia e cola abaixo já estão no valor de R$ 14,99.")
+        : "Foi indicado por um amigo ou afiliado? Coloque o código lá em cima pra liberar o Pix de R$ 14,99 na hora.";
+    }
+    if (pixCodeInput) {
+      pixCodeInput.value = hasRef ? PIX_CODE_REF : PIX_CODE_NORMAL;
+    }
+
+    refBanners.forEach(function (b) {
+      if (!b.wrap || !b.code) return;
+      b.code.textContent = hasRef ? activeRefCode : "—";
+      b.wrap.hidden = !hasRef;
     });
   }
 
-  initRefBanner();
+  var refValidating = false;
+  function validateAndApplyRef(raw, source) {
+    var clean = normalizeRef(raw);
+    if (!clean) {
+      if (source === "manual") {
+        setBuyRefMessage("Digite o código de quem te indicou (ex: ABC2345).", "err");
+      }
+      return;
+    }
+    if (refValidating && source === "manual") return;
+    refValidating = true;
+    if (buyRefApplyBtn && source === "manual") {
+      buyRefApplyBtn.disabled = true;
+      buyRefApplyBtn.textContent = "Validando...";
+    }
+    if (source === "manual") setBuyRefMessage("Conferindo o código...", "");
+
+    fetch(API + "/referrals?q=" + encodeURIComponent(clean), { cache: "no-store" })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          return { ok: res.ok, status: res.status, data: data };
+        });
+      })
+      .then(function (r) {
+        if (r.ok && r.data && r.data.ok && r.data.referral_code) {
+          var validCode = normalizeRef(r.data.referral_code) || clean;
+          saveStoredRef(validCode);
+          applyDiscountUi(validCode);
+          setBuyRefMessage("Indicado por " + validCode + " — desconto aplicado! Pague R$ 14,99 no Pix e mande o comprovante + código no Discord.", "ok");
+        } else {
+          if (source === "manual") {
+            setBuyRefMessage((r.data && r.data.message) ? String(r.data.message) : "Código não encontrado. Confere se digitou certinho e tenta de novo.", "err");
+          } else {
+            clearStoredRef();
+            applyDiscountUi("");
+            if (source === "url") {
+              setBuyRefMessage("O código do link (" + clean + ") não foi encontrado. Se tiver outro código, digite acima.", "err");
+            }
+          }
+        }
+      })
+      .catch(function () {
+        if (source === "manual") {
+          setBuyRefMessage("Sem conexão pra validar o código agora. Tenta de novo já já.", "err");
+        } else if (clean) {
+          // Offline fallback: mantém código pré-preenchido pra não perder indicação do link
+          saveStoredRef(clean);
+          applyDiscountUi(clean);
+          setBuyRefMessage("Código " + clean + " preenchido pelo link! Mande este código no Discord junto com o comprovante.", "ok");
+        }
+      })
+      .then(function () {
+        refValidating = false;
+        if (buyRefApplyBtn) {
+          buyRefApplyBtn.disabled = false;
+          buyRefApplyBtn.textContent = "Aplicar código";
+        }
+      });
+  }
+
+  if (buyRefForm) {
+    buyRefForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      validateAndApplyRef(buyRefInput ? buyRefInput.value : "", "manual");
+    });
+  }
+
+  if (buyRefClearBtn) {
+    buyRefClearBtn.addEventListener("click", function () {
+      clearStoredRef();
+      applyDiscountUi("");
+      if (buyRefInput) buyRefInput.value = "";
+      setBuyRefMessage("Código removido. Preço voltou pra R$ 16,99.", "");
+    });
+  }
+
+  if (buyRefCopyDiscordBtn) {
+    buyRefCopyDiscordBtn.addEventListener("click", function () {
+      if (!activeRefCode) return;
+      var msg = "Oi! Paguei o Pix de R$ 14,99 do Magnata Optimizer. Código de indicação: " + activeRefCode;
+      copyText(msg, buyRefCopyDiscordBtn, "Copiar mensagem com código pro Discord");
+    });
+  }
+
+  function initRefFlow() {
+    var fromUrl = normalizeRef(extractRefFromUrl());
+    if (fromUrl) {
+      saveStoredRef(fromUrl);
+      if (buyRefInput) buyRefInput.value = fromUrl;
+      validateAndApplyRef(fromUrl, "url");
+      return;
+    }
+    var stored = loadStoredRef();
+    if (stored) {
+      if (buyRefInput) buyRefInput.value = stored;
+      validateAndApplyRef(stored, "storage");
+    }
+  }
+
+  initRefFlow();
 
   // ==================== 2) ÁREA DE AFILIADOS ====================
   var entryBox = document.getElementById("aff-entry");
@@ -180,7 +391,7 @@
     return [
       {
         title: "Curta e direta (WhatsApp / Discord)",
-        text: "Quer deixar o MTA e o PC bem mais lisos? Testa o Magnata Optimizer! Usando meu link você paga só R$ 14,99 (manda o código " + code + " no Discord na hora da compra): " + link
+        text: "Quer deixar o MTA e o PC bem mais lisos? Testa o Magnata Optimizer! Entrando pelo meu link o desconto já entra sozinho e você paga só R$ 14,99 (código " + code + "): " + link
       },
       {
         title: "Foco em mais FPS e menos travada (MTA e PC todo)",
@@ -336,6 +547,7 @@
   if (tabLogin) tabLogin.addEventListener("click", function () { setAuthMode("login"); });
   if (tabSignup) tabSignup.addEventListener("click", function () { setAuthMode("signup"); });
 
+  if (linkEl) { linkEl.addEventListener("focus", function () { linkEl.select(); }); }
   if (copyLinkBtn) {
     copyLinkBtn.addEventListener("click", function () {
       if (currentProfile) copyText(currentProfile.referral_link, copyLinkBtn, "Copiar link");

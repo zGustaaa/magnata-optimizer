@@ -54,7 +54,7 @@
     <!-- Banner exibido quando o visitante chegou por link de indicação (?ref=CODE) -->
     <div class="ref-banner" id="ref-banner-top" hidden role="status" aria-live="polite">
       <div class="container ref-banner__inner">
-        <p class="ref-banner__text">Você foi indicado! Mande este código no Discord ao pagar pra garantir o desconto (<strong>R$ 14,99</strong>): <strong class="ref-banner__code" id="ref-banner-top-code">—</strong></p>
+        <p class="ref-banner__text">Indicado por <strong class="ref-banner__code" id="ref-banner-top-code">—</strong> · desconto aplicado: <strong>R$ 14,99</strong> no Pix!</p>
         <div class="ref-banner__actions">
           <button class="btn btn--primary btn--sm" type="button" id="ref-banner-top-copy">Copiar código</button>
           <a class="btn btn--ghost btn--sm" href="#comprar">Ir pra Comprar</a>
@@ -835,7 +835,7 @@
       <div class="container">
         <div class="ref-banner ref-banner--inline" id="ref-banner-buy" hidden role="status" aria-live="polite">
           <div class="ref-banner__inner">
-            <p class="ref-banner__text">Você foi indicado! Mande este código no Discord (<strong>gustamalandrex</strong>) ao pagar pra garantir o valor de <strong>R$ 14,99</strong>: <strong class="ref-banner__code" id="ref-banner-buy-code">—</strong></p>
+            <p class="ref-banner__text">Indicado por <strong class="ref-banner__code" id="ref-banner-buy-code">—</strong> · preço atualizado pra <strong>R$ 14,99</strong> no Pix! Envie este código junto com o comprovante pro <strong>gustamalandrex</strong>.</p>
             <button class="btn btn--primary btn--sm" type="button" id="ref-banner-buy-copy">Copiar código</button>
           </div>
         </div>
@@ -854,8 +854,9 @@
                 </span>
                 <span class="price__hud-label">SALDO DA KEY</span>
               </div>
-              <span class="price__value">R$ 16,99</span>
-              <span class="price__note">Preço que cabe no bolso</span>
+              <span class="price__old" id="buy-price-old" hidden>De R$ 16,99</span>
+              <span class="price__value" id="buy-price-value">R$ 16,99</span>
+              <span class="price__note" id="buy-price-note">Preço que cabe no bolso</span>
               <span class="price__market">Lá fora sai uns R$ 39 · aqui por R$ 16,99</span>
             </div>
             <p class="price__promo">Promoção de inauguração: garanta sua key por R$ 16,99 e bora entrar no servidor com o PC liso!</p>
@@ -892,20 +893,36 @@
         <!-- PIX: QR estático de R$ 16,99. A key Pix é o CPF do Gusta (vai dentro do código, é o esperado pra receber Pix).
              Nome do recebedor e cidade ficam dentro do código copia e cola. Pra trocar "MAGNATA OPTIMIZER" ou "SAO PAULO",
              é preciso gerar o código de novo (com o CRC certo) e gerar o QR de novo — não basta editar o texto da página. -->
+        <form class="ref-apply reveal" id="buy-ref-form" novalidate>
+          <div class="ref-apply__head">
+            <label class="ref-apply__label" for="buy-ref-input">Código de quem te indicou (opcional)</label>
+            <p class="ref-apply__hint">Veio por um afiliado ou amigo? Coloque o código aqui pra pagar <strong>R$ 14,99</strong> no Pix em vez de R$ 16,99. Se entrou pelo link dele, já vem preenchido.</p>
+          </div>
+          <div class="ref-apply__row">
+            <input class="depo-form__input ref-apply__input" id="buy-ref-input" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Ex: ABC2345" aria-label="Código de quem te indicou">
+            <button class="btn btn--primary btn--sm" type="submit" id="buy-ref-apply">Aplicar código</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="buy-ref-clear" hidden>Remover</button>
+          </div>
+          <p class="ref-apply__msg" id="buy-ref-msg" role="status" aria-live="polite"></p>
+          <div class="ref-apply__discord" id="buy-ref-discord-wrap" hidden>
+            <button class="btn btn--ghost btn--sm" type="button" id="buy-ref-copy-discord">Copiar mensagem com código pro Discord</button>
+          </div>
+        </form>
+
         <div class="pix reveal" id="pix">
           <div class="pix__qr">
-            <img src="assets/pix-qr.png" width="588" height="588" alt="QR code Pix de R$ 16,99 do Magnata Optimizer">
-            <p class="pix__amount">Pix <strong>R$ 16,99</strong></p>
+            <img id="pix-qr-img" src="assets/pix-qr.png" width="588" height="588" alt="QR code Pix de R$ 16,99 do Magnata Optimizer">
+            <p class="pix__amount">Pix <strong id="pix-amount-value">R$ 16,99</strong></p>
           </div>
           <div class="pix__info">
             <p class="eyebrow">Pagamento via Pix</p>
             <h3 class="pix__title">Pague no Pix e receba sua key</h3>
             <ol class="pix__steps">
-              <li><span>1</span><p>Pague os <strong>R$ 16,99</strong> no Pix (escaneie o QR ou use o copia e cola).</p></li>
-              <li><span>2</span><p>Mande o comprovante no Discord pro <strong>gustamalandrex</strong>.</p></li>
+              <li><span>1</span><p>Pague os <strong id="pix-step1-price">R$ 16,99</strong> no Pix (escaneie o QR ou use o copia e cola).</p></li>
+              <li><span>2</span><p id="pix-step2-text">Mande o comprovante no Discord pro <strong>gustamalandrex</strong>.</p></li>
               <li><span>3</span><p>Receba sua key e ative no app.</p></li>
             </ol>
-            <p class="pix__ref">Foi indicado por um amigo? Você paga <strong>R$ 14,99</strong> — o desconto é combinado no Discord.</p>
+            <p class="pix__ref" id="pix-ref-note">Foi indicado por um amigo ou afiliado? Coloque o código lá em cima pra liberar o Pix de <strong>R$ 14,99</strong> na hora.</p>
             <label class="pix__label" for="pix-code">Pix copia e cola</label>
             <div class="pix__copy">
               <input class="pix__code" id="pix-code" type="text" readonly spellcheck="false" value="00020126330014br.gov.bcb.pix011120271291702520400005303986540516.995802BR5917MAGNATA OPTIMIZER6009SAO PAULO62070503***630414FF" aria-label="Código Pix copia e cola">
@@ -937,8 +954,8 @@
           </li>
           <li class="ref-step reveal">
             <span class="ref-step__num">3</span>
-            <h3>Ele fala o código na compra</h3>
-            <p>Na hora de comprar pelo Discord (<strong>gustamalandrex</strong> ou <strong>silva666157</strong>), seu amigo fala o seu código e paga R$ 14,99.</p>
+            <h3>Ele entra pelo seu link ou digita o código</h3>
+            <p>Quem abre seu link já vem com seu código preenchido na aba <strong>Comprar key</strong> (ou pode digitar na hora) e paga R$ 14,99 no Pix.</p>
           </li>
           <li class="ref-step reveal">
             <span class="ref-step__num">4</span>
@@ -1006,6 +1023,7 @@
                 <input class="depo-form__input aff-share__input" id="aff-link" type="text" readonly spellcheck="false" aria-label="Seu link exclusivo de indicação">
                 <button class="btn btn--primary btn--sm" type="button" id="aff-copy-link">Copiar link</button>
               </div>
+              <p class="aff-share__hint">Quem abrir este link já entra no site com seu código preenchido e o desconto de <strong>R$ 14,99</strong> aplicado no Pix.</p>
               <div class="aff-code-bar">
                 <span>Seu código: <strong class="ref-result__code aff-code-inline" id="aff-code">—</strong></span>
                 <button class="btn btn--ghost btn--sm" type="button" id="aff-copy-code">Copiar código</button>

@@ -1564,3 +1564,70 @@ html.tabs-ready #comprar .pix {
     position: static;
   }
 }
+
+
+/* ==================== CAMPO DE CÓDIGO DE INDICAÇÃO NA COMPRA ==================== */
+.price__old {
+  display: inline-block;
+  margin-bottom: 2px;
+  font-size: 0.92rem;
+  color: var(--muted);
+  text-decoration: line-through;
+  opacity: 0.85;
+}
+.price__old[hidden] { display: none; }
+
+.ref-apply {
+  margin-top: 26px;
+  padding: 20px 22px;
+  background: var(--surface, #14171C);
+  border: 1px solid var(--border, #232830);
+  border-radius: 16px;
+}
+.ref-apply.is-applied {
+  border-color: rgba(139, 255, 60, 0.55);
+  box-shadow: 0 0 0 1px rgba(139, 255, 60, 0.16);
+}
+.ref-apply__head { margin-bottom: 12px; }
+.ref-apply__label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: #E6E9EF;
+  margin-bottom: 4px;
+}
+.ref-apply__hint {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.ref-apply__row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.ref-apply__input {
+  flex: 1 1 200px;
+  min-width: 0;
+  margin: 0;
+  text-transform: uppercase;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.1em;
+}
+.ref-apply__msg {
+  margin: 10px 0 0;
+  min-height: 1.2em;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.ref-apply__msg.is-ok { color: #8BFF3C; font-weight: 700; }
+.ref-apply__msg.is-err { color: #FF6B6B; font-weight: 700; }
+.ref-apply__discord { margin-top: 10px; }
+.ref-apply__discord[hidden] { display: none; }
+
+.aff-share__hint {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}

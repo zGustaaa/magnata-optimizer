@@ -1,7 +1,7 @@
 {
-  "version": "1.11.17",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.17/MagnataOptimizer.zip",
-  "sha256": "c66b550bfa59122e4a30c382f3d5233e6b1d824da6d50725c57e3faee7496e38",
-  "notes": "Novidades da v1.11.17:\n• Corrige o FPS do HUD que ficava travado em 1: contador refeito do zero, mostra SEM SINAL e PAUSADO em vez de números errados\n• Aba Mira: painel de cor completo e opção de mira chroma com cores girando",
-  "releasedAt": "2027-01-01T08:29:02.498Z"
+  "version": "1.11.18",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.18/MagnataOptimizer.zip",
+  "sha256": "14deb77b215c496c1edb6625a11d389ae87f6bd2381238ff1251d71ddf91800f",
+  "notes": "Novidades da v1.11.18:\n• Aba MTA: correr automático (liga/desliga com Delete) e configuração automática da tecla de correr",
+  "releasedAt": "2027-01-01T08:35:02.638Z"
 }

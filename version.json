@@ -1,7 +1,7 @@
 {
-  "version": "1.11.13",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.13/MagnataOptimizer.zip",
-  "sha256": "35d8f6791ae750326e40826ea7b269aa43bb08e053a1b3981abac9b904a036a2",
-  "notes": "Novidades da v1.11.13:\n• Nova aba Disco a 100%: mostra quem está usando o disco agora e pausa os vilões do Windows com um clique, com botão de voltar",
-  "releasedAt": "2027-01-01T04:18:33.627Z"
+  "version": "1.11.14",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.14/MagnataOptimizer.zip",
+  "sha256": "88268dae6f67715faf60ac5fec33c9c8ec0d0d1644cc12fae0dfe8003ab13994",
+  "notes": "Novidades da v1.11.14:\n• HUD novo: FPS com cor por faixa, tempo de quadro, 1% low, valor suavizado e tecla F8 pra mostrar/ocultar; posição e tamanho salvos; fundo novo na prévia do HUD\n• Mira centraliza sozinha na janela do jogo, com opção de alinhar com a mira do MTA\n• Fundos novos e diferentes na aba Mira",
+  "releasedAt": "2027-01-01T07:49:45.052Z"
 }

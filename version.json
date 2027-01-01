@@ -1,7 +1,7 @@
 {
-  "version": "1.11.15",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.15/MagnataOptimizer.zip",
-  "sha256": "475a659e88f30837161e59e2dfc2e53f3a23f3d4fbba2dd6fbeac0739618b786",
-  "notes": "Novidades da v1.11.15:\n• Mira se posiciona sozinha onde fica a mira do jogo: no centro na maioria dos jogos e no ponto certo da mira do MTA\n• HUD novo: FPS com cor por faixa, tempo de quadro, 1% low, valor suavizado e tecla F8 pra mostrar/ocultar; posição e tamanho salvos\n• Fundos novos e diferentes na aba Mira",
-  "releasedAt": "2027-01-01T07:52:31.112Z"
+  "version": "1.11.16",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.16/MagnataOptimizer.zip",
+  "sha256": "605c214bccc18a931e0903ebcf6fe955dd5a429a87358f0fbce0d8f1943684eb",
+  "notes": "Novidades da v1.11.16:\n• Novo botão Deixar como recém-ligado: fecha o que fica rodando escondido, deixa os programas parados em modo econômico e libera a memória sem travar\n• A limpeza automática também ficou mais leve (nunca fecha programas sozinha)\n• O Magnata agora cria um atalho na área de trabalho e no menu Iniciar",
+  "releasedAt": "2027-01-01T08:03:28.833Z"
 }

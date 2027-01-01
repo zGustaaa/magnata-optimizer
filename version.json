@@ -1,7 +1,7 @@
 {
-  "version": "1.11.8",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.8/MagnataOptimizer.zip",
-  "sha256": "8d7a98b6f31c6479adcfdd0a7209dfec98b6ece5cf65f922539c528b2aae2b8d",
-  "notes": "Novidades da v1.11.8:\n• Núcleo turbo pro MTA: mantém o jogo nos núcleos mais rápidos do processador\n• Tirar interrupções do núcleo do jogo (experimental): deixa o núcleo do MTA livre pra menos travadinhas, com cópia de segurança e botão de voltar\n• Calibrar FPS do MTA: você joga 2 minutos e o app sugere o limite que seu PC segura sem oscilar",
-  "releasedAt": "2027-01-01T00:05:14.457Z"
+  "version": "1.11.9",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.9/MagnataOptimizer.zip",
+  "sha256": "6290abb70ea41b61398a617b8d23a0923e484e907b748bd8b00f784ac4ada3e2",
+  "notes": "Novidades da v1.11.9:\n• Limpeza completa bem mais rápida, principalmente em PC mais fraco: varredura e remoção mais leves, sem refazer tudo do zero, e componentes antigos do Windows como opção separada\n• Saúde do PC mais rápida e sem travar o computador: só faz o reparo demorado quando precisa, roda em prioridade baixa e mostra o progresso ao vivo",
+  "releasedAt": "2027-01-01T02:42:24.097Z"
 }

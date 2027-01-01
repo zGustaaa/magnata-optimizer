@@ -1,7 +1,7 @@
 {
-  "version": "1.11.19",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.19/MagnataOptimizer.zip",
-  "sha256": "e47df036833edd48dd2c92202f81be3538f1fe1b05be52eb1ece042a15773dca",
-  "notes": "Novidades da v1.11.19:\n• Aba MTA: removido o correr automático. Quem configurou a tecla pode voltar ao original com um clique.",
-  "releasedAt": "2027-01-01T08:51:08.686Z"
+  "version": "1.11.20",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.20/MagnataOptimizer.zip",
+  "sha256": "08e8c2dc3cc119d81951505454a38777a5998a12285ca37aefc0a432db694d32",
+  "notes": "Novidades da v1.11.20:\n• Limpeza da aba MTA: removido o que sobrou do correr automático.",
+  "releasedAt": "2027-01-01T09:01:55.327Z"
 }

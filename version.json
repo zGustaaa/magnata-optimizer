@@ -1,7 +1,7 @@
 {
-  "version": "1.11.11",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.11/MagnataOptimizer.zip",
-  "sha256": "d9df60dbef006c69618d8b55f124b61f4498633682cda6f07fe936f58b9d039b",
-  "notes": "Novidades da v1.11.11:\n• Limpeza de RAM não trava mais o PC: limpa tudo menos o MTA e o Discord, aos poucos\n• Corrige o progresso da verificação dos arquivos do sistema que ficava parado em 0% na aba Saúde do PC",
-  "releasedAt": "2027-01-01T03:31:00.716Z"
+  "version": "1.11.12",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.12/MagnataOptimizer.zip",
+  "sha256": "2daed7d33075fd9bf6c5342d7885363671e8bea5bbc9058c831c6e5e14efe98f",
+  "notes": "Novidades da v1.11.12:\n• Limpeza dos componentes antigos do Windows mais rápida, com porcentagem e botão de cancelar; ela agora roda por último",
+  "releasedAt": "2027-01-01T04:06:55.119Z"
 }

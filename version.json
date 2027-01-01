@@ -1,7 +1,7 @@
 {
-  "version": "1.11.14",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.14/MagnataOptimizer.zip",
-  "sha256": "88268dae6f67715faf60ac5fec33c9c8ec0d0d1644cc12fae0dfe8003ab13994",
-  "notes": "Novidades da v1.11.14:\n• HUD novo: FPS com cor por faixa, tempo de quadro, 1% low, valor suavizado e tecla F8 pra mostrar/ocultar; posição e tamanho salvos; fundo novo na prévia do HUD\n• Mira centraliza sozinha na janela do jogo, com opção de alinhar com a mira do MTA\n• Fundos novos e diferentes na aba Mira",
-  "releasedAt": "2027-01-01T07:49:45.052Z"
+  "version": "1.11.15",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.15/MagnataOptimizer.zip",
+  "sha256": "475a659e88f30837161e59e2dfc2e53f3a23f3d4fbba2dd6fbeac0739618b786",
+  "notes": "Novidades da v1.11.15:\n• Mira se posiciona sozinha onde fica a mira do jogo: no centro na maioria dos jogos e no ponto certo da mira do MTA\n• HUD novo: FPS com cor por faixa, tempo de quadro, 1% low, valor suavizado e tecla F8 pra mostrar/ocultar; posição e tamanho salvos\n• Fundos novos e diferentes na aba Mira",
+  "releasedAt": "2027-01-01T07:52:31.112Z"
 }

@@ -1,7 +1,7 @@
 {
-  "version": "1.11.16",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.16/MagnataOptimizer.zip",
-  "sha256": "605c214bccc18a931e0903ebcf6fe955dd5a429a87358f0fbce0d8f1943684eb",
-  "notes": "Novidades da v1.11.16:\n• Novo botão Deixar como recém-ligado: fecha o que fica rodando escondido, deixa os programas parados em modo econômico e libera a memória sem travar\n• A limpeza automática também ficou mais leve (nunca fecha programas sozinha)\n• O Magnata agora cria um atalho na área de trabalho e no menu Iniciar",
-  "releasedAt": "2027-01-01T08:03:28.833Z"
+  "version": "1.11.17",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.17/MagnataOptimizer.zip",
+  "sha256": "c66b550bfa59122e4a30c382f3d5233e6b1d824da6d50725c57e3faee7496e38",
+  "notes": "Novidades da v1.11.17:\n• Corrige o FPS do HUD que ficava travado em 1: contador refeito do zero, mostra SEM SINAL e PAUSADO em vez de números errados\n• Aba Mira: painel de cor completo e opção de mira chroma com cores girando",
+  "releasedAt": "2027-01-01T08:29:02.498Z"
 }

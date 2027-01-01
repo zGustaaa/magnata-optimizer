@@ -1,7 +1,7 @@
 {
-  "version": "1.11.12",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.12/MagnataOptimizer.zip",
-  "sha256": "2daed7d33075fd9bf6c5342d7885363671e8bea5bbc9058c831c6e5e14efe98f",
-  "notes": "Novidades da v1.11.12:\n• Limpeza dos componentes antigos do Windows mais rápida, com porcentagem e botão de cancelar; ela agora roda por último",
-  "releasedAt": "2027-01-01T04:06:55.119Z"
+  "version": "1.11.13",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.13/MagnataOptimizer.zip",
+  "sha256": "35d8f6791ae750326e40826ea7b269aa43bb08e053a1b3981abac9b904a036a2",
+  "notes": "Novidades da v1.11.13:\n• Nova aba Disco a 100%: mostra quem está usando o disco agora e pausa os vilões do Windows com um clique, com botão de voltar",
+  "releasedAt": "2027-01-01T04:18:33.627Z"
 }

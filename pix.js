@@ -4,6 +4,12 @@
   var API = "https://magnata-license.magnata-optimizer.workers.dev";
   var PRICE_REGULAR = 2499;
   var PRICE_REF = 2299;
+  var PLANS = {
+    "1d": { cents: 299, days: 1, label: "1 dia" },
+    "7d": { cents: 999, days: 7, label: "7 dias" },
+    "30d": { cents: PRICE_REGULAR, days: 30, label: "30 dias" }
+  };
+  var selectedPlan = "30d";
 
   var stepForm = document.getElementById("pix-step-form");
   var stepQr = document.getElementById("pix-step-qr");
@@ -75,6 +81,9 @@
   }
 
   function computeEffectivePrice() {
+    if (selectedPlan !== "30d") {
+      return { cents: PLANS[selectedPlan].cents, source: null, label: "" };
+    }
     var ref = getActiveRef();
     var refPrice = ref ? PRICE_REF : PRICE_REGULAR;
     if (activeCoupon && activeCoupon.discounted_cents < refPrice) {
@@ -89,13 +98,38 @@
   function refreshPriceUi() {
     var eff = computeEffectivePrice();
     var brl = fmtBrl(eff.cents);
+    var is30 = selectedPlan === "30d";
+    var days = PLANS[selectedPlan].days;
+    var daysTxt = days + (days === 1 ? " dia" : " dias");
+    var periodEl = document.getElementById("buy-price-period");
+    var perkEl = document.getElementById("buy-perk-days");
+    if (periodEl) periodEl.textContent = "key de " + daysTxt;
+    if (perkEl) perkEl.textContent = "✓ Key válida por " + daysTxt + " no teu PC";
+    var refForm = document.getElementById("buy-ref-form");
+    if (refForm) refForm.hidden = !is30;
+    var cLabel = document.getElementById("pix-coupon-label");
+    var cRow = document.querySelector(".pix-coupon-row");
+    if (cLabel) cLabel.hidden = !is30;
+    if (cRow) cRow.hidden = !is30;
+    if (couponMsg) couponMsg.hidden = !is30;
+    var paidTitle = document.getElementById("pix-paid-title");
+    var paidDays = document.getElementById("pix-paid-days");
+    if (paidTitle) paidTitle.textContent = "Tua key de " + daysTxt + " tá pronta 🎉";
+    if (paidDays) paidDays.textContent = daysTxt;
+    document.querySelectorAll(".plan-opt").forEach(function (b) {
+      var on = b.getAttribute("data-plan") === selectedPlan;
+      b.classList.toggle("is-selected", on);
+      b.setAttribute("aria-checked", on ? "true" : "false");
+    });
     if (buyBtn && !buyBtn.disabled) {
       buyBtn.textContent = "Comprar agora no Pix (" + brl + ")";
     }
-    if (buyPriceOldEl) buyPriceOldEl.hidden = eff.cents >= PRICE_REGULAR;
+    if (buyPriceOldEl) buyPriceOldEl.hidden = !is30 || eff.cents >= PRICE_REGULAR;
     if (buyPriceValEl) buyPriceValEl.textContent = brl;
     if (buyPriceNoteEl) {
-      buyPriceNoteEl.textContent = eff.source
+      buyPriceNoteEl.textContent = !is30
+        ? ("Plano de " + daysTxt + ". Código de afiliado e cupom da roleta valem só no plano de 30 dias.")
+        : eff.source
         ? (eff.label + " aplicado no Pix automático!")
         : "Preço que cabe no bolso — ou R$ 22,99 com código de afiliado!";
     }
@@ -209,9 +243,21 @@
   window.__magnataApplyCoupon = function (code) {
     stopTimers();
     showStep("form");
+    selectedPlan = "30d";
+    refreshPriceUi();
     if (couponInput) couponInput.value = code || "";
     applyCouponCode(code);
   };
+
+  function selectPlan(plan) {
+    if (!PLANS[plan]) return;
+    selectedPlan = plan;
+    refreshPriceUi();
+  }
+  document.querySelectorAll(".plan-opt").forEach(function (b) {
+    b.addEventListener("click", function () { selectPlan(b.getAttribute("data-plan")); });
+  });
+  window.__magnataSelectPlan = selectPlan;
 
   window.addEventListener("magnata:refchange", refreshPriceUi);
   refreshPriceUi();
@@ -226,11 +272,13 @@
       return;
     }
 
-    var payload = { email: email, discord: discord };
-    var ref = getActiveRef();
-    if (ref) payload.ref = ref;
-    if (activeCoupon && activeCoupon.code) payload.coupon = activeCoupon.code;
-    else if (couponInput && couponInput.value.trim()) payload.coupon = couponInput.value.trim();
+    var payload = { email: email, discord: discord, plan: selectedPlan };
+    if (selectedPlan === "30d") {
+      var ref = getActiveRef();
+      if (ref) payload.ref = ref;
+      if (activeCoupon && activeCoupon.code) payload.coupon = activeCoupon.code;
+      else if (couponInput && couponInput.value.trim()) payload.coupon = couponInput.value.trim();
+    }
 
     if (buyBtn) { buyBtn.disabled = true; buyBtn.textContent = "Gerando Pix..."; }
     setMsg(formMsg, "Criando teu QR Code Pix...", "");

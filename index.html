@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20270102q">
+  <link rel="stylesheet" href="styles.css?v=20270102r">
 </head>
 <body class="app-shell" data-tab="inicio">
   <a class="skip-link" href="#conteudo">Pular pro conteúdo</a>
@@ -128,7 +128,7 @@
                 Baixar grátis (v1.11.31)
               </a>
               <a class="btn btn--dark btn--lg" href="#comprar">
-                Pegar key · R$ 24,99/30 dias
+                Pegar key · a partir de R$ 2,99
               </a>
             </div>
 
@@ -425,7 +425,7 @@
           <div class="download-panel__copy">
             <span class="sticker sticker--hot">DOWNLOAD OFICIAL · v1.11.31</span>
             <h2 id="download-title">Baixa o Magnata Optimizer grátis</h2>
-            <p>O download é de graça. Pra destravar todas as abas no teu PC, tu só precisa de uma key de licença de 30 dias (<a href="#comprar">R$ 24,99</a> — ou <strong>R$ 22,99</strong> com código de indicação).</p>
+            <p>O download é de graça. Pra destravar todas as abas no teu PC, tu só precisa de uma key de licença: <a href="#comprar">1 dia por R$ 2,99, 7 dias por R$ 9,99 ou 30 dias por R$ 24,99</a> (ou <strong>R$ 22,99</strong> no de 30 dias com código de indicação).</p>
             <div class="download-panel__btns">
               <a class="btn btn--lime btn--lg" href="https://github.com/zGustaaa/magnata-optimizer/releases/latest/download/MagnataOptimizer.zip" target="_blank" rel="noopener noreferrer">
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
@@ -458,10 +458,30 @@
         <div class="section__head section__head--tight">
           <span class="sticker sticker--lime">GARANTA TUA KEY</span>
           <h2 id="comprar-title">Comprar a key</h2>
-          <p class="section__sub">Paga no Pix automático aqui do lado e tua key de 30 dias aparece na tela na hora — ou chama a gente no Discord.</p>
+          <p class="section__sub">Escolhe teu plano (1, 7 ou 30 dias), paga no Pix automático e tua key aparece na tela na hora — ou chama a gente no Discord.</p>
         </div>
 
         <div class="buy-bento">
+          <!-- ESCOLHA DO PLANO -->
+          <div class="plan-picker" id="plan-picker" role="radiogroup" aria-label="Escolhe teu plano">
+            <button type="button" class="plan-opt" data-plan="1d" role="radio" aria-checked="false">
+              <span class="plan-opt__name">1 DIA</span>
+              <span class="plan-opt__price">R$ 2,99</span>
+              <span class="plan-opt__per">R$ 2,99 por dia · pra testar</span>
+            </button>
+            <button type="button" class="plan-opt" data-plan="7d" role="radio" aria-checked="false">
+              <span class="plan-opt__name">7 DIAS</span>
+              <span class="plan-opt__price">R$ 9,99</span>
+              <span class="plan-opt__per">R$ 1,43 por dia · uma semana</span>
+            </button>
+            <button type="button" class="plan-opt is-selected" data-plan="30d" role="radio" aria-checked="true">
+              <span class="plan-opt__badge">MAIS VANTAJOSO</span>
+              <span class="plan-opt__name">30 DIAS</span>
+              <span class="plan-opt__price">R$ 24,99</span>
+              <span class="plan-opt__per">R$ 0,83 por dia · o mais barato por dia</span>
+            </button>
+          </div>
+
           <!-- COLUNA 1: PREÇO -->
           <div class="comic-card comic-card--lime price-card">
             <div class="price-card__top">
@@ -470,10 +490,10 @@
             </div>
             <span class="price__old" id="buy-price-old" hidden>De R$ 24,99</span>
             <div class="price__value" id="buy-price-value">R$ 24,99</div>
-            <p class="price__period">key de 30 dias</p>
+            <p class="price__period" id="buy-price-period">key de 30 dias</p>
             <p class="price__note" id="buy-price-note">Preço que cabe no bolso — ou R$ 22,99 com código de afiliado!</p>
             <ul class="price__perks">
-              <li>✓ Key válida por 30 dias no teu PC</li>
+              <li id="buy-perk-days">✓ Key válida por 30 dias no teu PC</li>
               <li>✓ Todas as abas liberadas (Otimizador, MTA, Clock, RAM, Disco, Saúde, Limpeza, HUD e 28 Miras)</li>
               <li>✓ Atualizações automáticas inclusas</li>
               <li>✓ Suporte direto no Discord da comunidade</li>
@@ -531,7 +551,7 @@
             <form class="pix-step" id="pix-step-form" novalidate>
               <span class="sticker sticker--lime">ENTREGA AUTOMÁTICA</span>
               <h3 class="pix-step__title">Comprar agora no Pix</h3>
-              <p class="pix-step__sub">Pagou no Pix, tua key de 30 dias aparece aqui na tela na hora — sem esperar ninguém.</p>
+              <p class="pix-step__sub">Pagou no Pix, tua key aparece aqui na tela na hora — sem esperar ninguém.</p>
 
               <label class="field-label" for="pix-email">Teu e-mail</label>
               <input class="field-input" id="pix-email" type="email" maxlength="120" autocomplete="email" placeholder="seuemail@gmail.com" required>
@@ -539,7 +559,7 @@
               <label class="field-label" for="pix-discord">Teu Discord (opcional)</label>
               <input class="field-input" id="pix-discord" type="text" maxlength="60" autocomplete="nickname" placeholder="Ex: seunick">
 
-              <label class="field-label" for="pix-coupon-input">Cupom da Roleta (opcional)</label>
+              <label class="field-label" id="pix-coupon-label" for="pix-coupon-input">Cupom da Roleta (opcional, só no plano de 30 dias)</label>
               <div class="pix-coupon-row">
                 <input class="field-input" id="pix-coupon-input" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Ex: MAG-XXXX-XXXX">
                 <button class="btn btn--dark btn--xs" type="button" id="pix-coupon-apply">Aplicar</button>
@@ -581,12 +601,12 @@
             <!-- ETAPA 3: PAGAMENTO CONFIRMADO + KEY -->
             <div class="pix-step pix-paid" id="pix-step-paid" hidden>
               <span class="sticker sticker--lime">PAGAMENTO CAIU!</span>
-              <h3 class="pix-step__title">Tua key de 30 dias tá pronta 🎉</h3>
+              <h3 class="pix-step__title" id="pix-paid-title">Tua key de 30 dias tá pronta 🎉</h3>
               <div class="pix-key-box">
                 <input class="field-input pix-key-input" id="pix-key-output" type="text" readonly spellcheck="false" aria-label="Sua key do Magnata Optimizer">
                 <button class="btn btn--lime btn--sm" type="button" id="pix-key-copy">Copiar minha key</button>
               </div>
-              <p class="pix-save-warn">Salva essa key num lugar seguro (bloco de notas ou zap) — ela vale 30 dias no teu PC.</p>
+              <p class="pix-save-warn">Salva essa key num lugar seguro (bloco de notas ou zap) — ela vale <span id="pix-paid-days">30 dias</span> no teu PC.</p>
               <ol class="pix-steps">
                 <li><span>1</span><p>Baixa e abre o <strong>Magnata Optimizer</strong> no teu PC.</p></li>
                 <li><span>2</span><p>Cola tua key na tela inicial do app.</p></li>
@@ -1409,10 +1429,10 @@
     </div>
   </div>
 
-  <script src="script.js?v=20270102q" defer></script>
-  <script src="pix.js?v=20270102q" defer></script>
-  <script src="roleta.js?v=20270102q" defer></script>
-  <script src="reviews.js?v=20270102q" defer></script>
-  <script src="affiliate.js?v=20270102q" defer></script>
+  <script src="script.js?v=20270102r" defer></script>
+  <script src="pix.js?v=20270102r" defer></script>
+  <script src="roleta.js?v=20270102r" defer></script>
+  <script src="reviews.js?v=20270102r" defer></script>
+  <script src="affiliate.js?v=20270102r" defer></script>
 </body>
 </html>

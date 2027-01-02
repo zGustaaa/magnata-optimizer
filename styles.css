@@ -1740,3 +1740,48 @@ kbd {
   .roleta-fields-row { grid-template-columns: 1fr; }
   .roleta-qr-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
 }
+
+/* Escolha de plano (1 / 7 / 30 dias) */
+.plan-picker {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.plan-opt {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 9px 14px 8px;
+  text-align: left;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font: inherit;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.plan-opt:hover { border-color: #3A4352; transform: translateY(-1px); }
+.plan-opt.is-selected {
+  border-color: #8BFF3C;
+  box-shadow: 0 0 0 1px #8BFF3C, 0 0 18px rgba(139, 255, 60, 0.22);
+  background: linear-gradient(180deg, rgba(139, 255, 60, 0.08), rgba(139, 255, 60, 0.02)), var(--surface);
+}
+.plan-opt__name { font-weight: 800; font-size: 0.78rem; letter-spacing: 0.08em; color: #8A94A3; }
+.plan-opt.is-selected .plan-opt__name { color: #8BFF3C; }
+.plan-opt__price { font-family: var(--font-display); font-size: 1.55rem; line-height: 1; color: #FFFFFF; }
+.plan-opt.is-selected .plan-opt__price { color: #8BFF3C; }
+.plan-opt__per { font-size: 0.72rem; color: #8A94A3; }
+.plan-opt__badge {
+  position: absolute; top: -10px; right: 12px;
+  padding: 2px 8px; border-radius: 999px;
+  background: #8BFF3C; color: #0B0D10;
+  font-size: 0.64rem; font-weight: 900; letter-spacing: 0.06em;
+}
+@media (max-width: 600px) {
+  .plan-picker { grid-template-columns: 1fr; gap: 10px; }
+  .plan-opt { padding: 8px 12px; }
+}

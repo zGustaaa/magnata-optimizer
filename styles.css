@@ -1876,3 +1876,15 @@ kbd {
   .nav__link-face { padding: 5px 7px; }
   .nav__wheel-ico { width: 13px; height: 13px; }
 }
+
+/* Prévia B — faixa de luz diagonal e vinheta — fundo do Início */
+#inicio.hero {
+  background-color: #0B0D10;
+  background-image:
+    linear-gradient(125deg, transparent 43%, rgba(139, 255, 60, 0.035) 49%, rgba(139, 255, 60, 0.11) 54%, rgba(139, 255, 60, 0.035) 57%, transparent 64%),
+    linear-gradient(125deg, transparent 68%, rgba(139, 255, 60, 0.045) 69%, transparent 70%),
+    radial-gradient(ellipse at 60% 45%, #14171C 0%, #14171C 25%, #0B0D10 78%);
+  background-size: auto;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}

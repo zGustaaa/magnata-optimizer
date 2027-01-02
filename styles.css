@@ -1641,6 +1641,8 @@ kbd {
 .roleta-result__head h3 { font-family: var(--font-display); font-size: 1.45rem; color: var(--lime); }
 .roleta-result__head p { font-size: 0.8rem; color: var(--muted); }
 .roleta-how { font-size: 0.76rem; color: var(--muted); }
+.roleta-prizes__how { margin: 0 0 6px; }
+.roleta-prizes__how[hidden] { display: none; }
 .roleta-coupon-box {
   background: rgba(255, 225, 77, 0.08); border: 1.5px solid rgba(255, 225, 77, 0.45);
   border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;

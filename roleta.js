@@ -1041,6 +1041,8 @@
     if (!wrap || !ul) return;
     var list = readStore(STORE_PRIZES, []);
     ul.textContent = "";
+    var how = document.getElementById(listId + "-how");
+    if (how) how.hidden = !(Array.isArray(list) && list.slice(0, 5).some(function (p) { return !!p.license_key; }));
     if (!Array.isArray(list) || !list.length) { wrap.hidden = true; return; }
     wrap.hidden = false;
     list.slice(0, 5).forEach(function (p) {
@@ -1065,6 +1067,8 @@
   function renderPrizes() {
     fillPrizeList("roleta-prizes", "roleta-prizes-list");
     fillPrizeList("roleta-prizes-form", "roleta-prizes-form-list");
+    var pf = document.getElementById("roleta-prizes-form");
+    if (pf && stepForm.hidden) pf.hidden = true;
   }
 
   function showReady(order) {

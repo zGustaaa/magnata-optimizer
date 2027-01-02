@@ -1604,6 +1604,7 @@ kbd {
 .caixa-card--rare { border-color: #9A66FF; background: linear-gradient(180deg, #2A1D42, #161024); color: #E2CEFF; }
 .caixa-card--gold { border-color: #FFD13B; background: linear-gradient(180deg, #3D2E0F, #1E170A); color: #FFE678; }
 .caixa-card--epic { border-color: #8BFF3C; background: linear-gradient(180deg, #1C3D12, #0F1F0B); color: #8BFF3C; box-shadow: 0 0 14px rgba(139, 255, 60, 0.35); }
+.caixa-card--goldfire { border-color: #FF9F1C; background: linear-gradient(180deg, #5C2E06, #261004); color: #FFE875; box-shadow: 0 0 16px rgba(255, 168, 38, 0.55); }
 .caixa-card--legend { border-color: #FF4D6A; background: linear-gradient(180deg, #4B131F, #200A10); color: #FF758B; box-shadow: 0 0 16px rgba(255, 77, 106, 0.45); }
 .caixa-card.is-landed { transform: scale(1.06); box-shadow: 0 0 22px rgba(139, 255, 60, 0.75); border-color: var(--lime); }
 
@@ -1615,6 +1616,7 @@ kbd {
 .rar-dot--rare { color: #D8B8FF; border-color: #9A66FF; }
 .rar-dot--gold { color: #FFE14D; border-color: #FFD13B; }
 .rar-dot--epic { color: #8BFF3C; border-color: #8BFF3C; }
+.rar-dot--goldfire { color: #FFB830; border-color: #FF9F1C; }
 .rar-dot--legend { color: #FF6B7E; border-color: #FF4D6A; }
 
 .roleta-side-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -1674,7 +1676,9 @@ kbd {
 .rar-tag--rare { color: #D5B8FF; }
 .rar-tag--gold { color: #FFE14D; }
 .rar-tag--epic { color: #8BFF3C; }
+.rar-tag--goldfire { color: #FFB830; }
 .rar-tag--legend { color: #FF6B7E; }
+#roleta-key-block[hidden] { display: none; }
 
 .roleta-recent-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
 .roleta-recent__item {

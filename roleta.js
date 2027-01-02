@@ -5,12 +5,12 @@
 
   // Exatamente na mesma ordem do servidor (ROULETTE_SLICES)
   var SLICES = [
-    { index: 0, label: "1 DIA", shortLabel: "1 DIA", sub: "Key 24h", days: 1, coupon: 0, odds: "35%", color: "#1E2633", gradInner: "#283E5C", gradOuter: "#111A29", rimTint: "#6892C4", pillBorder: "#567AA8", text: "#EAF3FF", rarity: "common" },
-    { index: 1, label: "1 DIA + 10% OFF", shortLabel: "1D + 10%", sub: "Key + Cupom", days: 1, coupon: 10, odds: "20%", color: "#362C14", gradInner: "#6E4F12", gradOuter: "#261A05", rimTint: "#FFD13B", pillBorder: "#E5B429", text: "#FFE875", rarity: "gold" },
+    { index: 0, label: "1 DIA", shortLabel: "1 DIA", sub: "Key 24h", days: 1, coupon: 0, odds: "55%", color: "#1E2633", gradInner: "#283E5C", gradOuter: "#111A29", rimTint: "#6892C4", pillBorder: "#567AA8", text: "#EAF3FF", rarity: "common" },
+    { index: 1, label: "25% OFF", shortLabel: "25% OFF", sub: "Cupom 30d", days: 0, coupon: 25, odds: "10%", color: "#362C14", gradInner: "#755312", gradOuter: "#261A05", rimTint: "#FFD13B", pillBorder: "#E5B429", text: "#FFE875", rarity: "gold" },
     { index: 2, label: "2 DIAS", shortLabel: "2 DIAS", sub: "Key 48h", days: 2, coupon: 0, odds: "15%", color: "#281D3D", gradInner: "#4E2B85", gradOuter: "#1E0F38", rimTint: "#A774FF", pillBorder: "#9660F5", text: "#EBD8FF", rarity: "rare" },
-    { index: 3, label: "1 DIA + 20% OFF", shortLabel: "1D + 20%", sub: "Key + Cupom", days: 1, coupon: 20, odds: "12%", color: "#453312", gradInner: "#82590F", gradOuter: "#2D1D04", rimTint: "#FFD84D", pillBorder: "#F2BE24", text: "#FFED8A", rarity: "gold" },
+    { index: 3, label: "35% OFF", shortLabel: "35% OFF", sub: "Cupom 30d", days: 0, coupon: 35, odds: "5%", color: "#453312", gradInner: "#94620D", gradOuter: "#301E04", rimTint: "#FFE055", pillBorder: "#F7C628", text: "#FFF099", rarity: "gold" },
     { index: 4, label: "3 DIAS", shortLabel: "3 DIAS", sub: "Key 72h", days: 3, coupon: 0, odds: "8%", color: "#331F4F", gradInner: "#6531AD", gradOuter: "#261047", rimTint: "#BD8AFF", pillBorder: "#AE74FF", text: "#F3E5FF", rarity: "rare" },
-    { index: 5, label: "1 DIA + 30% OFF", shortLabel: "1D + 30%", sub: "Key + Cupom", days: 1, coupon: 30, odds: "5%", color: "#573B0E", gradInner: "#99640A", gradOuter: "#362003", rimTint: "#FFE36E", pillBorder: "#FFD033", text: "#FFF3A8", rarity: "gold" },
+    { index: 5, label: "50% OFF", shortLabel: "50% OFF", sub: "SUPER CUPOM", days: 0, coupon: 50, odds: "2%", color: "#5C2A06", gradInner: "#C75A08", gradOuter: "#421405", rimTint: "#FFAA2B", pillBorder: "#FFAE2B", text: "#FFF4B8", rarity: "goldfire" },
     { index: 6, label: "7 DIAS", shortLabel: "7 DIAS", sub: "Semana toda", days: 7, coupon: 0, odds: "3,5%", color: "#1C3B14", gradInner: "#337D16", gradOuter: "#0E2906", rimTint: "#8BFF3C", pillBorder: "#8BFF3C", text: "#C5FF94", rarity: "epic" },
     { index: 7, label: "15 DIAS", shortLabel: "15 DIAS", sub: "PRÊMIO MÁXIMO", days: 15, coupon: 0, odds: "1,5%", color: "#4A151D", gradInner: "#B52035", gradOuter: "#3A0810", rimTint: "#FF5C47", pillBorder: "#FF5B4A", text: "#FFF1C4", rarity: "legend" }
   ];
@@ -44,7 +44,10 @@
 
   var resTitle = document.getElementById("roleta-res-title");
   var resSub = document.getElementById("roleta-res-sub");
+  var resKeyBlock = document.getElementById("roleta-key-block");
   var resKey = document.getElementById("roleta-res-key");
+  var resUpsellText = document.getElementById("roleta-upsell-text");
+  var resUpsellBuy = document.getElementById("roleta-upsell-buy");
   var resKeyCopy = document.getElementById("roleta-res-key-copy");
   var resCouponBox = document.getElementById("roleta-coupon-box");
   var resCouponCode = document.getElementById("roleta-coupon-code");
@@ -173,12 +176,12 @@
   function launchConfetti(sliceIdx) {
     if (!fxCanvas || prefersReducedMotion()) return;
     var slice = SLICES[sliceIdx] || SLICES[0];
-    var isJackpot = slice.rarity === "legend" || slice.rarity === "epic";
+    var isJackpot = slice.rarity === "legend" || slice.rarity === "epic" || slice.rarity === "goldfire";
     var count = isJackpot ? 95 : 48;
     var palette = isJackpot
       ? (slice.rarity === "legend" ? ["#FF5B4A", "#FFE866", "#8BFF3C", "#FFFFFF", "#FF9F1C"] : ["#8BFF3C", "#D6FF9E", "#FFE866", "#FFFFFF", "#45E520"])
       : ["#8BFF3C", "#FFE866", "#BD8AFF", "#EAF3FF", "#56D4FF"];
-    fxBurstColor = slice.rarity === "legend" ? "#FF5C47" : (slice.rarity === "gold" ? "#FFD84D" : "#8BFF3C");
+    fxBurstColor = slice.rarity === "legend" ? "#FF5C47" : (slice.rarity === "goldfire" ? "#FFAA2B" : (slice.rarity === "gold" ? "#FFD84D" : "#8BFF3C"));
     fxBurstAlpha = isJackpot ? 0.92 : 0.65;
     fxParticles = [];
     var cx = 210;
@@ -460,19 +463,20 @@
       ctx.clip();
       ctx.beginPath();
       ctx.arc(cx, cy, r - 2, start, end);
-      ctx.lineWidth = (slice.rarity === "legend" || slice.rarity === "epic") ? 5.5 : 3;
+      var isSpecial = slice.rarity === "legend" || slice.rarity === "epic" || slice.rarity === "goldfire";
+      ctx.lineWidth = isSpecial ? 5.5 : 3;
       ctx.strokeStyle = slice.rimTint;
-      ctx.globalAlpha = (slice.rarity === "legend" || slice.rarity === "epic") ? 0.85 : 0.45;
+      ctx.globalAlpha = isSpecial ? 0.88 : 0.45;
       ctx.stroke();
       ctx.globalAlpha = 1;
 
       // Shimmer sutil em 7 DIAS (epic) e 15 DIAS (legend)
-      if ((slice.rarity === "epic" || slice.rarity === "legend") && !reduced) {
+      if ((slice.rarity === "epic" || slice.rarity === "legend" || slice.rarity === "goldfire") && !reduced) {
         var sweep = ((t * 0.00055 + i * 0.37) % 1.4) - 0.2;
         var sx = cx + Math.cos(mid) * (hubR + sweep * (r - hubR));
         var sy = cy + Math.sin(mid) * (hubR + sweep * (r - hubR));
         var shGrad = ctx.createRadialGradient(sx, sy, 2, sx, sy, 48);
-        shGrad.addColorStop(0, slice.rarity === "legend" ? "rgba(255, 232, 140, 0.36)" : "rgba(180, 255, 115, 0.32)");
+        shGrad.addColorStop(0, slice.rarity === "epic" ? "rgba(180, 255, 115, 0.32)" : "rgba(255, 230, 128, 0.40)");
         shGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
         ctx.fillStyle = shGrad;
         ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
@@ -542,8 +546,9 @@
       if (onLeft) ctx.rotate(Math.PI);
 
       var isDiscount = sl.coupon > 0;
-      var pillW = isDiscount ? 104 : 92;
-      var pillH = isDiscount ? 31 : 28;
+      var isSpecialPill = sl.rarity === "legend" || sl.rarity === "epic" || sl.rarity === "goldfire";
+      var pillW = isDiscount ? 98 : 92;
+      var pillH = 29;
       var px0 = -pillW / 2;
       var py0 = -pillH / 2;
 
@@ -559,17 +564,17 @@
 
       // Borda colorida pela raridade
       roundRectPath(ctx, px0, py0, pillW, pillH, 9);
-      ctx.lineWidth = (sl.rarity === "legend" || sl.rarity === "epic") ? 2 : 1.45;
+      ctx.lineWidth = isSpecialPill ? 2 : 1.45;
       ctx.strokeStyle = sl.pillBorder;
-      if (sl.rarity === "legend" || sl.rarity === "epic") {
+      if (isSpecialPill) {
         ctx.shadowColor = sl.pillBorder;
-        ctx.shadowBlur = 8;
+        ctx.shadowBlur = 9;
       }
       ctx.stroke();
       ctx.shadowBlur = 0;
 
       if (!isDiscount) {
-        // Fatia de dias: Logo Magnata M + Nome do prêmio ("1 DIA", "7 DIAS", "15 DIAS")
+        // Fatia de key: só Logo Magnata M + Nome do prêmio ("1 DIA", "7 DIAS", "15 DIAS")
         drawMiniLogo(ctx, px0 + 15, 0, 20);
         ctx.fillStyle = sl.text;
         ctx.font = "900 12.5px 'Plus Jakarta Sans', sans-serif";
@@ -577,23 +582,17 @@
         ctx.textBaseline = "middle";
         ctx.fillText(sl.shortLabel, px0 + 15 + (pillW - 22) / 2, 0.5);
       } else {
-        // Fatia de desconto: Logo Magnata (1 dia garantido) + texto 2 linhas + Badge % dourado
-        drawMiniLogo(ctx, px0 + 13, 0, 17);
-        drawPercentTag(ctx, px0 + pillW - 13, 0, 17);
-
+        // Fatia de cupom: só Badge % dourado + Nome ("25% OFF", "35% OFF", "50% OFF")
+        drawPercentTag(ctx, px0 + 15, 0, 19);
+        ctx.fillStyle = sl.text;
+        ctx.font = "900 12.5px 'Plus Jakarta Sans', sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillStyle = "#C9E0C0";
-        ctx.font = "800 8.5px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillText("1 DIA", 0, -6.2);
-
-        ctx.fillStyle = sl.text;
-        ctx.font = "900 11.5px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillText("+" + sl.coupon + "% OFF", 0, 6.2);
+        ctx.fillText(sl.shortLabel, px0 + 15 + (pillW - 22) / 2, 0.5);
       }
 
-      // Pequena estrela/coroa no 15 DIAS perto da borda externa da fatia
-      if (sl.rarity === "legend") {
+      // Pequena estrela nos jackpots (15 DIAS e 50% OFF) perto da borda externa da fatia
+      if (sl.rarity === "legend" || sl.rarity === "goldfire") {
         ctx.restore();
         ctx.save();
         ctx.translate(cx, cy);
@@ -700,18 +699,19 @@
 
     var art = document.createElement("div");
     art.className = "caixa-card__art";
-    var img = document.createElement("img");
-    img.className = "caixa-card__logo";
-    img.src = "assets/logo-192.png";
-    img.alt = "Magnata Optimizer";
-    img.width = 28;
-    img.height = 28;
-    art.appendChild(img);
     if (slice.coupon > 0) {
       var pct = document.createElement("span");
       pct.className = "caixa-card__pct";
       pct.textContent = "%";
       art.appendChild(pct);
+    } else {
+      var img = document.createElement("img");
+      img.className = "caixa-card__logo";
+      img.src = "assets/logo-192.png";
+      img.alt = "Magnata Optimizer";
+      img.width = 28;
+      img.height = 28;
+      art.appendChild(img);
     }
 
     var title = document.createElement("strong");
@@ -750,8 +750,8 @@
     }
     if (spinBtn && !spinBtn.disabled) {
       spinBtn.textContent = currentMode === "caixa"
-        ? "ABRIR CAIXA POR R$ 1 (sempre sai key)"
-        : "GIRAR POR R$ 1 (sempre sai key)";
+        ? "ABRIR CAIXA POR R$ 1 (sempre sai prêmio)"
+        : "GIRAR POR R$ 1 (sempre sai prêmio)";
     }
     if (currentMode === "caixa") populateCaixaIdle();
     else drawWheel(currentAngle, performance.now());
@@ -848,7 +848,7 @@
         }
         triggerPointerLand();
         var wonSlice = SLICES[sliceIdx] || SLICES[0];
-        playWinChime(wonSlice.rarity === "epic" || wonSlice.rarity === "legend");
+        playWinChime(wonSlice.rarity === "epic" || wonSlice.rarity === "legend" || wonSlice.rarity === "goldfire");
         launchConfetti(sliceIdx);
         drawWheel(currentAngle, performance.now());
         if (onDone) onDone();
@@ -892,19 +892,30 @@
 
   function renderResult(data) {
     var slice = SLICES[data.prize_slice] || SLICES[0];
+    var isCouponOnly = Boolean(data.coupon_code && data.coupon_percent && !data.license_key);
     if (resTitle) resTitle.textContent = "Caiu: " + (data.prize_label || slice.label) + "! 🎉";
-    var days = data.prize_days || slice.days || 1;
-    if (resSub) resSub.textContent = "Tua key de " + days + (days === 1 ? " dia" : " dias") + " tá liberada aqui embaixo:";
-    if (resKey) resKey.value = data.license_key || "";
 
-    if (data.coupon_code && data.coupon_percent) {
+    if (isCouponOnly) {
+      var pct = Number(data.coupon_percent);
+      var discounted = (Math.round((1699 * (100 - pct)) / 100) / 100).toFixed(2).replace(".", ",");
+      if (resSub) resSub.textContent = "Tu ganhou cupom de " + pct + "% OFF — o plano de 30 dias sai por R$ " + discounted + "!";
+      if (resKeyBlock) resKeyBlock.hidden = true;
+      if (resKey) resKey.value = "";
       wonCouponCode = data.coupon_code;
       if (resCouponBox) resCouponBox.hidden = false;
       if (resCouponCode) resCouponCode.value = data.coupon_code;
-      if (resCouponDesc) resCouponDesc.textContent = "Bônus: " + data.coupon_percent + "% OFF no plano de 30 dias (vale por 48h, uso único)!";
+      if (resCouponDesc) resCouponDesc.textContent = "Cupom de " + pct + "% OFF no plano de 30 dias (vale por 48h, uso único):";
+      if (resUpsellText) resUpsellText.textContent = "Quer tentar uma key agora?";
+      if (resUpsellBuy) resUpsellBuy.hidden = true;
     } else {
+      var days = data.prize_days || slice.days || 1;
+      if (resSub) resSub.textContent = "Tua key de " + days + (days === 1 ? " dia" : " dias") + " tá liberada aqui embaixo:";
+      if (resKeyBlock) resKeyBlock.hidden = false;
+      if (resKey) resKey.value = data.license_key || "";
       wonCouponCode = "";
       if (resCouponBox) resCouponBox.hidden = true;
+      if (resUpsellText) resUpsellText.innerHTML = "Curtiu? Pega o plano de 30 dias por <strong>R$ 16,99</strong>";
+      if (resUpsellBuy) resUpsellBuy.hidden = false;
     }
     showStep("result");
     loadRecent();
@@ -931,7 +942,7 @@
         .then(function (r) { return r.json().catch(function () { return {}; }); })
         .then(function (d) {
           if (!d || !d.ok) return;
-          if (d.status === "paid" && d.license_key) {
+          if (d.status === "paid" && (d.license_key || d.coupon_code)) {
             stopTimers();
             var idx = typeof d.prize_slice === "number" ? d.prize_slice : 0;
             setMsg(qrMsg, "Pagamento caiu! Girando...", "ok");
@@ -1110,7 +1121,7 @@
           return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, data: d }; });
         })
         .then(function (r) {
-          if (r.ok && r.data && r.data.ok && r.data.license_key) {
+          if (r.ok && r.data && r.data.ok && (r.data.license_key || r.data.coupon_code)) {
             if (freeCodeInput) freeCodeInput.value = "";
             if (freeBox) freeBox.hidden = true;
             setMsg(formMsg, "Giro grátis liberado! Sorteando...", "ok");
@@ -1210,8 +1221,8 @@
         prize_slice: demoSlice,
         prize_label: sl.label,
         prize_days: sl.days,
-        license_key: "MAGNATA-ROL1-2027-DEMO",
-        coupon_code: sl.coupon > 0 ? "MAG-8K2P-4Q9X" : "",
+        license_key: sl.days > 0 ? "MAGNATA-ROL1-2027-DEMO" : null,
+        coupon_code: sl.coupon > 0 ? "MAG-8K2P-4Q9X" : null,
         coupon_percent: sl.coupon || 0,
       });
     } else {

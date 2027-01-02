@@ -1,8 +1,9 @@
+/* Interações leves do Magnata Optimizer: menu mobile, copiar Discord e prévia de cores/chroma da mira */
 (function () {
   "use strict";
 
-  // Mobile menu toggle
-  var menuBtn = document.querySelector(".menu-btn");
+  // 1) Menu mobile
+  var menuBtn = document.getElementById("menu-btn");
   var nav = document.getElementById("menu");
   if (menuBtn && nav) {
     menuBtn.addEventListener("click", function () {
@@ -17,117 +18,58 @@
     });
   }
 
-  // Copy Discord username buttons
+  // 2) Botões de copiar usuário do Discord
   var copyStatus = document.getElementById("copy-status");
-  var copyButtons = document.querySelectorAll(".copy-btn[data-copy]");
-  for (var i = 0; i < copyButtons.length; i++) {
+  var copyBtns = document.querySelectorAll(".copy-btn[data-copy]");
+  for (var i = 0; i < copyBtns.length; i++) {
     (function (btn) {
-      var timer = 0;
+      var idle = btn.textContent;
       btn.addEventListener("click", function () {
-        var text = btn.getAttribute("data-copy") || "";
-        var label = btn.querySelector("span");
-        var done = function () {
+        var val = btn.getAttribute("data-copy") || "";
+        function ok() {
+          btn.textContent = "Copiado!";
           btn.classList.add("is-copied");
-          if (label) label.textContent = "Copiado!";
-          if (copyStatus) copyStatus.textContent = "Usuário " + text + " copiado.";
-          clearTimeout(timer);
-          timer = setTimeout(function () {
+          if (copyStatus) copyStatus.textContent = "Usuário " + val + " copiado.";
+          setTimeout(function () {
+            btn.textContent = idle;
             btn.classList.remove("is-copied");
-            if (label) label.textContent = "Copiar";
-          }, 2200);
-        };
+          }, 2000);
+        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, done);
+          navigator.clipboard.writeText(val).then(ok, function () { fallbackCopy(val, ok); });
         } else {
-          var ta = document.createElement("textarea");
-          ta.value = text;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand("copy"); } catch (_) {}
-          document.body.removeChild(ta);
-          done();
+          fallbackCopy(val, ok);
         }
       });
-    })(copyButtons[i]);
+    })(copyBtns[i]);
   }
 
-  // Scroll-reveal (GTA poster sections)
-  var reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && reveals.length) {
-    var io = new IntersectionObserver(function (entries) {
-      for (var j = 0; j < entries.length; j++) {
-        if (entries[j].isIntersecting) {
-          entries[j].target.classList.add("is-visible");
-          io.unobserve(entries[j].target);
-        }
-      }
-    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
-    for (var k = 0; k < reveals.length; k++) io.observe(reveals[k]);
-  } else {
-    for (var m = 0; m < reveals.length; m++) reveals[m].classList.add("is-visible");
+  function fallbackCopy(text, onOk) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { if (document.execCommand("copy")) onOk(); } catch (_) {}
+    document.body.removeChild(ta);
   }
 
-  // 3D tilt on desktop pointer devices
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
-  if (!reduceMotion && finePointer) {
-    var cards = document.querySelectorAll(".card");
-    for (var c = 0; c < cards.length; c++) {
-      (function (card) {
-        var raf = 0, px = 0, py = 0;
-        card.addEventListener("pointermove", function (e) {
-          var r = card.getBoundingClientRect();
-          px = (e.clientX - r.left) / r.width;
-          py = (e.clientY - r.top) / r.height;
-          if (raf) return;
-          raf = requestAnimationFrame(function () {
-            raf = 0;
-            card.style.setProperty("--ry", ((px - 0.5) * 10).toFixed(2) + "deg");
-            card.style.setProperty("--rx", ((0.5 - py) * 10).toFixed(2) + "deg");
-          });
-        });
-        card.addEventListener("pointerleave", function () {
-          if (raf) { cancelAnimationFrame(raf); raf = 0; }
-          card.style.setProperty("--rx", "0deg");
-          card.style.setProperty("--ry", "0deg");
-        });
-      })(cards[c]);
-    }
-
-    var scene = document.querySelector(".mock__scene");
-    var hero = document.querySelector(".hero");
-    if (scene && hero) {
-      var mraf = 0, mx = 0, my = 0;
-      hero.addEventListener("pointermove", function (e) {
-        var r = hero.getBoundingClientRect();
-        mx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
-        my = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
-        if (mraf) return;
-        mraf = requestAnimationFrame(function () {
-          mraf = 0;
-          scene.style.setProperty("--mx", mx.toFixed(3));
-          scene.style.setProperty("--my", my.toFixed(3));
-        });
-      });
-      hero.addEventListener("pointerleave", function () {
-        scene.style.setProperty("--mx", "0");
-        scene.style.setProperty("--my", "0");
-      });
-    }
-  }
-
-  // Crosshair color swatch picker (#miras + hero mini-card)
+  // 3) Prévia das miras: seletor de cor + modo Chroma
   var mirasGrid = document.getElementById("miras-grid");
-  var heroMiras = document.querySelector(".mock__miras");
+  var chromaBtn = document.getElementById("mira-chroma-toggle");
   var swatches = document.querySelectorAll(".swatch[data-color]");
+
   for (var s = 0; s < swatches.length; s++) {
     (function (sw) {
       sw.addEventListener("click", function () {
         var col = sw.getAttribute("data-color") || "#8BFF3C";
-        if (mirasGrid) mirasGrid.style.setProperty("--mira-color", col);
-        if (heroMiras) heroMiras.style.setProperty("--mira-color", col);
+        if (mirasGrid) {
+          mirasGrid.classList.remove("is-chroma");
+          mirasGrid.style.setProperty("--mira-color", col);
+        }
+        if (chromaBtn) chromaBtn.setAttribute("aria-pressed", "false");
         for (var u = 0; u < swatches.length; u++) {
           var active = swatches[u] === sw;
           swatches[u].classList.toggle("is-active", active);
@@ -135,5 +77,13 @@
         }
       });
     })(swatches[s]);
+  }
+
+  if (chromaBtn && mirasGrid) {
+    chromaBtn.addEventListener("click", function () {
+      var on = mirasGrid.classList.toggle("is-chroma");
+      chromaBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      chromaBtn.textContent = on ? "🌈 Chroma ligado!" : "🌈 Testar Chroma";
+    });
   }
 })();

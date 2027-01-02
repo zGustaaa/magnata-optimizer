@@ -3,678 +3,984 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Magnata Optimizer — MTA:SA 1.6 RP · Mais FPS no servidor e no PC inteiro</title>
-  <meta name="description" content="Feito pensando em quem joga MTA:SA 1.6 e GTA RP — e turbina o Windows inteiro e outros jogos. Preset Competitivo (Fluidez Máxima), Analisador de Clock / Boost (sem overclock), Modo Leve pra PC fraco, Saúde do PC, limpeza de RAM e arquivos, HUD de FPS e 18 miras. Otimizações funcionam offline.">
-  <meta name="theme-color" content="#0A0712">
-  <meta property="og:title" content="Magnata Optimizer — MTA:SA 1.6 · GTA RP">
-  <meta property="og:description" content="Mais FPS no servidor. Menos travada no RP. E turbina o PC inteiro.">
+  <title>Magnata Optimizer — Deixa o PC voando e tira o lag do MTA:SA 1.6</title>
+  <meta name="description" content="Otimizador de Windows feito pra quem joga MTA:SA 1.6 e GTA RP — e turbina o PC inteiro e outros jogos. Perfis de 1 clique, Núcleo Turbo, HUD de FPS, 28 miras com chroma, limpeza de RAM e disco, e botão Voltar como tava.">
+  <meta name="theme-color" content="#0B0D10">
+  <link rel="canonical" href="https://zgustaaa.github.io/magnata-optimizer/">
+
+  <meta property="og:title" content="Magnata Optimizer — Deixa o PC voando no MTA e no Windows">
+  <meta property="og:description" content="Tira o lag do MTA:SA 1.6 e dá um gás no PC inteiro. Perfis de 1 clique, HUD de FPS, 28 miras, limpeza de RAM e disco. Tudo com botão Voltar como tava.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/logo-256.png">
+  <meta property="og:url" content="https://zgustaaa.github.io/magnata-optimizer/">
+  <meta property="og:image" content="https://zgustaaa.github.io/magnata-optimizer/assets/banner-gamer.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Magnata Optimizer — Deixa o PC voando no MTA e no Windows">
+  <meta name="twitter:description" content="Tira o lag do MTA:SA 1.6 e turbina o PC inteiro. Perfis de 1 clique, HUD de FPS, 28 miras e botão Voltar como tava.">
+  <meta name="twitter:image" content="https://zgustaaa.github.io/magnata-optimizer/assets/banner-gamer.jpg">
+
   <link rel="icon" href="assets/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" href="assets/favicon-64.png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular pro conteúdo</a>
 
+  <!-- Banner de indicação (?ref=CODE) — controlado pelo affiliate.js -->
+  <div class="ref-banner" id="ref-banner-top" hidden role="status" aria-live="polite">
+    <div class="container ref-banner__inner">
+      <p class="ref-banner__text">Tu chegou pelo link de <strong class="ref-banner__code" id="ref-banner-top-code">—</strong> · tua key sai por <strong>R$ 14,99</strong> no Pix! Manda esse código com o comprovante pro <strong>gustamalandrex</strong>.</p>
+      <button class="btn btn--lime btn--sm" type="button" id="ref-banner-top-copy">Copiar código</button>
+    </div>
+  </div>
+
+  <!-- TOPO / NAVBAR -->
   <header class="topbar" id="topo">
     <div class="container topbar__inner">
-      <a class="brand" href="#topo" aria-label="Magnata Optimizer — voltar ao topo">
-        <img class="brand__logo" src="assets/logo-256.png" alt="" width="40" height="40">
-        <span class="brand__text"><b>MAGNATA</b><span>OPTIMIZER</span></span>
+      <a class="brand" href="#topo" aria-label="Magnata Optimizer — voltar pro topo">
+        <picture>
+          <source srcset="assets/icon-256.webp" type="image/webp">
+          <img class="brand__logo" src="assets/logo-256.png" alt="Ícone Magnata Optimizer" width="44" height="44">
+        </picture>
+        <span class="brand__text">
+          <strong>MAGNATA</strong>
+          <span>OPTIMIZER</span>
+        </span>
       </a>
-      <a class="btn btn--primary btn--sm topbar__cta" href="#download">Baixar grátis</a>
-      <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-    <div class="tabbar">
-      <div class="container tabbar__inner">
-    <nav class="nav tabs" id="menu" aria-label="Abas do site" role="tablist">
-          <a class="tab" role="tab" id="tab-inicio" href="#inicio" data-tab="inicio" aria-controls="inicio"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Início</span></a>
-          <a class="tab" role="tab" id="tab-mta-e-pc" href="#mta-e-pc" data-tab="mta-e-pc" aria-controls="mta-e-pc"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg><span>MTA &amp; PC</span></a>
-          <a class="tab" role="tab" id="tab-recursos" href="#recursos" data-tab="recursos" aria-controls="recursos"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span>Recursos</span></a>
-          <a class="tab" role="tab" id="tab-recursos-novos" href="#recursos-novos" data-tab="recursos-novos" aria-controls="recursos-novos"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg><span>Novidades</span></a>
-          <a class="tab" role="tab" id="tab-miras" href="#miras" data-tab="miras" aria-controls="miras"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span>Miras</span></a>
-          <a class="tab" role="tab" id="tab-como-funciona" href="#como-funciona" data-tab="como-funciona" aria-controls="como-funciona"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5Z"/></svg><span>Como funciona</span></a>
-          <a class="tab" role="tab" id="tab-depoimentos" href="#depoimentos" data-tab="depoimentos" aria-controls="depoimentos"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/></svg><span>Depoimentos</span></a>
-          <a class="tab" role="tab" id="tab-indique" href="#indique" data-tab="indique" aria-controls="indique"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8c-1.5-4-6-4-6-1.5C6 8 9 8 12 8Zm0 0c1.5-4 6-4 6-1.5C18 8 15 8 12 8Z"/></svg><span>Indique e ganhe</span></a>
-          <a class="tab" role="tab" id="tab-download" href="#download" data-tab="download" aria-controls="download"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Download</span></a>
-          <a class="tab" role="tab" id="tab-comprar" href="#comprar" data-tab="comprar" aria-controls="comprar"><svg class="tab__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 12h11.2L21 7H6"/></svg><span>Comprar key</span></a>
+
+      <nav class="nav" id="menu" aria-label="Navegação principal">
+        <a href="#perfis">Perfis</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#hud-mira">HUD &amp; Mira</a>
+        <a href="#como-instalar">Instalar</a>
+        <a href="#comprar">Comprar</a>
+        <a href="#indique">Afiliados</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#recursos-novos">Novidades</a>
       </nav>
+
+      <div class="topbar__actions">
+        <a class="btn btn--lime btn--sm" href="#download">Baixar grátis</a>
+        <button class="menu-btn" type="button" id="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
   <main id="conteudo">
-    <!-- Banner exibido quando o visitante chegou por link de indicação (?ref=CODE) -->
-    <div class="ref-banner" id="ref-banner-top" hidden role="status" aria-live="polite">
-      <div class="container ref-banner__inner">
-        <p class="ref-banner__text">Indicado por <strong class="ref-banner__code" id="ref-banner-top-code">—</strong> · desconto aplicado: <strong>R$ 14,99</strong> no Pix!</p>
-        <div class="ref-banner__actions">
-          <button class="btn btn--primary btn--sm" type="button" id="ref-banner-top-copy">Copiar código</button>
-          <a class="btn btn--ghost btn--sm" href="#comprar">Ir pra Comprar</a>
-        </div>
-      </div>
-    </div>
 
-    <!-- INÍCIO (hero + faixa de destaques) -->
-    <div class="tab-panel tab-panel--inicio" id="inicio" role="tabpanel" aria-labelledby="tab-inicio">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__sky" aria-hidden="true"></div>
-      <div class="hero__glow" aria-hidden="true"></div>
-
-      <!-- Original CSS/SVG Vice & Los Santos Sunset Skyline + Palms (zero copyrighted assets) -->
-      <svg class="hero__scene" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#FFE680"/>
-            <stop offset="45%" stop-color="#FF7A45"/>
-            <stop offset="100%" stop-color="#FF2E7E"/>
-          </linearGradient>
-          <linearGradient id="cityFar" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2D103D" stop-opacity="0.9"/>
-            <stop offset="100%" stop-color="#0B0714"/>
-          </linearGradient>
-          <linearGradient id="cityNear" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#140920"/>
-            <stop offset="100%" stop-color="#08060E"/>
-          </linearGradient>
-          <mask id="sunStripes">
-            <rect width="1440" height="520" fill="#fff"/>
-            <rect x="460" y="210" width="520" height="7" fill="#000"/>
-            <rect x="460" y="236" width="520" height="10" fill="#000"/>
-            <rect x="460" y="266" width="520" height="14" fill="#000"/>
-            <rect x="460" y="302" width="520" height="18" fill="#000"/>
-            <rect x="460" y="344" width="520" height="24" fill="#000"/>
-          </mask>
-        </defs>
-
-        <!-- Glowing Sunset Sun -->
-        <circle cx="720" cy="245" r="195" fill="url(#sunGrad)" opacity="0.88" mask="url(#sunStripes)"/>
-
-        <!-- Distant Coastline Hills -->
-        <path d="M0 370 Q180 315 380 355 T790 340 T1180 350 T1440 325 L1440 520 L0 520 Z" fill="#230C33" opacity="0.72"/>
-
-        <!-- Far Skyline -->
-        <path d="M0 430 L0 365 L52 365 L52 330 L96 330 L96 385 L145 385 L145 305 L192 305 L192 350 L248 350 L248 280 L292 280 L292 250 L318 250 L318 280 L345 280 L345 355 L410 355 L410 310 L465 310 L465 370 L535 370 L535 295 L575 295 L575 240 L608 215 L642 240 L642 325 L700 325 L700 360 L770 360 L770 285 L825 285 L825 230 L852 230 L852 205 L872 205 L872 230 L902 230 L902 330 L970 330 L970 300 L1030 300 L1030 365 L1095 365 L1095 275 L1155 275 L1155 340 L1225 340 L1225 295 L1285 295 L1285 360 L1365 360 L1365 320 L1440 320 L1440 520 L0 520 Z" fill="url(#cityFar)"/>
-
-        <!-- Subtle Neon Window Highlights -->
-        <g fill="#18E5D8" opacity="0.38">
-          <rect x="260" y="295" width="6" height="12"/><rect x="274" y="295" width="6" height="12"/><rect x="260" y="320" width="6" height="12"/>
-          <rect x="590" y="255" width="8" height="14"/><rect x="610" y="255" width="8" height="14"/><rect x="590" y="282" width="8" height="14"/>
-          <rect x="842" y="248" width="7" height="14"/><rect x="862" y="248" width="7" height="14"/><rect x="842" y="276" width="7" height="14"/>
-          <rect x="1112" y="292" width="6" height="12"/><rect x="1130" y="292" width="6" height="12"/>
-        </g>
-        <g fill="#FF5CA8" opacity="0.42">
-          <rect x="158" y="322" width="6" height="10"/><rect x="174" y="322" width="6" height="10"/>
-          <rect x="424" y="326" width="7" height="10"/><rect x="986" y="318" width="7" height="10"/>
-          <rect x="1240" y="314" width="6" height="10"/><rect x="1256" y="314" width="6" height="10"/>
-        </g>
-
-        <!-- Highway Overpass & Foreground Ground -->
-        <path d="M0 442 Q420 402 840 432 T1440 412 L1440 520 L0 520 Z" fill="url(#cityNear)"/>
-        <path d="M0 442 Q420 402 840 432 T1440 412" fill="none" stroke="#FF7A45" stroke-width="2" opacity="0.45"/>
-
-        <!-- Left Palm Silhouettes -->
-        <g fill="#08060E">
-          <path d="M74 520 Q92 380 116 258 L128 260 Q108 380 96 520 Z"/>
-          <path d="M122 260 Q72 225 18 242 Q66 250 118 270 Z"/>
-          <path d="M122 260 Q85 192 34 185 Q80 212 118 265 Z"/>
-          <path d="M122 260 Q125 186 92 146 Q128 190 125 258 Z"/>
-          <path d="M122 260 Q168 192 214 198 Q170 218 126 266 Z"/>
-          <path d="M122 260 Q186 232 232 268 Q178 258 125 270 Z"/>
-          <path d="M122 260 Q164 275 188 326 Q152 292 121 272 Z"/>
-
-          <path d="M18 520 Q26 425 46 336 L55 338 Q40 425 35 520 Z" opacity="0.9"/>
-          <path d="M50 338 Q12 312 -18 328 Q16 332 48 345 Z" opacity="0.9"/>
-          <path d="M50 338 Q30 288 -2 280 Q28 302 48 341 Z" opacity="0.9"/>
-          <path d="M50 338 Q82 292 118 298 Q84 314 53 343 Z" opacity="0.9"/>
-          <path d="M50 338 Q92 325 122 354 Q84 342 52 345 Z" opacity="0.9"/>
-        </g>
-
-        <!-- Right Palm Silhouettes -->
-        <g fill="#08060E">
-          <path d="M1352 520 Q1336 375 1308 242 L1296 244 Q1318 375 1330 520 Z"/>
-          <path d="M1302 244 Q1352 208 1408 225 Q1360 234 1306 254 Z"/>
-          <path d="M1302 244 Q1340 176 1392 168 Q1344 196 1306 249 Z"/>
-          <path d="M1302 244 Q1298 172 1332 132 Q1296 176 1299 242 Z"/>
-          <path d="M1302 244 Q1256 176 1208 184 Q1254 202 1298 250 Z"/>
-          <path d="M1302 244 Q1238 218 1192 254 Q1246 244 1299 254 Z"/>
-          <path d="M1302 244 Q1260 262 1236 312 Q1272 278 1303 256 Z"/>
-        </g>
-      </svg>
-
+    <!-- ==================== HERO ==================== -->
+    <section class="hero halftone-bg" id="inicio" aria-labelledby="hero-title">
       <div class="container hero__grid">
         <div class="hero__copy">
-          <!-- GTA HUD Top Strip -->
-          <div class="hud-strip">
-            <span class="hud-tag"><span class="dot"></span> FEITO PENSANDO NO MTA:SA 1.6</span>
-            <span class="wanted" aria-label="5 estrelas de desempenho" title="Desempenho máximo">★★★★★</span>
-          </div>
-
-          <!-- Giant GTA-VI-Poster Style Wordmark + M 3D Emblem -->
-          <div class="poster-lockup">
-            <img class="poster-lockup__emblem" src="assets/logo-256.png" alt="Logo Magnata Optimizer" width="88" height="88">
-            <h1 class="wordmark" id="hero-title">
-              <span class="wordmark__main">MAGNATA</span>
-              <span class="wordmark__sub">OPTIMIZER</span>
-            </h1>
-          </div>
-
-          <p class="poster-subtitle">
-            <span class="poster-subtitle__game">MTA:SA 1.6 · GTA RP</span>
-            <span class="poster-subtitle__sep" aria-hidden="true">//</span>
-            <span>WINDOWS &amp; OUTROS JOGOS</span>
+          <span class="sticker sticker--lime">MTA:SA 1.6 · GTA RP · WINDOWS 10/11</span>
+          <h1 class="hero__title" id="hero-title">
+            DEIXA O PC <span class="text-lime">VOANDO</span> E TIRA O LAG DO MTA!
+          </h1>
+          <p class="hero__lead">
+            Feito na medida pra quem joga <strong>MTA:SA 1.6 e GTA RP</strong> — e ainda dá aquele gás no Windows inteiro e nos teus outros jogos. Tudo em português direto ao ponto, sem mexer nos arquivos do servidor e com botão <strong>“Voltar como tava”</strong> pra qualquer ajuste.
           </p>
 
-          <p class="tagline">Mais FPS no servidor. Menos travada no RP. <span class="accent">E turbina o PC inteiro.</span></p>
-          <p class="hero__lead">Criado pra quem joga <strong>MTA:SA 1.6 / GTA RP</strong> segurar FPS estável em área lotada e perseguição — e cheio de ferramentas reais que também otimizam o <strong>Windows inteiro e outros jogos</strong>. Tudo na sua mão: nada aplica sozinho, cada ajuste é um clique seu.</p>
-
-          <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="#download">
+          <div class="hero__ctas">
+            <a class="btn btn--lime btn--lg" href="https://github.com/zGustaaa/magnata-optimizer/releases/latest/download/MagnataOptimizer.zip" target="_blank" rel="noopener noreferrer">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-              Baixar grátis
+              Baixar grátis (v1.11.21)
             </a>
-            <a class="btn btn--ghost btn--lg" href="#comprar">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.9 5H8v3H5v-3H3v-3h8.1A4 4 0 0 1 15 7Z"/><circle cx="16.5" cy="10" r="1"/></svg>
-              Comprar key <span class="btn__price">R$ 16,99</span>
+            <a class="btn btn--dark btn--lg" href="#comprar">
+              Pegar key · R$ 16,99
             </a>
           </div>
 
-          <ul class="hero__chips" aria-label="Destaques">
-            <li>Feito pro MTA:SA 1.6</li>
-            <li>Competitivo (Fluidez Máxima)</li>
-            <li>Modo Leve pra PC fraco</li>
-            <li>Otimiza offline · Backup real</li>
+          <ul class="hero__pills" aria-label="Destaques rápidos">
+            <li>✓ 100% no teu PC</li>
+            <li>✓ Volta como tava num clique</li>
+            <li>✓ Aguenta 3 dias sem internet</li>
+            <li>✓ Atualiza sozinho</li>
           </ul>
         </div>
 
-        <!-- 3D App Mockup -->
-        <div class="mock" aria-hidden="true">
-          <div class="mock__scene">
-            <span class="mock__plate"></span>
-            <div class="mock__win">
-              <div class="mock__bar">
-                <span class="mock__lights"><i></i><i></i><i></i></span>
-                <span class="mock__bar-title">Magnata Optimizer · MTA:SA 1.6 &amp; Windows</span>
-              </div>
-              <div class="mock__body">
-                <div class="mock__side">
-                  <div class="mock__wm"><b>MAGNATA</b><span>OPTIMIZER</span></div>
-                  <div class="mock__nav is-active"><i></i>Início</div>
-                  <div class="mock__nav"><i class="c-amber"></i>Ajustes</div>
-                  <div class="mock__nav"><i class="c-cyan"></i>HUD</div>
-                  <div class="mock__nav"><i class="c-violet"></i>Saúde &amp; RAM</div>
-                  <div class="mock__nav"><i class="c-pink"></i>Config</div>
-                </div>
-                <div class="mock__main">
-                  <div class="mock__row">
-                    <div class="mock__card">
-                      <span class="mock__label">ANALISAR MEU PC</span>
-                      <span class="mock__text">Marca só o que o seu PC aguenta</span>
-                      <span class="mock__btn">Analisar</span>
-                    </div>
-                    <div class="mock__card mock__card--hud">
-                      <span class="mock__label">HUD NO RP</span>
-                      <span class="mock__fps">FPS</span>
-                      <span class="mock__graph"><i style="--h:44%"></i><i style="--h:64%"></i><i style="--h:56%"></i><i style="--h:80%"></i><i style="--h:70%"></i><i style="--h:88%"></i><i style="--h:78%"></i><i style="--h:94%"></i></span>
-                    </div>
-                  </div>
-                  <span class="mock__label mock__label--gap">PRESETS</span>
-                  <div class="mock__presets">
-                    <span>PC Batata</span><span>PC Fraco</span><span>Balanceado</span><span class="on">Competitivo (Fluidez Máxima)</span><span>Sem Placa de Vídeo</span><span>Restaurar tudo</span>
-                  </div>
-                  <span class="mock__label mock__label--gap">AJUSTES</span>
-                  <div class="mock__list">
-                    <div class="mock__item"><span class="lvl lvl--safe">Seguro</span><span class="mock__item-name">Limpeza de cache do MTA:SA</span><span class="toggle on"><i></i></span></div>
-                    <div class="mock__item"><span class="lvl lvl--adv">Avançado</span><span class="mock__item-name">Boost de clock de fábrica</span><span class="toggle on"><i></i></span></div>
-                    <div class="mock__item"><span class="lvl lvl--exp">Experimental</span><span class="mock__item-name">Limpeza de RAM sob demanda</span><span class="toggle"><i></i></span></div>
-                  </div>
-                </div>
-              </div>
+        <div class="hero__art">
+          <div class="comic-frame">
+            <span class="comic-frame__tag">VISUAL NOVO!</span>
+            <picture>
+              <source srcset="assets/banner-gamer-sm.webp 720w, assets/banner-gamer.webp 1280w" sizes="(max-width: 768px) 94vw, 600px" type="image/webp">
+              <img src="assets/banner-gamer.jpg" alt="Mascote do Magnata Optimizer com boné, óculos escuros e corrente de ouro ao lado de um PC gamer verde neon" width="1280" height="720" fetchpriority="high">
+            </picture>
+            <div class="comic-frame__caption">
+              <span><strong>Painel completo</strong> · Otimizador, MTA, Clock, RAM, Disco, HUD &amp; 28 Miras</span>
             </div>
-
-            <div class="mock__miras">
-              <div class="mock__miras-grid"><span class="mock__miras-cell" title="Cruz com espaço"><svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="11" y="30.7" width="15" height="2.6" fill="currentColor"/><rect x="38" y="30.7" width="15" height="2.6" fill="currentColor"/><rect x="30.7" y="11" width="2.6" height="15" fill="currentColor"/><rect x="30.7" y="38" width="2.6" height="15" fill="currentColor"/></svg></span><span class="mock__miras-cell" title="Alvo"><svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="17.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="32" cy="32" r="9.1" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="12.4" y1="32" x2="20.6" y2="32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="43.4" y1="32" x2="51.6" y2="32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="32" y1="12.4" x2="32" y2="20.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="32" y1="43.4" x2="32" y2="51.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="32" cy="32" r="2.2" fill="currentColor"/></svg></span><span class="mock__miras-cell" title="Coração"><svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 46.5 C12.3 34.6 14 15.8 32 26.9 C50 15.8 51.7 34.6 32 46.5 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span><span class="mock__miras-cell" title="Estrela"><svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32.0,13.1 36.9,25.3 50.0,26.2 39.9,34.6 43.1,47.3 32.0,40.3 20.9,47.3 24.1,34.6 14.0,26.2 27.1,25.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span></div>
-              <span>18 MIRAS NA TELA</span>
-            </div>
-
-            <div class="mock__chip"><span class="dot"></span>HUD de FPS + 18 Miras</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MISSION PASSED / RESPEITO + BANNER -->
-    <div class="respect-bar" role="region" aria-label="Destaques principais">
-      <div class="container respect-bar__inner">
-        <span class="respect-bar__badge">RESPEITO +</span>
-        <p class="respect-bar__items">
-          <span>OTIMIZADO PRO MTA:SA 1.6</span>
-          <i>•</i>
-          <span>TURBINA O WINDOWS E OUTROS JOGOS</span>
-          <i>•</i>
-          <span>100% OFFLINE</span>
-          <i>•</i>
-          <span>BACKUP E REVERSÃO REAL</span>
-        </p>
+    <!-- FAIXA VELOCIDADE -->
+    <div class="speed-strip" aria-hidden="true">
+      <div class="speed-strip__track">
+        <span>⚡ PERFIS DE 1 CLIQUE</span>
+        <span>🎯 28 MIRAS + CHROMA</span>
+        <span>🚀 NÚCLEO TURBO PRO MTA</span>
+        <span>📊 HUD DE FPS (F8)</span>
+        <span>🧹 LIMPEZA DE RAM &amp; DISCO</span>
+        <span>↩️ VOLTAR COMO TAVA</span>
+        <span>⚡ PERFIS DE 1 CLIQUE</span>
+        <span>🎯 28 MIRAS + CHROMA</span>
+        <span>🚀 NÚCLEO TURBO PRO MTA</span>
+        <span>📊 HUD DE FPS (F8)</span>
       </div>
     </div>
 
-    </div>
-
-    <!-- POSTER SPLIT: MTA:SA 1.6 RP + PC INTEIRO -->
-    <section class="section section--poster tab-panel" id="mta-e-pc" role="tabpanel" aria-labelledby="mta-pc-title">
+    <!-- ==================== PERFIS DE 1 CLIQUE ==================== -->
+    <section class="section" id="perfis" aria-labelledby="perfis-title">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Cidade &amp; Sistema</p>
-          <h2 id="mta-pc-title">Feito pensando no MTA:SA 1.6 — e turbina o PC inteiro</h2>
-          <p class="section__sub">Não é só pra um servidor: além da limpeza dedicada pro MTA:SA, o Magnata Optimizer traz ajustes reais pro Windows e pra qualquer outro jogo que você rodar.</p>
+        <div class="section__head">
+          <span class="sticker">PASSO 1 · SEM ENROLAÇÃO</span>
+          <h2 id="perfis-title">5 perfis prontos num clique</h2>
+          <p class="section__sub">Não sabe o que marcar? Aperta <strong>“Dar um confere no PC”</strong> que o Magnata lê tuas peças de verdade e sugere o perfil certo — sem aplicar nada escondido.</p>
         </div>
 
-        <div class="split-posters">
-          <article class="poster-card poster-card--mta reveal">
-            <div class="poster-card__top">
-              <span class="poster-card__tag">NA CIDADE · GTA RP</span>
-              <span class="poster-card__stars">★★★</span>
-            </div>
-            <h3>Focado em quem vive no MTA:SA 1.6</h3>
-            <p>Quem joga roleplay sabe: centro lotado, viatura, mod pesado e cache acumulado derrubam o FPS. O Magnata limpa o que pesa e deixa o gameplay responsivo.</p>
-            <ul class="poster-list">
-              <li><strong>Limpeza dedicada pro MTA:SA:</strong> remove cache de recursos antigos, logs, screenshots e dumps que só ocupam espaço.</li>
-              <li><strong>Preset Competitivo (Fluidez Máxima):</strong> 1 clique com 28 ajustes pra menos engasgo e menos input lag no RP.</li>
-              <li><strong>HUD de FPS + 18 miras:</strong> acompanhe FPS, 1% mín, CPU e RAM em tempo real sobre o jogo, sem pesar.</li>
-            </ul>
+        <div class="profiles-grid">
+          <article class="comic-card profile-card">
+            <span class="profile-card__badge">HUMILDE</span>
+            <h3>PC Batata</h3>
+            <p>Feito pro PC mais antigo: tira peso extra do Windows pra sobrar fôlego pro MTA rodar mais leve.</p>
           </article>
 
-          <article class="poster-card poster-card--pc reveal">
-            <div class="poster-card__top">
-              <span class="poster-card__tag">SISTEMA · OUTROS JOGOS</span>
-              <span class="poster-card__stars">★★★★★</span>
-            </div>
-            <h3>Otimiza o Windows e qualquer outro jogo</h3>
-            <p>Os ganhos não ficam presos ao MTA: todo o sistema operacional e seus outros jogos ganham fôlego com ferramentas manuais, claras e reversíveis.</p>
-            <ul class="poster-list">
-              <li><strong>Analisador de Clock / Boost:</strong> verifica se o processador está travado abaixo do turbo de fábrica e ajuda a liberar — <em>sem overclock</em>.</li>
-              <li><strong>Saúde do PC + Limpeza de RAM e arquivos:</strong> verifica e repara arquivos corrompidos do Windows e libera espaço e memória sob demanda.</li>
-              <li><strong>Modo Leve + Rede/CPU/GPU/Mouse:</strong> detecta PC fraco automaticamente e desliga efeitos pesados pra rodar liso.</li>
-            </ul>
+          <article class="comic-card profile-card">
+            <span class="profile-card__badge">ENTRADA</span>
+            <h3>PC Fraco</h3>
+            <p>Pra máquina que sofre com engasgo na cidade cheia. Alivia memória, disco e processos chatos de fundo.</p>
+          </article>
+
+          <article class="comic-card profile-card">
+            <span class="profile-card__badge">DIA A DIA</span>
+            <h3>Equilibrado</h3>
+            <p>Dá um gás bonito nos jogos mantendo o Windows redondinho pra estudar, trabalhar e usar o PC normal.</p>
+          </article>
+
+          <article class="comic-card comic-card--lime profile-card">
+            <span class="profile-card__badge profile-card__badge--hot">MAIS USADO</span>
+            <h3>Modo Tryhard (1 clique)</h3>
+            <p>Foco total em resposta rápida e fluidez pra PVP, fuga e cidade lotada. Um clique e o PC entra no modo jogo.</p>
+          </article>
+
+          <article class="comic-card profile-card">
+            <span class="profile-card__badge">INTEGRADO</span>
+            <h3>Sem placa de vídeo</h3>
+            <p>Pensado pra quem joga no vídeo integrado (Intel ou Vega), puxando o melhor que o teu PC aguenta.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- RECURSOS -->
-    <section class="section tab-panel" id="recursos" role="tabpanel" aria-labelledby="recursos-title">
+    <!-- ==================== RECURSOS REAIS DO APP ==================== -->
+    <section class="section section--alt halftone-bg-soft" id="recursos" aria-labelledby="recursos-title">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Arsenal completo</p>
-          <h2 id="recursos-title">Tudo que você precisa pra deixar o PC liso</h2>
-          <p class="section__sub">Sem promessa de milagre: são ajustes reais do Windows, escolhidos por você, com nível de risco na cara de cada um.</p>
+        <div class="section__head">
+          <span class="sticker sticker--lime">TUDO NUM PAINEL SÓ</span>
+          <h2 id="recursos-title">O que tem dentro do Magnata</h2>
+          <p class="section__sub">Cada coisa no seu lugar, sem opção repetida e sem papo complicado. Tudo salva cópia antes de mudar pra tu poder voltar quando quiser.</p>
         </div>
 
-        <div class="features">
-          <article class="card card--accent reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-9"/><path d="M15 7h5v5"/><path d="M4 20h16"/></svg></div>
-            <h3>Competitivo (Fluidez Máxima)</h3>
-            <p>Botão de <strong>1 clique</strong> com 28 ajustes pra máxima fluidez e menos input lag (CPU/GPU, Modo Jogo, apps em segundo plano, mouse, rede e MTA). Zero itens experimentais, com backup automático e 100% reversível.</p>
-          </article>
-
-          <article class="card card--accent reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
-            <h3>Roda liso em PC fraco (Modo Leve)</h3>
-            <p>O <strong>Modo Leve</strong> detecta máquinas fracas e liga sozinho: desliga efeitos pesados pra rodar sem travar no RP ou no dia a dia. Também tem botão manual em Configurações.</p>
-          </article>
-
-          <article class="card card--accent reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12 16.5 8.5"/><path d="M8 16h8"/></svg></div>
-            <h3>Analisador de Clock / Boost</h3>
-            <p>Mede o clock real do processador e ajuda a destravar o <strong>turbo de fábrica</strong> quando o Windows limita o desempenho — sem overclock e sem mexer em voltagem.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg></div>
-            <h3>Otimização pro MTA:SA 1.6</h3>
-            <p>Limpeza pensada pra quem joga GTA RP: cache de recursos do servidor, logs, screenshots e dumps que só ocupam espaço no disco.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 8.3 8 9 4.8-.7 8-4.5 8-9V6l-8-3Z"/><path d="M9 12h6M12 9v6"/></svg></div>
-            <h3>Saúde do PC</h3>
-            <p>Verifica e repara arquivos corrompidos do Windows (reset de saúde do sistema), mostrando o resultado real do que foi achado e corrigido.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 6V3M12 6V3M16 6V3M8 21v-3M12 21v-3M16 21v-3M8 12h8"/></svg></div>
-            <h3>Limpeza de memória RAM</h3>
-            <p>Painel visual com medidor em tempo real pra liberar RAM sob demanda. Marcado como <span class="lvl lvl--exp">Experimental</span> — você decide quando usar.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></svg></div>
-            <h3>Limpeza de arquivos</h3>
-            <p>Remove arquivos temporários do sistema com segurança. Traz também opção avançada (marcada como <strong>PERIGOSO</strong>) pra apagar fotos, prints e vídeos sem volta, só no seu clique e com confirmação.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 8.3 8 9 4.8-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
-            <h3>Ajustes manuais, seguros e reversíveis</h3>
-            <p>Nada aplica sozinho: cada item mostra o nível de risco (<span class="lvl lvl--safe">Seguro</span>, <span class="lvl lvl--adv">Avançado</span> ou <span class="lvl lvl--exp">Experimental</span>), sem código técnico cru na tela, com backup automático e reversão.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
-            <h3>Presets prontos</h3>
-            <p>PC Batata, PC Fraco, Balanceado, Competitivo, Competitivo (Fluidez Máxima), Sem Placa de Vídeo e Restaurar tudo, pra voltar ao que era.</p>
-          </article>
-
-          <article class="card card--accent reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h2l1.5-3 2 6 1.5-3h2"/></svg></div>
-            <h3>“Analisar meu PC”</h3>
-            <p>Analisa o hardware e marca só os ajustes que o seu PC aguenta, pra não dar ruim. Quem aplica continua sendo você.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M7 13l3-4 3 3 4-5"/></svg></div>
-            <h3>HUD de FPS na tela</h3>
-            <p>FPS, 1% mín, gráfico, CPU e RAM em tempo real — ultra-leve e sem efeitos pesados sobre o jogo. Você escolhe quais métricas aparecem e ajusta a opacidade.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1.4"/></svg></div>
-            <h3>18 miras divertidas na tela</h3>
-            <p>De miras clássicas a modelos divertidos (coração, estrela, raio, carinha feliz, pokébola e mais), com cor, tamanho e espessura configuráveis.</p>
-          </article>
+        <!-- DESTAQUE ABA MTA -->
+        <div class="comic-card comic-card--lime mta-spotlight" id="mta">
+          <div class="mta-spotlight__head">
+            <span class="sticker sticker--hot">ABA EXCLUSIVA · MTA:SA 1.6</span>
+            <h3>Foco pesado no MTA e no GTA RP</h3>
+            <p>Ferramentas feitas de verdade pro cliente do MTA:SA 1.6 — cada ajuste guarda sua própria cópia, então desfazer um não apaga os outros.</p>
+          </div>
+          <ul class="mta-list">
+            <li>
+              <strong>Núcleo Turbo + Prioridade Automática</strong>
+              <span>Foca o processador no MTA sozinho enquanto tu joga e evita outros programas roubando força.</span>
+            </li>
+            <li>
+              <strong>Calibrar FPS do MTA (teste de 2 min)</strong>
+              <span>Mede teu jogo rodando no servidor e descobre o limite de FPS mais estável pro teu PC.</span>
+            </li>
+            <li>
+              <strong>Destravar FPS no talo</strong>
+              <span>Libera o limite de quadros do cliente e ajusta a sincronização pra tirar travada chata.</span>
+            </li>
+            <li>
+              <strong>Resolução do seu jeito &amp; Gráficos leves</strong>
+              <span>Aplica a resolução e o pacote gráfico recomendado pro teu PC com botão de voltar num clique.</span>
+            </li>
+            <li>
+              <strong>Placa de vídeo dedicada no talo</strong>
+              <span>Força o MTA a usar tua placa de vídeo dedicada (NVIDIA/AMD) no desempenho máximo em vez do vídeo fraco.</span>
+            </li>
+          </ul>
         </div>
 
-        <p class="note reveal">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-          A mira e o HUD aparecem melhor em modo Borderless/Janela — em tela cheia exclusiva, alguns jogos podem esconder eles. As otimizações funcionam offline depois de ativar (a licença confere a internet de tempos em tempos, com 3 dias de folga) (e ainda traz tema de Ano Novo opcional).
-        </p>
+        <!-- GRADE DAS OUTRAS ABAS -->
+        <div class="features-grid">
+          <article class="comic-card">
+            <span class="card-tag">ABA RAM</span>
+            <h3>Memória RAM &amp; “Recém-ligado”</h3>
+            <p>Limpa memória presa que outros programas esquecem aberta. E o modo <strong>Deixar zerado igual recém-ligado</strong> mostra a lista antes de fechar qualquer coisa — nada fecha sem tu confirmar.</p>
+          </article>
+
+          <article class="comic-card">
+            <span class="card-tag">ABA DISCO</span>
+            <h3>Tira o Disco de 100%</h3>
+            <p>Mostra ao vivo qual programa tá esmagando teu HD ou SSD agora, com ajustes seguros pra segurar pré-carregamento, pausar busca do Windows e cortar envio de atualização.</p>
+          </article>
+
+          <article class="comic-card">
+            <span class="card-tag">ABA CLOCK</span>
+            <h3>Gás no Processador (sem overclock)</h3>
+            <p>Lê a velocidade real de cada núcleo do processador, mostra a comparação <strong>Antes → Depois</strong> de verdade e destrava os núcleos dormindo sem arriscar tua máquina.</p>
+          </article>
+
+          <article class="comic-card">
+            <span class="card-tag">ABA LIMPEZA</span>
+            <h3>Limpeza Completa em 2 níveis</h3>
+            <p>Varre sujeira temporária do PC no nível seguro e tem limpeza de arquivos antigos por idade pra liberar espaço sem apagar tuas coisas importantes.</p>
+          </article>
+
+          <article class="comic-card">
+            <span class="card-tag">ABA SAÚDE</span>
+            <h3>Saúde e Reparo do PC</h3>
+            <p>Dá um confere nos arquivos do Windows e conserta o que tiver quebrado num clique. O reparo de arquivos funciona até <strong>100% sem internet</strong>.</p>
+          </article>
+
+          <article class="comic-card">
+            <span class="card-tag">SEGURANÇA &amp; CONTROLE</span>
+            <h3>Histórico, Backup &amp; Auto-Update</h3>
+            <p>Tudo que tu mexeu fica anotado na aba <strong>Histórico</strong> com botão <strong>Voltar como tava</strong>. O app atualiza sozinho ao abrir e tua licença aguenta até <strong>3 dias offline</strong>.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-
-    <!-- ============================================================
-         RECURSOS NOVOS (atualizações recentes do app)
-         Pra adicionar um recurso novo: copie um <article class="card ...">
-         abaixo, cole dentro de <div class="features features--novos"> e
-         troque o ícone, o título e o texto. Mantenha o texto em português
-         simples, sem nomes técnicos.
-         ============================================================ -->
-    <section class="section section--alt section--novos tab-panel" id="recursos-novos" role="tabpanel" aria-labelledby="novos-title">
+    <!-- ==================== HUD & 28 MIRAS ==================== -->
+    <section class="section" id="hud-mira" aria-labelledby="hud-mira-title">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Novidades · Atualizações recentes</p>
-          <h2 id="novos-title">Recursos novos do Magnata Optimizer</h2>
-          <p class="section__sub">As últimas atualizações trouxeram ferramentas novas pro MTA:SA 1.6 e pro PC inteiro — o Windows e os seus outros jogos também ganham com elas.</p>
+        <div class="section__head">
+          <span class="sticker">DENTRO DO JOGO</span>
+          <h2 id="hud-mira-title">HUD de FPS + 28 Miras na tela</h2>
+          <p class="section__sub">Acompanha teu desempenho em tempo real e joga com a mira do jeito que tu curte — tudo leve e fácil de ligar ou desligar.</p>
         </div>
 
-        <div class="features features--novos">
-          <article class="card card--accent card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div>
-            <span class="novo-badge">v1.11.20 · Novo</span>
+        <div class="hud-mira-grid">
+          <!-- HUD CARD -->
+          <article class="comic-card hud-card">
+            <span class="card-tag">ABA HUD · ATALHO F8</span>
+            <h3>Contador de FPS fininho no topo</h3>
+            <p>Mostra o que importa sem tampar tua visão: <strong>FPS real</strong>, <strong>tempo de quadro (ms)</strong> e <strong>1% low</strong>. Dá pra escolher a transparência, arrastar pro canto que preferir e ligar ou esconder na hora apertando <kbd>F8</kbd>.</p>
+
+            <div class="hud-mock" aria-label="Exemplo ilustrativo do visual do HUD">
+              <span class="hud-mock__badge">EXEMPLO VISUAL DO HUD</span>
+              <div class="hud-bar">
+                <span class="hud-bar__dot"></span>
+                <span><strong>FPS</strong> · Tempo de quadro · <strong>1% Low</strong></span>
+                <span class="hud-bar__key">F8</span>
+              </div>
+              <p class="hud-mock__note">Leitura dedicada direto do teu jogo — avisa quando tá pausado ou sem sinal, sem número inventado.</p>
+            </div>
+          </article>
+
+          <!-- MIRA INTERATIVA -->
+          <article class="comic-card mira-card" id="miras">
+            <span class="card-tag">ABA MIRA · 28 MODELOS</span>
+            <h3>Mira braba do teu jeito (+ Chroma!)</h3>
+            <p>São <strong>28 modelos de mira</strong> pra escolher, com seletor livre de cor e contorno, perfis salvos e modo <strong>Mira Chroma</strong> (cores girando com controle de velocidade). Testa as cores aqui embaixo:</p>
+
+            <div class="mira-controls" role="group" aria-label="Escolher cor de prévia da mira">
+              <button class="swatch is-active" type="button" data-color="#8BFF3C" aria-pressed="true" aria-label="Verde Magnata" style="--sw:#8BFF3C"></button>
+              <button class="swatch" type="button" data-color="#FFFFFF" aria-pressed="false" aria-label="Branco" style="--sw:#FFFFFF"></button>
+              <button class="swatch" type="button" data-color="#00E5FF" aria-pressed="false" aria-label="Ciano" style="--sw:#00E5FF"></button>
+              <button class="swatch" type="button" data-color="#FF3B7F" aria-pressed="false" aria-label="Rosa" style="--sw:#FF3B7F"></button>
+              <button class="swatch" type="button" data-color="#FFE14D" aria-pressed="false" aria-label="Amarelo" style="--sw:#FFE14D"></button>
+              <button class="swatch" type="button" data-color="#FF4D4D" aria-pressed="false" aria-label="Vermelho" style="--sw:#FF4D4D"></button>
+              <button class="btn btn--dark btn--xs mira-chroma-btn" type="button" id="mira-chroma-toggle" aria-pressed="false">🌈 Testar Chroma</button>
+            </div>
+
+            <div class="miras-preview" id="miras-grid" style="--mira-color:#8BFF3C">
+              <div class="mira-tile" title="Cruz clássica">
+                <svg viewBox="0 0 40 40" aria-hidden="true"><line x1="20" y1="6" x2="20" y2="15"/><line x1="20" y1="25" x2="20" y2="34"/><line x1="6" y1="20" x2="15" y2="20"/><line x1="25" y1="20" x2="34" y2="20"/></svg>
+                <span>Cruz</span>
+              </div>
+              <div class="mira-tile" title="Ponto central">
+                <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="3.2" fill="currentColor" stroke="none"/></svg>
+                <span>Ponto</span>
+              </div>
+              <div class="mira-tile" title="Anel + ponto">
+                <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="10"/><circle cx="20" cy="20" r="2.2" fill="currentColor" stroke="none"/></svg>
+                <span>Anel</span>
+              </div>
+              <div class="mira-tile" title="Cruz em X">
+                <svg viewBox="0 0 40 40" aria-hidden="true"><line x1="10" y1="10" x2="16" y2="16"/><line x1="30" y1="10" x2="24" y2="16"/><line x1="10" y1="30" x2="16" y2="24"/><line x1="30" y1="30" x2="24" y2="24"/></svg>
+                <span>X-PVP</span>
+              </div>
+              <div class="mira-tile" title="T-Pro">
+                <svg viewBox="0 0 40 40" aria-hidden="true"><line x1="8" y1="20" x2="15" y2="20"/><line x1="25" y1="20" x2="32" y2="20"/><line x1="20" y1="25" x2="20" y2="33"/><circle cx="20" cy="20" r="1.8" fill="currentColor" stroke="none"/></svg>
+                <span>T-Pro</span>
+              </div>
+              <div class="mira-tile" title="Diamante">
+                <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,8 32,20 20,32 8,20"/><circle cx="20" cy="20" r="2" fill="currentColor" stroke="none"/></svg>
+                <span>Diamante</span>
+              </div>
+            </div>
+            <p class="mira-footnote">Esses são só 6 exemplos — no app são <strong>28 modelos</strong> com tamanho, espessura, cor, contorno e chroma.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REQUISITOS + PASSO A PASSO ==================== -->
+    <section class="section section--alt" id="como-instalar" aria-labelledby="instalar-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="sticker">RAPIDINHO DE USAR</span>
+          <h2 id="instalar-title">Como instalar e ativar</h2>
+          <p class="section__sub">Em menos de 2 minutos tu já tá com o painel aberto e o PC no jeito.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="comic-card step-card">
+            <span class="step-num">01</span>
+            <h3>Baixa grátis</h3>
+            <p>Clica no botão de download oficial aqui do site (sai direto do GitHub) e extrai a pasta do arquivo.</p>
+          </li>
+          <li class="comic-card step-card">
+            <span class="step-num">02</span>
+            <h3>Abre como admin</h3>
+            <p>Clica com o botão direito no <strong>PCLeve.exe</strong> e escolhe <strong>“Executar como administrador”</strong> pros ajustes funcionarem certinho.</p>
+          </li>
+          <li class="comic-card step-card">
+            <span class="step-num">03</span>
+            <h3>Cola tua key</h3>
+            <p>Coloca tua key na tela de ativação (se veio por amigo/afiliado, já bota o código dele também) e libera o painel.</p>
+          </li>
+          <li class="comic-card step-card">
+            <span class="step-num">04</span>
+            <h3>Otimiza e joga</h3>
+            <p>Escolhe teu perfil ou usa o <strong>Dar um confere no PC</strong>, aplica e bora pro RP! Se quiser desfazer, clica em <strong>Voltar como tava</strong>.</p>
+          </li>
+        </ol>
+
+        <div class="comic-card req-box">
+          <div class="req-box__head">
+            <span class="sticker sticker--lime">REQUISITOS DO PC</span>
+            <h3>O que precisa pra rodar</h3>
+          </div>
+          <ul class="req-list">
+            <li><strong>Sistema:</strong> Windows 10 ou Windows 11 (64 bits).</li>
+            <li><strong>Permissão:</strong> Abrir como administrador pra aplicar os ajustes do Windows.</li>
+            <li><strong>Internet:</strong> Só pra ativar a key e baixar atualizações — se cair, tua licença aguenta até <strong>3 dias offline</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DOWNLOAD + COMPRAR KEY ==================== -->
+    <section class="section halftone-bg-soft" id="download" aria-labelledby="download-title">
+      <div class="container">
+        <div class="comic-card comic-card--lime download-panel">
+          <div class="download-panel__copy">
+            <span class="sticker sticker--hot">DOWNLOAD OFICIAL · v1.11.21</span>
+            <h2 id="download-title">Baixa o Magnata Optimizer grátis</h2>
+            <p>O download é de graça. Pra destravar todas as abas no teu PC, tu só precisa de uma key de licença (<a href="#comprar">R$ 16,99</a> — ou <strong>R$ 14,99</strong> com código de indicação).</p>
+            <div class="download-panel__btns">
+              <a class="btn btn--lime btn--lg" href="https://github.com/zGustaaa/magnata-optimizer/releases/latest/download/MagnataOptimizer.zip" target="_blank" rel="noopener noreferrer">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                Baixar MagnataOptimizer.zip
+              </a>
+              <a class="btn btn--dark btn--lg" href="https://discord.gg/R8ThqGhSg" target="_blank" rel="noopener noreferrer">
+                Entrar no Discord Tudo Por KK
+              </a>
+            </div>
+            <p class="download-panel__meta">Windows 10 / 11 (64 bits) · Download direto do GitHub oficial</p>
+          </div>
+          <div class="download-panel__tip">
+            <h3>Lembrete importante</h3>
+            <p>Extrai o arquivo antes de abrir e clica com o botão direito em <strong>PCLeve.exe</strong> → <strong>Executar como administrador</strong>. Sem isso, o Windows trava parte dos ajustes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COMPRAR KEY & PIX ==================== -->
+    <section class="section section--alt" id="comprar" aria-labelledby="comprar-title">
+      <div class="container">
+        <div class="ref-banner ref-banner--inline" id="ref-banner-buy" hidden role="status" aria-live="polite">
+          <div class="ref-banner__inner">
+            <p class="ref-banner__text">Indicado por <strong class="ref-banner__code" id="ref-banner-buy-code">—</strong> · preço atualizado pra <strong>R$ 14,99</strong> no Pix! Manda esse código com o comprovante pro <strong>gustamalandrex</strong>.</p>
+            <button class="btn btn--lime btn--sm" type="button" id="ref-banner-buy-copy">Copiar código</button>
+          </div>
+        </div>
+
+        <div class="section__head">
+          <span class="sticker sticker--lime">GARANTA TUA KEY</span>
+          <h2 id="comprar-title">Comprar a key</h2>
+          <p class="section__sub">Paga no Pix pelo QR code aqui embaixo e manda o comprovante no Discord — ou chama um de nós direto no Discord e cola no servidor <strong>Tudo Por KK</strong>.</p>
+        </div>
+
+        <div class="buy-grid">
+          <!-- PREÇO -->
+          <div class="comic-card comic-card--lime price-card">
+            <div class="price-card__top">
+              <span class="sticker sticker--hot">PREÇO JUSTO</span>
+              <span class="price-card__market">Lá fora sai uns <s>R$ 39</s></span>
+            </div>
+            <span class="price__old" id="buy-price-old" hidden>De R$ 16,99</span>
+            <div class="price__value" id="buy-price-value">R$ 16,99</div>
+            <p class="price__note" id="buy-price-note">Preço que cabe no bolso — ou R$ 14,99 com código de afiliado!</p>
+            <ul class="price__perks">
+              <li>✓ Todas as abas liberadas (Otimizador, MTA, Clock, RAM, Disco, Saúde, Limpeza, HUD e 28 Miras)</li>
+              <li>✓ Atualizações automáticas inclusas</li>
+              <li>✓ Suporte direto no Discord da comunidade</li>
+            </ul>
+          </div>
+
+          <!-- CONTATO DISCORD -->
+          <div class="comic-card discord-card">
+            <div class="discord-card__head">
+              <svg class="discord-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 5.3A17 17 0 0 0 15.4 4l-.5 1a15.6 15.6 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.1 1.3C1.9 9.2 1.2 13 1.5 16.8a17 17 0 0 0 5.1 2.6l1-1.6a10.8 10.8 0 0 1-1.6-.8l.4-.3a12.2 12.2 0 0 0 11.2 0l.4.3a10.8 10.8 0 0 1-1.6.8l1 1.6a17 17 0 0 0 5.1-2.6c.4-4.4-.7-8.2-3-11.5ZM8.5 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
+              <div>
+                <h3>Chama no Discord pra pegar tua key</h3>
+                <p>Adiciona um de nós ou entra direto no servidor oficial:</p>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-row__name">gustamalandrex</span>
+              <button class="btn btn--dark btn--xs copy-btn" type="button" data-copy="gustamalandrex" aria-label="Copiar usuário gustamalandrex">Copiar</button>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__name">silva666157</span>
+              <button class="btn btn--dark btn--xs copy-btn" type="button" data-copy="silva666157" aria-label="Copiar usuário silva666157">Copiar</button>
+            </div>
+
+            <a class="btn btn--discord btn--full" href="https://discord.gg/R8ThqGhSg" target="_blank" rel="noopener noreferrer">
+              Entrar no servidor “Tudo Por KK”
+            </a>
+
+            <p class="discord-card__foot">Já pagou no Pix? Manda o comprovante no Discord pro <strong>gustamalandrex</strong> que a key sai na sequência.</p>
+            <p class="sr-only" role="status" aria-live="polite" id="copy-status"></p>
+          </div>
+        </div>
+
+        <!-- CAMPO DE CÓDIGO DE INDICAÇÃO -->
+        <form class="comic-card ref-apply" id="buy-ref-form" novalidate>
+          <div class="ref-apply__head">
+            <label class="ref-apply__label" for="buy-ref-input">Tem código de amigo ou afiliado? (opcional)</label>
+            <p class="ref-apply__hint">Coloca o código aqui pra pagar <strong>R$ 14,99</strong> no Pix em vez de R$ 16,99. Se entrou pelo link de indicação, já vem preenchido sozinho.</p>
+          </div>
+          <div class="ref-apply__row">
+            <input class="field-input" id="buy-ref-input" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Ex: ABC2345" aria-label="Código de quem te indicou">
+            <button class="btn btn--lime btn--sm" type="submit" id="buy-ref-apply">Aplicar código</button>
+            <button class="btn btn--dark btn--sm" type="button" id="buy-ref-clear" hidden>Remover</button>
+          </div>
+          <p class="form-msg" id="buy-ref-msg" role="status" aria-live="polite"></p>
+          <div class="ref-apply__discord" id="buy-ref-discord-wrap" hidden>
+            <button class="btn btn--dark btn--sm" type="button" id="buy-ref-copy-discord">Copiar mensagem com código pro Discord</button>
+          </div>
+        </form>
+
+        <!-- PIX CARD -->
+        <div class="comic-card pix-card" id="pix">
+          <div class="pix-card__qr">
+            <img id="pix-qr-img" src="assets/pix-qr.png" width="588" height="588" loading="lazy" alt="QR code Pix de R$ 16,99 do Magnata Optimizer">
+            <p class="pix-card__amount">Pix <strong id="pix-amount-value">R$ 16,99</strong></p>
+          </div>
+          <div class="pix-card__info">
+            <span class="sticker">PAGAMENTO NO PIX</span>
+            <h3>Paga no Pix e recebe tua key</h3>
+            <ol class="pix-steps">
+              <li><span>1</span><p>Paga os <strong id="pix-step1-price">R$ 16,99</strong> no Pix (escaneia o QR ou usa o copia e cola).</p></li>
+              <li><span>2</span><p id="pix-step2-text">Manda o comprovante no Discord pro <strong>gustamalandrex</strong>.</p></li>
+              <li><span>3</span><p>Recebe tua key e ativa no app.</p></li>
+            </ol>
+            <p class="pix-ref" id="pix-ref-note">Veio por um amigo ou afiliado? Coloca o código ali em cima pra liberar o Pix de <strong>R$ 14,99</strong> na hora.</p>
+            <label class="field-label" for="pix-code">Pix copia e cola</label>
+            <div class="pix-copy-row">
+              <input class="field-input pix-code-input" id="pix-code" type="text" readonly spellcheck="false" value="00020126330014br.gov.bcb.pix011120271291702520400005303986540516.995802BR5917MAGNATA OPTIMIZER6009SAO PAULO62070503***630414FF" aria-label="Código Pix copia e cola">
+              <button class="btn btn--lime btn--sm" type="button" id="pix-copy">Copiar código Pix</button>
+            </div>
+            <p class="form-msg" id="pix-msg" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INDIQUE E GANHE / AFILIADOS ==================== -->
+    <section class="section halftone-bg-soft" id="indique" aria-labelledby="indique-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="sticker sticker--hot">R$ 5 + 7 DIAS GRÁTIS POR VENDA</span>
+          <h2 id="indique-title">Indique amigos e ganhe grana + dias</h2>
+          <p class="section__sub">Teu amigo paga só <strong>R$ 14,99</strong> usando teu link ou código, e tu leva <strong>R$ 5 + 7 dias grátis</strong> a cada compra confirmada. Sem aprovação demorada!</p>
+        </div>
+
+        <ol class="steps-grid steps-grid--compact">
+          <li class="comic-card step-card">
+            <span class="step-num">1</span>
+            <h3>Cria tua conta grátis</h3>
+            <p>Faz teu cadastro aqui embaixo em segundos e já pega teu link exclusivo.</p>
+          </li>
+          <li class="comic-card step-card">
+            <span class="step-num">2</span>
+            <h3>Manda pra rapaziada</h3>
+            <p>Divulga no Discord, WhatsApp, live ou grupo de MTA/RP.</p>
+          </li>
+          <li class="comic-card step-card">
+            <span class="step-num">3</span>
+            <h3>Teu amigo paga menos</h3>
+            <p>Quem entra pelo teu link já vê o Pix com desconto: <strong>R$ 14,99</strong>.</p>
+          </li>
+          <li class="comic-card step-card">
+            <span class="step-num">4</span>
+            <h3>Tu fatura</h3>
+            <p>Comprou com teu código? Entra <strong>+R$ 5</strong> e <strong>+7 dias grátis</strong> direto no teu painel.</p>
+          </li>
+        </ol>
+
+        <!-- ÁREA DE AFILIADOS (IDs preservados pro affiliate.js) -->
+        <div class="comic-card aff-card" id="afiliado">
+          <div id="aff-entry">
+            <span class="sticker sticker--lime">ÁREA DE AFILIADOS</span>
+            <h3 class="aff-card__title">Pega teu link exclusivo agora</h3>
+            <p class="aff-card__sub">Cria tua conta de afiliado em segundos e já sai com link pronto + mensagens prontas pra mandar pra galera.</p>
+            <div class="aff-entry__actions">
+              <button class="btn btn--lime" type="button" id="aff-open-login">Sou afiliado / Entrar</button>
+              <button class="btn btn--dark" type="button" id="aff-open-signup">Quero ser afiliado (criar conta)</button>
+            </div>
+          </div>
+
+          <div id="aff-auth" hidden>
+            <div class="aff-tabs" role="tablist" aria-label="Acesso de afiliado">
+              <button class="aff-tab is-active" type="button" role="tab" id="aff-tab-login" aria-selected="true">Entrar</button>
+              <button class="aff-tab" type="button" role="tab" id="aff-tab-signup" aria-selected="false">Criar conta grátis</button>
+            </div>
+
+            <form id="aff-login-form" class="stack-form" novalidate>
+              <label class="field-label" for="aff-login-email">E-mail</label>
+              <input class="field-input" id="aff-login-email" type="email" maxlength="120" autocomplete="email" placeholder="seu@email.com" required>
+              <label class="field-label" for="aff-login-pass">Senha</label>
+              <input class="field-input" id="aff-login-pass" type="password" maxlength="128" autocomplete="current-password" placeholder="Sua senha" required>
+              <button class="btn btn--lime" type="submit">Entrar no painel</button>
+              <p class="form-msg" id="aff-login-msg" role="status" aria-live="polite"></p>
+            </form>
+
+            <form id="aff-signup-form" class="stack-form" hidden novalidate>
+              <label class="field-label" for="aff-signup-name">Seu nome ou apelido</label>
+              <input class="field-input" id="aff-signup-name" type="text" maxlength="60" autocomplete="name" placeholder="Ex: Lucas RP" required>
+              <label class="field-label" for="aff-signup-email">E-mail (usado pra entrar)</label>
+              <input class="field-input" id="aff-signup-email" type="email" maxlength="120" autocomplete="email" placeholder="seu@email.com" required>
+              <label class="field-label" for="aff-signup-pass">Crie uma senha (mínimo 6 caracteres)</label>
+              <input class="field-input" id="aff-signup-pass" type="password" maxlength="128" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required>
+              <label class="field-label" for="aff-signup-pix">Chave Pix pra receber (opcional)</label>
+              <input class="field-input" id="aff-signup-pix" type="text" maxlength="120" autocomplete="off" placeholder="CPF, e-mail, telefone ou chave aleatória">
+              <button class="btn btn--lime" type="submit">Criar conta e entrar</button>
+              <p class="form-msg" id="aff-signup-msg" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div id="aff-dash" hidden>
+            <div class="aff-dash__head">
+              <div>
+                <span class="sticker sticker--lime">PAINEL DO AFILIADO</span>
+                <h3 class="aff-card__title">Salve, <span id="aff-name">Afiliado</span>!</h3>
+              </div>
+              <div class="aff-dash__btns">
+                <button class="btn btn--dark btn--xs" type="button" id="aff-refresh">Atualizar</button>
+                <button class="btn btn--dark btn--xs" type="button" id="aff-logout">Sair</button>
+              </div>
+            </div>
+
+            <div class="aff-share">
+              <label class="field-label" for="aff-link">Teu link exclusivo de indicação</label>
+              <div class="aff-share__row">
+                <input class="field-input" id="aff-link" type="text" readonly spellcheck="false" aria-label="Seu link exclusivo de indicação">
+                <button class="btn btn--lime btn--sm" type="button" id="aff-copy-link">Copiar link</button>
+              </div>
+              <p class="aff-muted">Quem abrir esse link já entra com teu código preenchido e o desconto de <strong>R$ 14,99</strong> no Pix.</p>
+              <div class="aff-code-bar">
+                <span>Teu código: <strong id="aff-code">—</strong></span>
+                <button class="btn btn--dark btn--xs" type="button" id="aff-copy-code">Copiar código</button>
+              </div>
+            </div>
+
+            <div class="aff-stats">
+              <div class="ref-stat"><b id="aff-count">0</b><span>Indicações confirmadas</span></div>
+              <div class="ref-stat"><b id="aff-days">0</b><span>Dias grátis ganhos</span></div>
+              <div class="ref-stat ref-stat--money"><b id="aff-receivable">R$ 0</b><span>R$ a receber</span></div>
+            </div>
+            <p class="aff-muted" id="aff-days-note"></p>
+
+            <div class="aff-section">
+              <h4>Pedir pra receber / Chamar no Discord</h4>
+              <p class="aff-muted">Quando tiver saldo, registra teu pedido aqui e chama o <strong>gustamalandrex</strong> no Discord.</p>
+              <form id="aff-payout-form" class="stack-form" novalidate>
+                <input class="field-input" id="aff-payout-note" type="text" maxlength="200" placeholder="Seu Discord ou chave Pix (opcional)">
+                <div class="aff-payout-actions">
+                  <button class="btn btn--lime btn--sm" type="submit" id="aff-payout-btn">Pedir pra receber</button>
+                  <button class="btn btn--dark btn--xs" type="button" id="aff-copy-discord">Copiar gustamalandrex</button>
+                </div>
+                <p class="form-msg" id="aff-payout-msg" role="status" aria-live="polite"></p>
+              </form>
+              <div class="aff-payout-list" id="aff-payout-list"></div>
+            </div>
+
+            <div class="aff-section" id="aff-templates">
+              <h4>Mensagens prontas pra divulgar</h4>
+              <p class="aff-muted">Já preenchidas com teu link e teu código — só copiar e mandar pra galera!</p>
+              <div class="aff-templates-list" id="aff-templates-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DEPOIMENTOS REAIS (AO VIVO) ==================== -->
+    <section class="section section--alt" id="depoimentos" aria-labelledby="depo-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="sticker">PAPO RETO DE QUEM USA</span>
+          <h2 id="depo-title">Avaliações reais</h2>
+          <p class="section__sub">Aqui só entra o que cliente falou de verdade — nada inventado.</p>
+        </div>
+
+        <div class="depo-layout">
+          <form class="comic-card stack-form" id="depo-form" novalidate>
+            <h3>Deixa tua avaliação</h3>
+            <p class="aff-muted">Já usa o Magnata Optimizer? Conta pra rapaziada o que tu achou.</p>
+
+            <label class="field-label" for="depo-name">Teu nome ou nick</label>
+            <input class="field-input" id="depo-name" name="name" type="text" maxlength="40" autocomplete="nickname" placeholder="Como quer aparecer" required>
+
+            <span class="field-label" id="depo-stars-label">Tua nota</span>
+            <div class="depo-stars-pick" id="depo-stars" role="radiogroup" aria-labelledby="depo-stars-label">
+              <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="1" aria-label="1 estrela">★</button>
+              <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="2" aria-label="2 estrelas">★</button>
+              <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="3" aria-label="3 estrelas">★</button>
+              <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="4" aria-label="4 estrelas">★</button>
+              <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="5" aria-label="5 estrelas">★</button>
+            </div>
+
+            <label class="field-label" for="depo-comment">Teu comentário</label>
+            <textarea class="field-input field-textarea" id="depo-comment" name="comment" maxlength="300" rows="3" placeholder="O que tu achou do Magnata Optimizer?" required></textarea>
+            <p class="depo-count"><span id="depo-count">0</span>/300</p>
+
+            <div class="depo-hp" aria-hidden="true"><label>Não preencha<input type="text" id="depo-website" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+            <button class="btn btn--lime" type="submit" id="depo-send">Enviar avaliação</button>
+            <p class="form-msg" id="depo-msg" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="depo-list-wrap">
+            <h3 class="depo-list__title">O que a galera mandou</h3>
+            <div class="depo-grid" id="depo-grid" aria-live="polite">
+              <article class="comic-card depo-card">
+                <blockquote class="depo-card__text">“Melhorou”</blockquote>
+                <p class="depo-card__name">BOB MARLEY</p>
+                <p class="depo-card__meta">No Discord, sobre o Painel</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DÚVIDAS FREQUENTES (FAQ) ==================== -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="sticker sticker--lime">TIRA-DÚVIDAS</span>
+          <h2 id="faq-title">Perguntas que a galera sempre faz</h2>
+          <p class="section__sub">Sem enrolação: tudo explicado na moral antes de tu baixar.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="comic-card faq-item" open>
+            <summary>Dá ban no MTA ou em outros jogos?</summary>
+            <p><strong>Não dá ban!</strong> O Magnata Optimizer não injeta nada no jogo, não mexe nos arquivos do servidor e não dá vantagem proibida. Ele só otimiza o Windows e configurações normais de vídeo e desempenho do teu PC.</p>
+          </details>
+
+          <details class="comic-card faq-item">
+            <summary>O antivírus apitou quando baixei, é vírus?</summary>
+            <p>É falso positivo comum com programa independente novo que faz ajustes no Windows. O arquivo sai direto do nosso GitHub oficial e tu pode tirar qualquer dúvida com a gente e com outros clientes no Discord <strong>Tudo Por KK</strong>.</p>
+          </details>
+
+          <details class="comic-card faq-item">
+            <summary>Se eu quiser desfazer, consigo voltar tudo como tava?</summary>
+            <p><strong>Consegue sim!</strong> Antes de mudar qualquer coisa, o Magnata salva uma cópia do estado anterior. É só clicar em <strong>“Voltar como tava”</strong> na opção ou na aba <strong>Histórico</strong>.</p>
+          </details>
+
+          <details class="comic-card faq-item">
+            <summary>Funciona só pro MTA ou melhora outros jogos também?</summary>
+            <p>Ele nasceu focado no MTA:SA 1.6 e GTA RP, mas os perfis do Windows, limpeza de RAM e disco, gás no processador, HUD de FPS e as 28 miras melhoram o PC inteiro e outros jogos também.</p>
+          </details>
+
+          <details class="comic-card faq-item">
+            <summary>Precisa ficar na internet o tempo todo?</summary>
+            <p>Só pra ativar a key e baixar atualizações. Se a internet cair, tua licença segura até <strong>3 dias offline</strong> funcionando normal.</p>
+          </details>
+
+          <details class="comic-card faq-item">
+            <summary>Preciso de ajuda ou suporte, onde eu chamo?</summary>
+            <p>Entra no nosso Discord oficial <a href="https://discord.gg/R8ThqGhSg" target="_blank" rel="noopener noreferrer"><strong>Tudo Por KK</strong></a> ou chama o <strong>gustamalandrex</strong> ou o <strong>silva666157</strong> direto no Discord.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NOVIDADES / CHANGELOG (#recursos-novos) ==================== -->
+    <section class="section section--alt halftone-bg-soft" id="recursos-novos" aria-labelledby="novos-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="sticker sticker--hot">ATUALIZAÇÕES · AUTO-UPDATE</span>
+          <h2 id="novos-title">Novidades e histórico de versões</h2>
+          <p class="section__sub">O app tá sempre evoluindo e atualiza sozinho quando tu abre. Confere o que chegou nas últimas versões:</p>
+        </div>
+
+        <div class="wide-banner">
+          <picture>
+            <source srcset="assets/banner-esticado.webp" type="image/webp">
+            <img src="assets/banner-esticado.jpg" alt="Banner largo Magnata Optimizer com mascote, PC gamer e logotipo M com foguete" width="1280" height="300" loading="lazy">
+          </picture>
+        </div>
+
+        <div class="changelog-grid">
+          <article class="comic-card comic-card--lime changelog-card">
+            <span class="novo-badge">v1.11.21 · Novo</span>
+            <h3>O que chegou na versão 1.11.21</h3>
+            <p>A maior virada visual e de organização do app — entra sozinha ao abrir:</p>
+            <ul>
+              <li><strong>Abas organizadas sem opção repetida:</strong> cada coisa agora fica no seu lugar certo, sem opção duplicada brigando entre si.</li>
+              <li><strong>“Voltar como tava” inteligente no MTA:</strong> cada ajuste do MTA agora desfaz só o que ele mexeu, sem apagar o resto das tuas configs.</li>
+              <li><strong>Modo Tryhard (1 clique):</strong> juntou Competitivo e Fluidez Máxima num perfil só, direto ao ponto.</li>
+              <li><strong>App inteiro na gíria:</strong> textos reformulados na linguagem da quebrada, fáceis de entender e sem termo técnico chato.</li>
+              <li><strong>Visual novo desenhado:</strong> ícone novo do “M” com foguete, banner gamer do mascote e tela de validar a key toda na pegada de quadrinho.</li>
+              <li><strong>Ícone novo da aba MTA:</strong> trocado o emoji por um ícone desenhado sob medida pro app.</li>
+            </ul>
+          </article>
+          <article class="comic-card changelog-card">
+            <span class="novo-badge">v1.11.20</span>
             <h3>O que chegou na versão 1.11.20</h3>
             <p>A atualização entra automaticamente ao abrir o app:</p>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>Limpeza da aba MTA:</strong> removido o que sobrou do correr automático.</li>
             </ul>
           </article>
-
-          <article class="card card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <article class="comic-card changelog-card">
             <span class="novo-badge">v1.11.19</span>
             <h3>O que chegou na versão 1.11.19</h3>
             <p>A atualização entra automaticamente ao abrir o app:</p>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>Aba MTA:</strong> removido o correr automático. Quem configurou a tecla na v1.11.18 pode voltar ao original com um clique no botão <strong>Voltar tecla de correr ao original</strong>.</li>
             </ul>
           </article>
-
-          <article class="card card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <article class="comic-card changelog-card">
             <span class="novo-badge">v1.11.18</span>
             <h3>Versão 1.11.18</h3>
             <p>O recurso experimental da aba MTA desta versão foi removido na v1.11.19.</p>
           </article>
-
-          <article class="card card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <article class="comic-card changelog-card">
             <span class="novo-badge">v1.11.17</span>
             <h3>O que chegou na versão 1.11.17</h3>
             <p>A atualização entra automaticamente ao abrir o app:</p>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>HUD de FPS corrigido:</strong> corrige o FPS que ficava travado em 1 e 1000.0 ms — contador refeito do zero com leitura dedicada, tempo de quadro real, aviso de SEM SINAL e PAUSADO em vez de números errados, e contador discreto de diagnóstico.</li>
               <li><strong>Aba Mira:</strong> painel de cor completo (quadrado de saturação/brilho + barra de matiz, inclusive para o contorno) e opção de <strong>Mira chroma (cores girando)</strong> com controle de velocidade.</li>
             </ul>
           </article>
-
-          <article class="card card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <article class="comic-card changelog-card">
             <span class="novo-badge">v1.11.16</span>
             <h3>O que chegou na versão 1.11.16</h3>
             <p>A atualização entra automaticamente ao abrir o app:</p>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>Deixar como recém-ligado:</strong> fecha o que fica rodando escondido (com lista pra confirmar), deixa os programas parados em modo econômico e libera a memória sem travar; a limpeza automática também ficou mais leve.</li>
               <li><strong>Atalho na área de trabalho:</strong> o Magnata agora cria um atalho na área de trabalho e no menu Iniciar (e tem botão em Configurações pra recriar).</li>
             </ul>
           </article>
+          
+        </div>
 
-          <article class="card card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <details class="changelog-more">
+          <summary class="btn btn--dark">Ver versões anteriores (+22 atualizações)</summary>
+          <div class="changelog-grid changelog-grid--older">
+            <article class="comic-card changelog-card">
             <span class="novo-badge">v1.11.15</span>
             <h3>O que chegou na versão 1.11.15</h3>
             <p>A atualização entra automaticamente ao abrir o app:</p>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>Mira automática no jogo:</strong> mira se posiciona sozinha onde fica a mira do jogo: no centro na maioria dos jogos e no ponto certo da mira do MTA, com seletor de modo (Automático, Centro da tela ou Mira do MTA).</li>
             </ul>
           </article>
-
-          <article class="card card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <article class="comic-card changelog-card">
             <span class="novo-badge">v1.11.14</span>
             <h3>O que chegou na versão 1.11.14</h3>
             <p>A atualização entra automaticamente ao abrir o app:</p>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>HUD novo:</strong> FPS com cor por faixa, tempo de quadro, 1% low, valor suavizado e tecla F8 pra mostrar/ocultar; posição e tamanho salvos; fundo novo na prévia do HUD.</li>
               <li><strong>Mira centralizada no jogo:</strong> a mira agora centraliza sozinha na janela do jogo, com opção de alinhar com a mira do MTA.</li>
               <li><strong>Fundos novos na aba Mira:</strong> quatro cenários novos e diferentes entre si para testar a mira e o HUD.</li>
             </ul>
           </article>
-
-          <article class="card card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <article class="comic-card changelog-card">
             <span class="novo-badge">v1.11.13</span>
             <h3>O que chegou na versão 1.11.13</h3>
             <p>A atualização entra automaticamente ao abrir o app:</p>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>Nova aba Disco a 100%:</strong> mostra ao vivo quais programas estão usando o disco e traz botões seguros (com cópia de segurança e opção de voltar) para pausar os principais vilões do Windows em PC com HD.</li>
             </ul>
           </article>
-
-          <article class="card card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13.5 16 9"/><path d="M3 20h18"/></svg></div>
+            <article class="comic-card changelog-card">
             <span class="novo-badge">v1.11.12</span>
             <h3>O que chegou na versão 1.11.12</h3>
             <p>A atualização entra automaticamente ao abrir o app:</p>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>Limpeza dos componentes antigos do Windows mais rápida e com controle:</strong> agora roda por último (liberando primeiro os outros GBs), mostra porcentagem ao vivo e tem botão de cancelar com segurança.</li>
             </ul>
           </article>
-
-          <article class="card card--accent card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13.5 16 9"/><path d="M3 20h18"/></svg></div>
+            <article class="comic-card comic-card--lime changelog-card">
             <span class="novo-badge">v1.11.11</span>
             <h3>O que chegou na versão 1.11.11</h3>
             <p>A atualização entra automaticamente ao abrir o app:</p>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>Limpeza de RAM não trava mais o PC:</strong> limpa tudo menos o MTA e o Discord, aos poucos, sem dar travada na tela.</li>
               <li><strong>Saúde do PC com progresso real:</strong> corrige a verificação dos arquivos do sistema que ficava parada em 0% e mostra o andamento ao vivo sem travar o disco.</li>
             </ul>
           </article>
-
-          <article class="card card--accent card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13.5 16 9"/><path d="M3 20h18"/></svg></div>
+            <article class="comic-card comic-card--lime changelog-card">
             <span class="novo-badge">v1.11.9</span>
             <h3>O que chegou na versão 1.11.9</h3>
             <p>A atualização entra automaticamente ao abrir o app:</p>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>Limpeza completa bem mais rápida (principalmente em PC fraco):</strong> varredura e remoção muito mais leves no disco, sem refazer a varredura à toa depois de limpar, e limpeza demorada de componentes antigos do Windows separada como opção.</li>
               <li><strong>Saúde do PC mais rápida e sem travar o computador:</strong> faz o diagnóstico rápido primeiro e só roda o reparo demorado quando precisa, em prioridade baixa e com progresso ao vivo em cada etapa.</li>
             </ul>
           </article>
-
-          <article class="card card--accent card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13.5 16 9"/><path d="M3 20h18"/></svg></div>
+            <article class="comic-card comic-card--lime changelog-card">
             <span class="novo-badge">v1.11.8</span>
             <h3>O que chegou na versão 1.11.8</h3>
             <p>A atualização entra automaticamente ao abrir o app:</p>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>Núcleo turbo pro MTA:</strong> mantém o jogo nos núcleos mais rápidos do processador.</li>
               <li><strong>Tirar interrupções do núcleo do jogo (experimental):</strong> deixa o núcleo do MTA livre pra menos travadinhas, com cópia de segurança e botão de voltar.</li>
               <li><strong>Calibrar FPS do MTA:</strong> você joga 2 minutos e o app sugere o limite que seu PC segura sem oscilar.</li>
             </ul>
           </article>
-
-          <article class="card card--accent card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13.5 16 9"/><path d="M3 20h18"/></svg></div>
+            <article class="comic-card comic-card--lime changelog-card">
             <span class="novo-badge">v1.11.7</span>
             <h3>O que chegou na versão 1.11.7</h3>
             <p>A atualização entra automaticamente ao abrir o app:</p>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>Limpeza automática de RAM mais esperta:</strong> confere a memória a cada 2 minutos e limpa quando passa de 75%, com pelo menos 5 minutos entre uma limpeza e outra.</li>
             </ul>
           </article>
-
-          <article class="card card--accent card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13.5 16 9"/><path d="M3 20h18"/></svg></div>
+            <article class="comic-card comic-card--lime changelog-card">
             <span class="novo-badge">v1.11.6</span>
             <h3>O que chegou na versão 1.11.6</h3>
             <p>A atualização entra automaticamente ao abrir o app:</p>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>App bem mais leve no PC:</strong> menos uso de processador tanto com o app aberto quanto na bandeja e com o HUD ligado.</li>
               <li><strong>Limpeza automática de RAM mais inteligente:</strong> verifica a memória a cada 20 minutos e só limpa quando o uso passa de 75%, evitando travadinhas desnecessárias.</li>
               <li><strong>Animações pausam ao minimizar:</strong> as prévias das abas Mira e HUD param sozinhas quando o app está minimizado ou em segundo plano, mantendo o visual igual.</li>
             </ul>
           </article>
-
-          <article class="card card--accent card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13.5 16 9"/><path d="M3 20h18"/></svg></div>
+            <article class="comic-card comic-card--lime changelog-card">
             <span class="novo-badge">v1.11.5</span>
             <h3>O que chegou na versão 1.11.5</h3>
             <p>A atualização entra automaticamente ao abrir o app:</p>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>Tema de Ano Novo:</strong> faíscas douradas, fogos discretos e o selo Feliz 2027 (pode desligar em Configurações).</li>
               <li><strong>Código de indicação na ativação:</strong> agora dá pra colocar o código de quem te indicou na hora de ativar a licença.</li>
             </ul>
           </article>
-
-          <article class="card card--accent card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13.5 16 9"/><path d="M3 20h18"/></svg></div>
+            <article class="comic-card comic-card--lime changelog-card">
             <span class="novo-badge">v1.11.4</span>
             <h3>O que chegou na versão 1.11.4</h3>
             <p>A atualização entra automaticamente ao abrir o app:</p>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>Ajuste automático à tela:</strong> o app agora se ajusta sozinho à tela de quem abre — em telas pequenas ou com zoom ele diminui por igual, sem esticar nem cortar.</li>
               <li><strong>Novo — Hz máximo do monitor:</strong> mostra quanto seu monitor aguenta e coloca no máximo com um clique (com opção de manter sempre no máximo).</li>
             </ul>
           </article>
-
-          <article class="card card--accent card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13.5 16 9"/><path d="M3 20h18"/></svg></div>
+            <article class="comic-card comic-card--lime changelog-card">
             <span class="novo-badge">v1.11.3</span>
             <h3>O que chegou na versão 1.11.3</h3>
             <p>A atualização entra automaticamente ao abrir o app:</p>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>Barra de monitoramento começa desligada:</strong> ao abrir o app, a faixa vem desativada pra você ligar só quando quiser — suas preferências continuam salvas.</li>
               <li><strong>FPS estável na área de trabalho:</strong> o contador não cai mais quando você mexe nas janelas; mostra a taxa real do seu monitor e troca pro FPS do jogo ao entrar nele.</li>
             </ul>
           </article>
-
-          <article class="card card--accent card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13.5 16 9"/><path d="M3 20h18"/></svg></div>
+            <article class="comic-card comic-card--lime changelog-card">
             <span class="novo-badge">v1.11.2</span>
             <h3>O que chegou na versão 1.11.2</h3>
             <p>A atualização entra automaticamente ao abrir o app:</p>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>Latência (ms) real:</strong> agora mostra o ping real da sua conexão, não um valor fixo.</li>
               <li><strong>FPS real na área de trabalho:</strong> o contador de FPS mostra o valor real também fora do jogo, na área de trabalho.</li>
               <li><strong>Ajustes finos na faixa de monitoramento:</strong> leitura mais limpa e confiável mantendo o visual original.</li>
             </ul>
           </article>
-
-          <article class="card card--accent card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13.5 16 9"/><path d="M3 20h18"/></svg></div>
+            <article class="comic-card comic-card--lime changelog-card">
             <span class="novo-badge">v1.11.1</span>
             <h3>O que chegou na versão 1.11.1</h3>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>FPS e ms sem travar:</strong> o contador não congela mais depois dos primeiros segundos dentro do jogo.</li>
               <li><strong>Funciona no jogo e no Windows:</strong> agora mede FPS e ms também na área de trabalho e em outros apps, não só dentro do jogo.</li>
               <li><strong>Acompanha o jogo em foco automaticamente:</strong> segue o jogo ativo na tela, inclusive a troca de processo do MTA.</li>
               <li><strong>Mais estabilidade na captura ao vivo:</strong> recuperação automática e leitura mais firme.</li>
             </ul>
           </article>
-
-          <article class="card card--accent card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+            <article class="comic-card comic-card--lime changelog-card">
             <span class="novo-badge">v1.11.0</span>
             <h3>O que chegou na versão 1.11.0</h3>
-            <ul style="margin:0.65rem 0 0 1.15rem;padding:0;display:grid;gap:0.4rem;color:var(--muted,#b6becb);line-height:1.5;">
+            <ul>
               <li><strong>Contador de FPS e ms ao vivo:</strong> medição dentro do jogo, com reconexão automática e suporte a 2 monitores.</li>
               <li><strong>Prévia do HUD com cenário animado:</strong> os mesmos 4 cenários da aba de mira (Cidade noite, Céu claro, Deserto e Parede) com sombra pra ler fácil.</li>
               <li><strong>Novas limpezas no PC:</strong> histórico de pastas do Windows e remoção de arquivos antigos por idade em pastas temporárias e caches (você escolhe o prazo e confirma antes).</li>
               <li><strong>Mira começa desligada:</strong> ao abrir o app, a mira vem desativada pra você ligar só quando quiser — seu estilo, cor e tamanho continuam salvos.</li>
             </ul>
           </article>
-          <article class="card card--accent reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13.5 16 9"/><path d="M3 20h18"/></svg></div>
+            <article class="card card--accent reveal">
             <span class="novo-badge">Novo</span>
             <h3>Destravar FPS do MTA</h3>
             <p>Tira o limite de FPS do próprio MTA no seu PC e desliga a sincronização que segura os quadros, com cópia de segurança e volta ao limite original num clique. Se o servidor tiver um limite próprio de FPS, ele continua valendo.</p>
           </article>
-
-          <article class="card card--accent reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="11" rx="2"/><circle cx="9" cy="11.5" r="2.5"/><path d="M14 10h4M14 13h4M6 17v3M11 17v3"/></svg></div>
+            <article class="card card--accent reveal">
             <span class="novo-badge">Novo</span>
             <h3>Placa de vídeo configurada sozinha</h3>
             <p>O app reconhece a sua placa de vídeo e deixa ela pronta pro máximo desempenho usando as configurações do próprio programa da placa. Tudo com cópia de segurança, conferência depois de aplicar e botão de desfazer.</p>
           </article>
-
-          <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 10.5h10M7 10.5l2-2M7 10.5l2 2M17 10.5l-2-2M17 10.5l-2 2"/></svg></div>
+            <article class="comic-card changelog-card">
             <span class="novo-badge">Novo</span>
             <h3>Resolução do MTA do seu jeito</h3>
             <p>Escolha a resolução do MTA direto no app: igual à do seu monitor ou uma menor, como 1280x720, pra ganhar fluidez em PC mais fraco. Com o jogo fechado, cópia de segurança e volta à resolução original quando quiser.</p>
           </article>
-
-          <article class="card card--accent reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 12v4M9 20h6M10 16h4v4h-4z"/></svg></div>
+            <article class="card card--accent reveal">
             <span class="novo-badge">Novo</span>
             <h3>Nota do PC de 0 a 100</h3>
             <p>Veja a nota do seu PC antes e depois de otimizar, calculada a partir de leituras reais do sistema, e gere uma imagem pra compartilhar com a galera.</p>
           </article>
-
-          <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 14 10"/><path d="M12.5 8.5 15 6l3 3-2.5 2.5"/><path d="M15 6l1.5-2.5L21 6l-3 3"/><path d="M5 13l1 .01M8 4l.01 1M19 15l.01 1"/></svg></div>
+            <article class="comic-card changelog-card">
             <span class="novo-badge">Novo</span>
             <h3>Limpeza completa do PC</h3>
             <p>Uma limpeza completa e segura: lixeira, restos de atualizações, miniaturas, relatórios antigos e caches de jogos e navegadores. Você vê antes, agrupado, o que vai ser apagado e confirma — nada sai sem o seu ok.</p>
           </article>
-
-          <article class="card card--accent reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></div>
+            <article class="card card--accent reveal">
             <span class="novo-badge">Novo</span>
             <h3>Modo PC Fraco num clique</h3>
             <p>Um clique no Painel libera memória e aplica ajustes leves no Windows e gráficos leves no MTA, pensado pra máquina mais fraca rodar mais lisa. O desfazer volta só o que esse modo mudou.</p>
           </article>
-
-          <article class="card card--wide reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/><path d="M6 7.5h12"/></svg></div>
+            <article class="comic-card changelog-card">
             <span class="novo-badge">Novo</span>
             <h3>HUD fininha no topo do jogo</h3>
             <p>Uma barra fininha no topo, com fundo transparente, mostrando numa linha só o FPS, o uso do processador, o uso da placa de vídeo, o tempo de cada quadro (ms) e o relógio — cada um com sua cor e com números lidos do próprio PC. Ela deixa o clique passar e fica sempre por cima.</p>
@@ -687,574 +993,50 @@
             </div>
             <p class="card__foot">Pra ela aparecer em tela cheia, use o botão <strong>“Tela cheia sem bordas no MTA”</strong> na aba da HUD, com o jogo fechado, e depois abra o MTA. O botão “Voltar ao normal” devolve o modo de tela que você tinha antes.</p>
           </article>
-        </div>
-
-        <p class="note reveal">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-          Os ajustes novos guardam o valor antigo, conferem depois de aplicar e podem ser desfeitos. Na limpeza completa, você vê a prévia e confirma antes de apagar.
-        </p>
+          </div>
+        </details>
       </div>
     </section>
 
-    <!-- MIRAS SHOWCASE (18 MODELOS REAIS DO APP) -->
-    <section class="section section--miras tab-panel" id="miras" role="tabpanel" aria-labelledby="miras-title">
-      <div class="container">
-        <div class="miras-head reveal">
-          <div class="section__head" style="margin-bottom:0">
-            <p class="eyebrow">Miras na tela · 18 modelos reais</p>
-            <h2 id="miras-title">Todos os estilos de mira do Magnata</h2>
-            <p class="section__sub">8 modelos clássicos e 10 divertidos, todos desenhados em vetor nítido. No app você ajusta cor, tamanho, espessura, espaço, contorno e opacidade.</p>
-          </div>
-
-          <div class="swatch-bar" role="group" aria-label="Testar cor das miras">
-            <span class="swatch-bar__label">TESTAR COR:</span>
-            <button class="swatch is-active" type="button" data-color="#8BFF3C" aria-pressed="true" aria-label="Verde lima" style="--sw:#8BFF3C"><i></i><span>Lima</span></button>
-            <button class="swatch" type="button" data-color="#FFFFFF" aria-pressed="false" aria-label="Branco" style="--sw:#FFFFFF"><i></i><span>Branco</span></button>
-            <button class="swatch" type="button" data-color="#FF4D5E" aria-pressed="false" aria-label="Vermelho" style="--sw:#FF4D5E"><i></i><span>Vermelho</span></button>
-            <button class="swatch" type="button" data-color="#18E5D8" aria-pressed="false" aria-label="Ciano" style="--sw:#18E5D8"><i></i><span>Ciano</span></button>
-          </div>
-        </div>
-
-        <div class="miras-grid" id="miras-grid" style="--mira-color:#8BFF3C">
-          <article class="mira-tile reveal" data-kind="classica">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="30.7" width="36" height="2.6" fill="currentColor"/><rect x="30.7" y="14" width="2.6" height="36" fill="currentColor"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>Cruz clássica</h3>
-              <span class="mira-tile__kind">Clássica</span>
-            </div>
-          </article>
-          <article class="mira-tile reveal" data-kind="classica">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="11" y="30.7" width="15" height="2.6" fill="currentColor"/><rect x="38" y="30.7" width="15" height="2.6" fill="currentColor"/><rect x="30.7" y="11" width="2.6" height="15" fill="currentColor"/><rect x="30.7" y="38" width="2.6" height="15" fill="currentColor"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>Cruz com espaço</h3>
-              <span class="mira-tile__kind">Clássica</span>
-            </div>
-          </article>
-          <article class="mira-tile reveal" data-kind="classica">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="3.6" fill="currentColor"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>Ponto</h3>
-              <span class="mira-tile__kind">Clássica</span>
-            </div>
-          </article>
-          <article class="mira-tile reveal" data-kind="classica">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="11" y="30.7" width="14" height="2.6" fill="currentColor"/><rect x="39" y="30.7" width="14" height="2.6" fill="currentColor"/><rect x="30.7" y="11" width="2.6" height="14" fill="currentColor"/><rect x="30.7" y="39" width="2.6" height="14" fill="currentColor"/><circle cx="32" cy="32" r="2.2" fill="currentColor"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>Cruz + ponto</h3>
-              <span class="mira-tile__kind">Clássica</span>
-            </div>
-          </article>
-          <article class="mira-tile reveal" data-kind="classica">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>Círculo</h3>
-              <span class="mira-tile__kind">Clássica</span>
-            </div>
-          </article>
-          <article class="mira-tile reveal" data-kind="classica">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="32" cy="32" r="2.3" fill="currentColor"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>Círculo + ponto</h3>
-              <span class="mira-tile__kind">Clássica</span>
-            </div>
-          </article>
-          <article class="mira-tile reveal" data-kind="classica">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><rect x="11" y="30.7" width="15" height="2.6" fill="currentColor"/><rect x="38" y="30.7" width="15" height="2.6" fill="currentColor"/><rect x="30.7" y="38" width="2.6" height="15" fill="currentColor"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>T</h3>
-              <span class="mira-tile__kind">Clássica</span>
-            </div>
-          </article>
-          <article class="mira-tile reveal" data-kind="classica">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><line x1="16.5" y1="16.5" x2="27.5" y2="27.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/><line x1="36.5" y1="27.5" x2="47.5" y2="16.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/><line x1="16.5" y1="47.5" x2="27.5" y2="36.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/><line x1="36.5" y1="36.5" x2="47.5" y2="47.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>X</h3>
-              <span class="mira-tile__kind">Clássica</span>
-            </div>
-          </article>
-          <article class="mira-tile reveal" data-kind="divertida">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 46.5 C12.3 34.6 14 15.8 32 26.9 C50 15.8 51.7 34.6 32 46.5 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>Coração</h3>
-              <span class="mira-tile__kind">Divertida</span>
-            </div>
-          </article>
-          <article class="mira-tile reveal" data-kind="divertida">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32.0,13.1 36.9,25.3 50.0,26.2 39.9,34.6 43.1,47.3 32.0,40.3 20.9,47.3 24.1,34.6 14.0,26.2 27.1,25.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>Estrela</h3>
-              <span class="mira-tile__kind">Divertida</span>
-            </div>
-          </article>
-          <article class="mira-tile reveal" data-kind="divertida">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><polyline points="34.7,14 23.4,32.9 33.4,32.9 29.3,50" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>Raio</h3>
-              <span class="mira-tile__kind">Divertida</span>
-            </div>
-          </article>
-          <article class="mira-tile reveal" data-kind="divertida">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="25.9" cy="27.7" r="2.2" fill="currentColor"/><circle cx="38.1" cy="27.7" r="2.2" fill="currentColor"/><path d="M24.1 34.9 Q32 43.2 39.9 34.9" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>Carinha feliz</h3>
-              <span class="mira-tile__kind">Divertida</span>
-            </div>
-          </article>
-          <article class="mira-tile reveal" data-kind="divertida">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,14 50,32 32,50 14,32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>Losango</h3>
-              <span class="mira-tile__kind">Divertida</span>
-            </div>
-          </article>
-          <article class="mira-tile reveal" data-kind="divertida">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="17.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="32" cy="32" r="9.1" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="12.4" y1="32" x2="20.6" y2="32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="43.4" y1="32" x2="51.6" y2="32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="32" y1="12.4" x2="32" y2="20.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="32" y1="43.4" x2="32" y2="51.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="32" cy="32" r="2.2" fill="currentColor"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>Alvo</h3>
-              <span class="mira-tile__kind">Divertida</span>
-            </div>
-          </article>
-          <article class="mira-tile reveal" data-kind="divertida">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,14 48.6,45 15.4,45" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>Triângulo</h3>
-              <span class="mira-tile__kind">Divertida</span>
-            </div>
-          </article>
-          <article class="mira-tile reveal" data-kind="divertida">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="41.1" cy="32.0" r="6.7" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="36.5" cy="39.9" r="6.7" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="27.5" cy="39.9" r="6.7" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="22.9" cy="32.0" r="6.7" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="27.4" cy="24.1" r="6.7" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="36.5" cy="24.1" r="6.7" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="32" cy="32" r="2.2" fill="currentColor"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>Flor</h3>
-              <span class="mira-tile__kind">Divertida</span>
-            </div>
-          </article>
-          <article class="mira-tile reveal" data-kind="divertida">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><polyline points="16.7,40.1 32,22.1 47.3,40.1" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>Seta</h3>
-              <span class="mira-tile__kind">Divertida</span>
-            </div>
-          </article>
-          <article class="mira-tile reveal" data-kind="divertida">
-            <div class="mira-tile__stage">
-              <svg class="mira-svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="14" y1="32" x2="26.6" y2="32" stroke="currentColor" stroke-width="2.5"/><line x1="37.4" y1="32" x2="50" y2="32" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="32" r="5.4" fill="none" stroke="currentColor" stroke-width="2.3"/></svg>
-            </div>
-            <div class="mira-tile__meta">
-              <h3>Pokébola</h3>
-              <span class="mira-tile__kind">Divertida</span>
-            </div>
-          </article>
-        </div>
-
-        <p class="note reveal">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-          A mira e o HUD aparecem melhor em modo Borderless/Janela — em tela cheia exclusiva, alguns jogos podem esconder eles.
-        </p>
-      </div>
-    </section>
-
-    <!-- COMO FUNCIONA -->
-    <section class="section section--alt tab-panel" id="como-funciona" role="tabpanel" aria-labelledby="como-title">
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Missão rápida</p>
-          <h2 id="como-title">Três passos e tá no servidor</h2>
-        </div>
-        <ol class="steps">
-          <li class="step reveal">
-            <span class="step__num">01</span>
-            <h3>Baixa</h3>
-            <p>Baixe o Magnata Optimizer de graça e abra como administrador no Windows.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step__num">02</span>
-            <h3>Ativa a key</h3>
-            <p>Coloque sua key de licença. Ainda não tem? É só <a href="#comprar">comprar a key por R$ 16,99</a>.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step__num">03</span>
-            <h3>Otimiza e joga</h3>
-            <p>Escolha um preset ou use o “Analisar meu PC”, aplique com um clique e bora pro RP com o PC liso.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-
-    <!-- ============================================================
-         DEPOIMENTOS DE CLIENTES (ao vivo)
-         Os depoimentos vêm do servidor (GET /reviews) e são montados
-         pelo script.js usando textContent (nunca innerHTML com texto
-         de cliente). REGRA: só entra aqui depoimento REAL de cliente.
-         ============================================================ -->
-    <section class="section section--depo tab-panel" id="depoimentos" role="tabpanel" aria-labelledby="depo-title">
-      <div class="container">
-        <div class="section__head section__head--center reveal">
-          <p class="eyebrow">Quem já usou</p>
-          <h2 id="depo-title">Depoimentos</h2>
-          <p class="section__sub">Aqui só entra o que cliente falou de verdade.</p>
-        </div>
-
-        <div class="depo-layout">
-          <form class="depo-form depo-layout__form reveal" id="depo-form" novalidate>
-            <h3 class="depo-form__title">Deixe sua avaliação</h3>
-            <p class="depo-form__sub">Já usa o Magnata Optimizer? Conta pra gente o que achou. Sua avaliação aparece aqui na hora.</p>
-
-            <label class="depo-form__label" for="depo-name">Seu nome</label>
-            <input class="depo-form__input" id="depo-name" name="name" type="text" maxlength="40" autocomplete="nickname" placeholder="Como quer aparecer" required>
-
-            <span class="depo-form__label" id="depo-stars-label">Sua nota</span>
-            <div class="depo-stars-pick" id="depo-stars" role="radiogroup" aria-labelledby="depo-stars-label">
-              <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="1" aria-label="1 estrela">★</button>
-              <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="2" aria-label="2 estrelas">★</button>
-              <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="3" aria-label="3 estrelas">★</button>
-              <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="4" aria-label="4 estrelas">★</button>
-              <button type="button" class="depo-star" role="radio" aria-checked="false" data-star="5" aria-label="5 estrelas">★</button>
-            </div>
-
-            <label class="depo-form__label" for="depo-comment">Seu comentário</label>
-            <textarea class="depo-form__input depo-form__textarea" id="depo-comment" name="comment" maxlength="300" rows="3" placeholder="O que você achou do Magnata Optimizer?" required></textarea>
-            <p class="depo-form__count"><span id="depo-count">0</span>/300</p>
-
-            <!-- armadilha simples contra robôs (fica escondida para pessoas) -->
-            <div class="depo-hp" aria-hidden="true"><label>Não preencha<input type="text" id="depo-website" name="website" tabindex="-1" autocomplete="off"></label></div>
-
-            <button class="btn btn--primary depo-form__send" type="submit" id="depo-send">Enviar avaliação</button>
-            <p class="depo-form__msg" id="depo-msg" role="status" aria-live="polite"></p>
-          </form>
-
-          <div class="depo-layout__list">
-            <h3 class="depo-list__title">Comentários dos clientes</h3>
-            <div class="depo-grid" id="depo-grid" aria-live="polite">
-              <!-- Depoimento real: usuário BOB MARLEY, no Discord, sobre o Painel. Fica aqui como base caso a lista ao vivo não carregue; o script troca pela lista do servidor. -->
-              <article class="depo-card reveal">
-                <blockquote class="depo-card__text">“Melhorou”</blockquote>
-                <p class="depo-card__name">BOB MARLEY</p>
-                <p class="depo-card__meta">No Discord, sobre o Painel</p>
-              </article>
-            </div>
-          </div>
-        </div>
-
-        <p class="depo-invite reveal">Prefere falar direto com a gente? Chama no Discord: <strong>gustamalandrex</strong> ou <strong>silva666157</strong>.</p>
-      </div>
-    </section>
-
-    <!-- DOWNLOAD -->
-    <section class="section tab-panel" id="download" role="tabpanel" aria-labelledby="download-title">
-      <div class="container">
-        <div class="panel panel--download reveal">
-          <div class="panel__copy">
-            <p class="eyebrow">Download oficial</p>
-            <h2 id="download-title">Baixe o Magnata Optimizer grátis</h2>
-            <p>O download é gratuito. Pra liberar o programa no seu PC, você precisa de uma key de licença (<a href="#comprar">R$ 16,99</a>).</p>
-            <a class="btn btn--primary btn--xl" href="https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.20/MagnataOptimizer.zip" target="_blank" rel="noopener noreferrer">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-              Baixar grátis
-            </a>
-            <p class="panel__meta">Windows 10 / 11 · Download direto pelo GitHub</p>
-          </div>
-          <div class="callout">
-            <div class="callout__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg></div>
-            <div>
-              <h3>Rode como administrador</h3>
-              <p>Extraia o arquivo e abra o <strong>PCLeve.exe</strong> (o Magnata Optimizer) clicando com o botão direito e escolhendo <strong>“Executar como administrador”</strong>. Vários ajustes precisam dessa permissão pra funcionar.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPRAR KEY -->
-    <section class="section section--alt tab-panel" id="comprar" role="tabpanel" aria-labelledby="comprar-title">
-      <div class="container">
-        <div class="ref-banner ref-banner--inline" id="ref-banner-buy" hidden role="status" aria-live="polite">
-          <div class="ref-banner__inner">
-            <p class="ref-banner__text">Indicado por <strong class="ref-banner__code" id="ref-banner-buy-code">—</strong> · preço atualizado pra <strong>R$ 14,99</strong> no Pix! Envie este código junto com o comprovante pro <strong>gustamalandrex</strong>.</p>
-            <button class="btn btn--primary btn--sm" type="button" id="ref-banner-buy-copy">Copiar código</button>
-          </div>
-        </div>
-        <div class="buy reveal">
-          <div class="buy__copy">
-            <p class="eyebrow">Licença · Missão de inauguração</p>
-            <h2 id="comprar-title">Comprar a key</h2>
-            <p>Pra usar o Magnata Optimizer você precisa de uma key de licença. Pague no Pix pelo QR code aqui embaixo e mande o comprovante no Discord, ou adicione um de nós no Discord que você recebe o nosso <strong>Discord oficial</strong>.</p>
-
-            <!-- GTA Money Counter HUD Price Display -->
-            <div class="price">
-              <div class="price__top">
-                <span class="price__badge">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.8 5l3.7-.3.8 3.6 3 2.2-1.8 3.2.7 3.6-3.6 1-1.9 3.2-3.5-1.3-3.5 1.3-1.9-3.2-3.6-1 .7-3.6L1.7 10.5l3-2.2.8-3.6L9.2 5 12 2.5Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>
-                  Inauguração
-                </span>
-                <span class="price__hud-label">SALDO DA KEY</span>
-              </div>
-              <span class="price__old" id="buy-price-old" hidden>De R$ 16,99</span>
-              <span class="price__value" id="buy-price-value">R$ 16,99</span>
-              <span class="price__note" id="buy-price-note">Preço que cabe no bolso</span>
-              <span class="price__market">Lá fora sai uns R$ 39 · aqui por R$ 16,99</span>
-            </div>
-            <p class="price__promo">Promoção de inauguração: garanta sua key por R$ 16,99 e bora entrar no servidor com o PC liso!</p>
-          </div>
-
-          <div class="buy__card">
-            <div class="buy__card-head">
-              <svg class="discord" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 5.3A17 17 0 0 0 15.4 4l-.5 1a15.6 15.6 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.1 1.3C1.9 9.2 1.2 13 1.5 16.8a17 17 0 0 0 5.1 2.6l1-1.6a10.8 10.8 0 0 1-1.6-.8l.4-.3a12.2 12.2 0 0 0 11.2 0l.4.3a10.8 10.8 0 0 1-1.6.8l1 1.6a17 17 0 0 0 5.1-2.6c.4-4.4-.7-8.2-3-11.5ZM8.5 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
-              <span>Adicione no Discord:</span>
-            </div>
-
-            <div class="contact">
-              <span class="contact__name">gustamalandrex</span>
-              <button class="copy-btn" type="button" data-copy="gustamalandrex" aria-label="Copiar usuário gustamalandrex">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-                <span>Copiar</span>
-              </button>
-            </div>
-            <p class="buy__or">ou</p>
-            <div class="contact">
-              <span class="contact__name">silva666157</span>
-              <button class="copy-btn" type="button" data-copy="silva666157" aria-label="Copiar usuário silva666157">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-                <span>Copiar</span>
-              </button>
-            </div>
-
-            <p class="buy__foot">Depois de adicionar, você recebe o nosso Discord oficial pra fechar a compra da key. Se já pagou no Pix, manda o comprovante pro <strong>gustamalandrex</strong>.</p>
-            <p class="sr-only" role="status" aria-live="polite" id="copy-status"></p>
-          </div>
-        </div>
-      </div>
-
-        <!-- PIX: QR estático de R$ 16,99. A key Pix é o CPF do Gusta (vai dentro do código, é o esperado pra receber Pix).
-             Nome do recebedor e cidade ficam dentro do código copia e cola. Pra trocar "MAGNATA OPTIMIZER" ou "SAO PAULO",
-             é preciso gerar o código de novo (com o CRC certo) e gerar o QR de novo — não basta editar o texto da página. -->
-        <form class="ref-apply reveal" id="buy-ref-form" novalidate>
-          <div class="ref-apply__head">
-            <label class="ref-apply__label" for="buy-ref-input">Código de quem te indicou (opcional)</label>
-            <p class="ref-apply__hint">Veio por um afiliado ou amigo? Coloque o código aqui pra pagar <strong>R$ 14,99</strong> no Pix em vez de R$ 16,99. Se entrou pelo link dele, já vem preenchido.</p>
-          </div>
-          <div class="ref-apply__row">
-            <input class="depo-form__input ref-apply__input" id="buy-ref-input" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Ex: ABC2345" aria-label="Código de quem te indicou">
-            <button class="btn btn--primary btn--sm" type="submit" id="buy-ref-apply">Aplicar código</button>
-            <button class="btn btn--ghost btn--sm" type="button" id="buy-ref-clear" hidden>Remover</button>
-          </div>
-          <p class="ref-apply__msg" id="buy-ref-msg" role="status" aria-live="polite"></p>
-          <div class="ref-apply__discord" id="buy-ref-discord-wrap" hidden>
-            <button class="btn btn--ghost btn--sm" type="button" id="buy-ref-copy-discord">Copiar mensagem com código pro Discord</button>
-          </div>
-        </form>
-
-        <div class="pix reveal" id="pix">
-          <div class="pix__qr">
-            <img id="pix-qr-img" src="assets/pix-qr.png" width="588" height="588" alt="QR code Pix de R$ 16,99 do Magnata Optimizer">
-            <p class="pix__amount">Pix <strong id="pix-amount-value">R$ 16,99</strong></p>
-          </div>
-          <div class="pix__info">
-            <p class="eyebrow">Pagamento via Pix</p>
-            <h3 class="pix__title">Pague no Pix e receba sua key</h3>
-            <ol class="pix__steps">
-              <li><span>1</span><p>Pague os <strong id="pix-step1-price">R$ 16,99</strong> no Pix (escaneie o QR ou use o copia e cola).</p></li>
-              <li><span>2</span><p id="pix-step2-text">Mande o comprovante no Discord pro <strong>gustamalandrex</strong>.</p></li>
-              <li><span>3</span><p>Receba sua key e ative no app.</p></li>
-            </ol>
-            <p class="pix__ref" id="pix-ref-note">Foi indicado por um amigo ou afiliado? Coloque o código lá em cima pra liberar o Pix de <strong>R$ 14,99</strong> na hora.</p>
-            <label class="pix__label" for="pix-code">Pix copia e cola</label>
-            <div class="pix__copy">
-              <input class="pix__code" id="pix-code" type="text" readonly spellcheck="false" value="00020126330014br.gov.bcb.pix011120271291702520400005303986540516.995802BR5917MAGNATA OPTIMIZER6009SAO PAULO62070503***630414FF" aria-label="Código Pix copia e cola">
-              <button class="btn btn--primary pix__btn" type="button" id="pix-copy">Copiar código Pix</button>
-            </div>
-            <p class="pix__msg" id="pix-msg" role="status" aria-live="polite"></p>
-          </div>
-        </div>
-    </section>
-    <!-- INDIQUE E GANHE -->
-    <section class="section section--ref tab-panel" id="indique" role="tabpanel" aria-labelledby="indique-title">
-      <div class="container">
-        <div class="section__head section__head--center reveal">
-          <p class="eyebrow">Programa de indicação</p>
-          <h2 id="indique-title">Indique e ganhe</h2>
-          <p class="section__sub">Indique um amigo: ele paga <strong>R$ 14,99</strong> (R$ 2 a menos) e você ganha <strong>7 dias grátis</strong>. E se criar sua conta de <strong>afiliado</strong> aqui embaixo (grátis, entra na hora), você ganha <strong>7 dias grátis + R$ 5</strong> por cada amigo que comprar com seu link ou código!</p>
-        </div>
-
-        <ol class="ref-steps">
-          <li class="ref-step reveal">
-            <span class="ref-step__num">1</span>
-            <h3>Pegue seu link e código</h3>
-            <p>Crie sua conta grátis na <a href="#afiliado">Área de afiliados</a> aqui embaixo (entra na hora) e pegue seu link e código exclusivos.</p>
-          </li>
-          <li class="ref-step reveal">
-            <span class="ref-step__num">2</span>
-            <h3>Mande pro amigo</h3>
-            <p>Passe seu código pro amigo que quer deixar o PC liso pro MTA e pros outros jogos.</p>
-          </li>
-          <li class="ref-step reveal">
-            <span class="ref-step__num">3</span>
-            <h3>Ele entra pelo seu link ou digita o código</h3>
-            <p>Quem abre seu link já vem com seu código preenchido na aba <strong>Comprar key</strong> (ou pode digitar na hora) e paga R$ 14,99 no Pix.</p>
-          </li>
-          <li class="ref-step reveal">
-            <span class="ref-step__num">4</span>
-            <h3>Você ganha 7 dias + R$ 5</h3>
-            <p>Quando a key do seu amigo é criada com seu código, entram +7 dias grátis e +R$ 5 no seu painel de afiliado.</p>
-          </li>
-        </ol>
-
-        <!-- ÁREA DE AFILIADOS (cadastro próprio sem aprovação, link exclusivo, 7 dias + R$ 5 por indicação) -->
-        <div class="depo-form aff-card reveal" id="afiliado">
-          <div id="aff-entry">
-            <p class="eyebrow">Área de afiliados · 7 dias + R$ 5 por indicação</p>
-            <h3 class="depo-form__title">Ganhe 7 dias grátis + R$ 5 por cada amigo</h3>
-            <p class="depo-form__sub">Crie sua conta de afiliado em segundos (sem precisar de aprovação) e pegue seu <strong>link exclusivo</strong> pra divulgar no WhatsApp, Discord ou grupos. A cada compra confirmada com seu código, entram <strong>+7 dias grátis</strong> e <strong>+R$ 5</strong> no seu painel.</p>
-            <div class="aff-entry__actions">
-              <button class="btn btn--primary" type="button" id="aff-open-login">Sou afiliado / Entrar</button>
-              <button class="btn btn--ghost" type="button" id="aff-open-signup">Quero ser afiliado (criar conta)</button>
-            </div>
-          </div>
-
-          <div id="aff-auth" hidden>
-            <div class="aff-tabs" role="tablist" aria-label="Acesso de afiliado">
-              <button class="aff-tab is-active" type="button" role="tab" id="aff-tab-login" aria-selected="true">Entrar</button>
-              <button class="aff-tab" type="button" role="tab" id="aff-tab-signup" aria-selected="false">Criar conta grátis</button>
-            </div>
-
-            <form id="aff-login-form" novalidate>
-              <label class="depo-form__label" for="aff-login-email">E-mail</label>
-              <input class="depo-form__input" id="aff-login-email" type="email" maxlength="120" autocomplete="email" placeholder="seu@email.com" required>
-              <label class="depo-form__label" for="aff-login-pass">Senha</label>
-              <input class="depo-form__input" id="aff-login-pass" type="password" maxlength="128" autocomplete="current-password" placeholder="Sua senha" required>
-              <button class="btn btn--primary depo-form__send" type="submit">Entrar no painel</button>
-              <p class="depo-form__msg" id="aff-login-msg" role="status" aria-live="polite"></p>
-            </form>
-
-            <form id="aff-signup-form" hidden novalidate>
-              <label class="depo-form__label" for="aff-signup-name">Seu nome ou apelido</label>
-              <input class="depo-form__input" id="aff-signup-name" type="text" maxlength="60" autocomplete="name" placeholder="Ex: Lucas RP" required>
-              <label class="depo-form__label" for="aff-signup-email">E-mail (usado pra entrar)</label>
-              <input class="depo-form__input" id="aff-signup-email" type="email" maxlength="120" autocomplete="email" placeholder="seu@email.com" required>
-              <label class="depo-form__label" for="aff-signup-pass">Crie uma senha (mínimo 6 caracteres)</label>
-              <input class="depo-form__input" id="aff-signup-pass" type="password" maxlength="128" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required>
-              <label class="depo-form__label" for="aff-signup-pix">Chave Pix pra receber (opcional)</label>
-              <input class="depo-form__input" id="aff-signup-pix" type="text" maxlength="120" autocomplete="off" placeholder="CPF, e-mail, telefone ou chave aleatória">
-              <button class="btn btn--primary depo-form__send" type="submit">Criar conta e entrar</button>
-              <p class="depo-form__msg" id="aff-signup-msg" role="status" aria-live="polite"></p>
-            </form>
-          </div>
-
-          <div id="aff-dash" hidden>
-            <div class="aff-dash__head">
-              <div>
-                <p class="eyebrow">Painel do afiliado</p>
-                <h3 class="depo-form__title">Salve, <span id="aff-name">Afiliado</span>!</h3>
-              </div>
-              <div class="aff-dash__btns">
-                <button class="btn btn--ghost btn--sm" type="button" id="aff-refresh">Atualizar</button>
-                <button class="btn btn--ghost btn--sm" type="button" id="aff-logout">Sair</button>
-              </div>
-            </div>
-
-            <div class="aff-share">
-              <label class="depo-form__label" for="aff-link">Seu link exclusivo de indicação</label>
-              <div class="aff-share__row">
-                <input class="depo-form__input aff-share__input" id="aff-link" type="text" readonly spellcheck="false" aria-label="Seu link exclusivo de indicação">
-                <button class="btn btn--primary btn--sm" type="button" id="aff-copy-link">Copiar link</button>
-              </div>
-              <p class="aff-share__hint">Quem abrir este link já entra no site com seu código preenchido e o desconto de <strong>R$ 14,99</strong> aplicado no Pix.</p>
-              <div class="aff-code-bar">
-                <span>Seu código: <strong class="ref-result__code aff-code-inline" id="aff-code">—</strong></span>
-                <button class="btn btn--ghost btn--sm" type="button" id="aff-copy-code">Copiar código</button>
-              </div>
-            </div>
-
-            <div class="aff-stats">
-              <div class="ref-stat"><b id="aff-count">0</b><span>Indicações confirmadas</span></div>
-              <div class="ref-stat"><b id="aff-days">0</b><span>Dias grátis ganhos</span></div>
-              <div class="ref-stat aff-stat--money"><b id="aff-receivable">R$ 0</b><span>R$ a receber</span></div>
-            </div>
-            <p class="ref-result__note" id="aff-days-note"></p>
-
-            <div class="aff-section">
-              <h4 class="aff-section__title">Pedir pra receber / Entrar em contato</h4>
-              <p class="aff-muted">Quando tiver saldo, clique no botão abaixo pra registrar seu pedido e chame o <strong>gustamalandrex</strong> no Discord pra receber.</p>
-              <form id="aff-payout-form" class="aff-payout-form" novalidate>
-                <input class="depo-form__input" id="aff-payout-note" type="text" maxlength="200" placeholder="Seu Discord ou chave Pix (opcional)">
-                <div class="aff-payout-form__actions">
-                  <button class="btn btn--primary" type="submit" id="aff-payout-btn">Pedir pra receber / Entrar em contato</button>
-                  <button class="btn btn--ghost btn--sm" type="button" id="aff-copy-discord">Copiar gustamalandrex</button>
-                </div>
-                <p class="depo-form__msg" id="aff-payout-msg" role="status" aria-live="polite"></p>
-              </form>
-              <div class="aff-payout-list" id="aff-payout-list"></div>
-            </div>
-
-            <div class="aff-section" id="aff-templates">
-              <h4 class="aff-section__title">Mensagens prontas pra divulgar</h4>
-              <p class="aff-muted">Já preenchidas com o seu link e o seu código. Só copiar e mandar no WhatsApp, Discord ou grupos!</p>
-              <div class="aff-templates-list" id="aff-templates-list"></div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
   </main>
 
+  <!-- ==================== RODAPÉ ==================== -->
   <footer class="footer">
     <div class="container footer__inner">
-      <a class="brand" href="#topo" aria-label="Magnata Optimizer — voltar ao topo">
-        <img class="brand__logo" src="assets/logo-256.png" alt="" width="34" height="34">
-        <span class="brand__text"><b>MAGNATA</b><span>OPTIMIZER</span></span>
-      </a>
-      <nav class="footer__links" aria-label="Links do rodapé">
-        <a href="#mta-e-pc">MTA &amp; PC</a>
-        <a href="#recursos">Recursos</a>
-        <a href="#recursos-novos">Novidades</a>
-        <a href="#miras">Miras</a>
-        <a href="#depoimentos">Depoimentos</a>
-        <a href="#indique">Indique e ganhe</a>
-        <a href="#download">Download</a>
-        <a href="#comprar">Comprar key</a>
-      </nav>
-      <p class="footer__copy">© 2026 Magnata Optimizer. Todos os direitos reservados.</p>
-      <p class="footer__disclaimer">Feito para quem joga MTA:SA. Projeto independente — sem afiliação, patrocínio ou endosso da Rockstar Games, Take-Two Interactive ou da equipe do Multi Theft Auto (MTA).</p>
+      <div class="footer__top">
+        <a class="brand" href="#topo" aria-label="Magnata Optimizer — voltar pro topo">
+          <picture>
+            <source srcset="assets/icon-256.webp" type="image/webp">
+            <img class="brand__logo" src="assets/logo-256.png" alt="Ícone Magnata Optimizer" width="40" height="40" loading="lazy">
+          </picture>
+          <span class="brand__text">
+            <strong>MAGNATA</strong>
+            <span>OPTIMIZER</span>
+          </span>
+        </a>
+
+        <nav class="footer__links" aria-label="Links do rodapé">
+          <a href="#perfis">Perfis</a>
+          <a href="#recursos">Recursos</a>
+          <a href="#hud-mira">HUD &amp; Mira</a>
+          <a href="#como-instalar">Instalar</a>
+          <a href="#download">Download</a>
+          <a href="#comprar">Comprar key</a>
+          <a href="#indique">Afiliados</a>
+          <a href="#faq">Dúvidas</a>
+          <a href="#recursos-novos">Novidades</a>
+          <a href="https://discord.gg/R8ThqGhSg" target="_blank" rel="noopener noreferrer">Discord Tudo Por KK</a>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2027 Magnata Optimizer. Todos os direitos reservados.</p>
+        <p class="footer__disclaimer">Feito pra quem joga MTA:SA e GTA RP. Projeto independente — sem afiliação, patrocínio ou endosso da Rockstar Games, Take-Two Interactive ou da equipe do Multi Theft Auto (MTA).</p>
+      </div>
     </div>
   </footer>
 
   <script src="script.js" defer></script>
-  <script src="tabs.js" defer></script>
   <script src="pix.js" defer></script>
   <script src="reviews.js" defer></script>
   <script src="affiliate.js" defer></script>

@@ -1,7 +1,7 @@
 {
-  "version": "1.11.24",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.24/MagnataOptimizer.zip",
-  "sha256": "719ab2817e3282928b80d0be1d2fc147c3effb99743a6345e8202da1cf63bff1",
-  "notes": "Novidades da v1.11.24:\n• Embaixo do menu lateral agora fica só o rosto do bonequinho.\n• Saiu o escrito \"MAGNATA OPTIMIZER\" e a bolinha que ficava ali embaixo, deixando o menu mais limpo.",
-  "releasedAt": "2027-01-02T05:11:20.000Z"
+  "version": "1.11.25",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.25/MagnataOptimizer.zip",
+  "sha256": "9477815af08dc676a386abd7c84bed242195162aca0a9b08869ab5cfb0ed9a69",
+  "notes": "Novidades da v1.11.25:\n• O círculo da memória voltou, e agora com um foguetão brabo decolando dele, com fogo, fumaça e o cartão tremendo.\n• O número do meio conta pra menos: mostra a memória em uso caindo enquanto o foguete sobe, e no final aparece quanto caiu.\n• O botão de limpar agora faz limpeza pesada de verdade: espreme a memória dos programas, esvazia o cache de arquivos do Windows, joga fora a memória guardada de reserva e compacta o que sobra.\n• O jogo, o Discord e o que tu tá usando na hora ficam de fora, pra não travar.\n• Pra limpeza pesada completa, abre o app como administrador. Se não tiver, ele avisa e faz só a parte dos programas.\n• A limpeza automática continua leve, pra não dar engasgo no meio da partida.",
+  "releasedAt": "2027-01-02T07:20:06.000Z"
 }

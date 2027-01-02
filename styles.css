@@ -1785,3 +1785,43 @@ kbd {
   .plan-picker { grid-template-columns: 1fr; gap: 10px; }
   .plan-opt { padding: 8px 12px; }
 }
+
+
+/* Chave Pix do afiliado + histórico das comissões automáticas */
+.aff-pix-form { margin-top: 8px; display: grid; grid-template-columns: 130px 1fr auto; gap: 8px; align-items: center; }
+.aff-pix-form select { cursor: pointer; }
+.aff-auto-list { max-height: 150px; overflow-y: auto; }
+.aff-pill--bad { color: #FF5E62; border-color: #522328; }
+.aff-pill--block { color: #F5B841; border-color: #4D3A17; }
+@media (max-width: 640px) { .aff-pix-form { grid-template-columns: 1fr; } }
+
+.aff-payout-row { padding: 7px 10px; background: #0B0D10; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.aff-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; border: 1.5px solid var(--border); color: var(--muted); white-space: nowrap; }
+.aff-pill--ok { color: var(--lime); border-color: #2C501E; }
+.aff-pill--wait { color: #F5B841; border-color: #4D3A17; }
+
+@media (min-width: 1181px) {
+  .aff-dash__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .aff-dash__col > .aff-share, .aff-dash__col > .aff-section:first-child { margin-top: 0; }
+  .aff-dash__col .aff-section { margin-top: 10px; padding-top: 8px; }
+  .aff-dash__col .aff-section h4 { font-size: 1.05rem; }
+  .aff-dash__col .aff-tpl { padding: 7px 9px; }
+  .aff-dash__col .aff-tpl__text { font-size: 0.74rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .aff-dash__col .aff-templates-list { gap: 6px; }
+  .aff-auto-list { max-height: 118px; }
+}
+
+@media (min-width: 1181px) {
+  .aff-split:has(#aff-dash:not([hidden])) { grid-template-columns: 1fr; }
+  .aff-split:has(#aff-dash:not([hidden])) > .steps-grid { display: none; }
+  .aff-dash__cols { grid-template-columns: 0.9fr 1.1fr; }
+  .aff-dash__col .aff-pix-form { grid-template-columns: 140px 1fr auto; }
+}
+
+@media (min-width: 1181px) {
+  .aff-split:has(#aff-dash:not([hidden])) .aff-card { padding: 12px 18px; }
+  #aff-dash .aff-dash__head { margin-bottom: 8px; }
+  #aff-dash .aff-dash__col .aff-section { margin-top: 8px; padding-top: 6px; }
+  #aff-dash .aff-tpl { padding: 5px 8px; }
+  #aff-dash .aff-templates-list { margin-top: 5px; gap: 5px; }
+}

@@ -473,6 +473,94 @@
     });
   }
 
+  var pixForm = document.getElementById("aff-pix-form");
+  var pixTypeSel = document.getElementById("aff-pix-type");
+  var pixKeyInput = document.getElementById("aff-pix-key");
+  var pixMsg = document.getElementById("aff-pix-msg");
+  var autoList = document.getElementById("aff-auto-list");
+
+  var AUTO_STATUS = {
+    pendente: ["Na fila, já já cai", "aff-pill--wait"],
+    enviado: ["Na fila, já já cai", "aff-pill--wait"],
+    enviando: ["Na fila, já já cai", "aff-pill--wait"],
+    pago: ["Caiu no teu Pix", "aff-pill--ok"],
+    falhou: ["Deu ruim, vamo tentar de novo", "aff-pill--bad"],
+    bloqueado: ["Barrado (compra tua mesmo)", "aff-pill--block"],
+    sem_chave: ["Falta tua chave Pix", "aff-pill--wait"]
+  };
+
+  function renderAutoPayouts(list) {
+    if (!autoList) return;
+    autoList.textContent = "";
+    if (!list || !list.length) {
+      var empty = document.createElement("p");
+      empty.className = "aff-muted";
+      empty.textContent = "Ainda não caiu nenhuma venda de 30 dias pelo teu código. Bora divulgar!";
+      autoList.appendChild(empty);
+      return;
+    }
+    list.forEach(function (p) {
+      var row = document.createElement("div");
+      row.className = "aff-payout-row";
+      var left = document.createElement("div");
+      var amt = document.createElement("strong");
+      amt.textContent = "R$ " + String(p.amount_brl || "5,00");
+      var dt = document.createElement("span");
+      dt.className = "aff-muted";
+      dt.textContent = " · " + fmtDate(p.created_at);
+      left.appendChild(amt);
+      left.appendChild(dt);
+      var info = AUTO_STATUS[p.status] || ["Na fila, já já cai", "aff-pill--wait"];
+      var pill = document.createElement("span");
+      pill.className = "aff-pill " + info[1];
+      pill.textContent = info[0];
+      row.appendChild(left);
+      row.appendChild(pill);
+      autoList.appendChild(row);
+    });
+  }
+
+  function fillPixForm(profile) {
+    if (!pixKeyInput) return;
+    var t = profile.pix_key_type || "";
+    if (t === "PIX_CODE") t = "ALEATORIA";
+    if (t && pixTypeSel) pixTypeSel.value = t;
+    if (document.activeElement !== pixKeyInput) pixKeyInput.value = profile.pix_key || "";
+  }
+
+  if (pixForm) {
+    pixForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var type = pixTypeSel ? pixTypeSel.value : "";
+      var key = (pixKeyInput.value || "").trim();
+      if (!key) {
+        pixMsg.textContent = "Coloca tua chave Pix aí, mano.";
+        return;
+      }
+      pixMsg.textContent = "Salvando...";
+      apiFetch("/affiliate/pix-key", { method: "POST", body: JSON.stringify({ type: type, key: key }) })
+        .then(function (r) {
+          if (r.status === 401) {
+            pixMsg.textContent = "Tua sessão caiu. Entra de novo.";
+            return;
+          }
+          if (!r.ok) {
+            pixMsg.textContent = r.data.message || "Não rolou salvar a chave. Confere e tenta de novo.";
+            return;
+          }
+          pixMsg.textContent = "Chave salva! Os R$ 5 de cada venda caem direto nela.";
+          if (currentProfile) {
+            currentProfile.pix_key = r.data.pix_key;
+            currentProfile.pix_key_type = r.data.pix_key_type;
+          }
+          renderAutoPayouts(r.data.auto_payouts || []);
+        })
+        .catch(function () {
+          pixMsg.textContent = "Sem conexão agora. Tenta de novo daqui a pouco.";
+        });
+    });
+  }
+
   function renderDashboard(profile) {
     currentProfile = profile;
     entryBox.hidden = true;
@@ -502,6 +590,8 @@
     }
 
     renderPayouts(profile.payout_requests || []);
+    fillPixForm(profile);
+    renderAutoPayouts(profile.auto_payouts || []);
     renderTemplates(profile);
   }
 

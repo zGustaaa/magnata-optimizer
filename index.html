@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20270102s">
+  <link rel="stylesheet" href="styles.css?v=20270102t">
 </head>
 <body class="app-shell" data-tab="inicio">
   <a class="skip-link" href="#conteudo">Pular pro conteúdo</a>
@@ -885,6 +885,8 @@
                 </div>
               </div>
 
+              <div class="aff-dash__cols">
+              <div class="aff-dash__col">
               <div class="aff-share">
                 <label class="field-label" for="aff-link">Teu link exclusivo de indicação</label>
                 <div class="aff-share__row">
@@ -919,10 +921,31 @@
                 <div class="aff-payout-list" id="aff-payout-list"></div>
               </div>
 
+              </div>
+              <div class="aff-dash__col">
+              <div class="aff-section aff-pix">
+                <h4>Tua chave Pix — R$ 5 por venda</h4>
+                <p class="aff-muted">Cada plano de 30 dias pago no Pix automático do site com teu código te rende <strong>R$ 5,00</strong> direto nessa chave, além dos 7 dias grátis.</p>
+                <form id="aff-pix-form" class="aff-pix-form" novalidate>
+                  <select class="field-input" id="aff-pix-type" aria-label="Tipo da chave Pix">
+                    <option value="CPF">CPF</option>
+                    <option value="EMAIL">E-mail</option>
+                    <option value="PHONE">Telefone</option>
+                    <option value="ALEATORIA">Aleatória</option>
+                  </select>
+                  <input class="field-input" id="aff-pix-key" type="text" maxlength="120" autocomplete="off" placeholder="Tua chave Pix">
+                  <button class="btn btn--lime btn--sm" type="submit" id="aff-pix-save">Salvar chave</button>
+                </form>
+                <p class="form-msg" id="aff-pix-msg" role="status" aria-live="polite"></p>
+                <div class="aff-payout-list aff-auto-list" id="aff-auto-list"></div>
+              </div>
+
               <div class="aff-section" id="aff-templates">
                 <h4>Mensagens prontas pra divulgar</h4>
                 <p class="aff-muted">Já preenchidas com teu link e teu código — só copiar e mandar pra galera!</p>
                 <div class="aff-templates-list" id="aff-templates-list"></div>
+              </div>
+              </div>
               </div>
             </div>
           </div>
@@ -1429,10 +1452,10 @@
     </div>
   </div>
 
-  <script src="script.js?v=20270102s" defer></script>
-  <script src="pix.js?v=20270102s" defer></script>
-  <script src="roleta.js?v=20270102s" defer></script>
-  <script src="reviews.js?v=20270102s" defer></script>
-  <script src="affiliate.js?v=20270102s" defer></script>
+  <script src="script.js?v=20270102t" defer></script>
+  <script src="pix.js?v=20270102t" defer></script>
+  <script src="roleta.js?v=20270102t" defer></script>
+  <script src="reviews.js?v=20270102t" defer></script>
+  <script src="affiliate.js?v=20270102t" defer></script>
 </body>
 </html>

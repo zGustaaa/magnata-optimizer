@@ -30,8 +30,10 @@
   var stepResult = document.getElementById("roleta-step-result");
   if (!canvas || !stepForm) return;
 
-  var emailInput = document.getElementById("roleta-email");
-  var discordInput = document.getElementById("roleta-discord");
+  var nameInput = document.getElementById("roleta-name");
+  var stepReady = document.getElementById("roleta-step-ready");
+  var goBtn = document.getElementById("roleta-go-btn");
+  var readyMsg = document.getElementById("roleta-ready-msg");
   var spinBtn = document.getElementById("roleta-spin-btn");
   var formMsg = document.getElementById("roleta-msg");
 
@@ -749,9 +751,7 @@
       modeBtns[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
     if (spinBtn && !spinBtn.disabled) {
-      spinBtn.textContent = currentMode === "caixa"
-        ? "ABRIR CAIXA POR R$ 1 (sempre sai prêmio)"
-        : "GIRAR POR R$ 1 (sempre sai prêmio)";
+      spinBtn.textContent = "Gerar Pix de R$ 1";
     }
     if (currentMode === "caixa") populateCaixaIdle();
     else drawWheel(currentAngle, performance.now());
@@ -774,7 +774,11 @@
   function showStep(which) {
     stepForm.hidden = which !== "form";
     stepQr.hidden = which !== "qr";
+    if (stepReady) stepReady.hidden = which !== "ready";
     stepResult.hidden = which !== "result";
+    var pf = document.getElementById("roleta-prizes-form");
+    if (pf && which !== "form") pf.hidden = true;
+    if (which === "form") renderPrizes();
   }
 
   function stopTimers() {
@@ -890,6 +894,99 @@
     }, 4500);
   }
 
+  var STORE_ORDER = "magnata_roleta_order";
+  var STORE_PRIZES = "magnata_roleta_prizes";
+  var activeOrder = null; // { order_id, secret, name }
+  var pendingResult = null;
+
+  function readStore(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (_) { return fallback; }
+  }
+  function writeStore(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
+  }
+  function clearActiveOrder() {
+    activeOrder = null;
+    try { localStorage.removeItem(STORE_ORDER); } catch (_) {}
+  }
+  function saveActiveOrder(extra) {
+    if (!activeOrder) return;
+    writeStore(STORE_ORDER, Object.assign({}, activeOrder, extra || {}));
+  }
+
+  function savePrize(data) {
+    if (!data || !(data.license_key || data.coupon_code)) return;
+    var list = readStore(STORE_PRIZES, []);
+    if (!Array.isArray(list)) list = [];
+    var id = data.order_id || (activeOrder && activeOrder.order_id) || "";
+    var exists = list.some(function (p) { return id && p.order_id === id; });
+    if (!exists) {
+      list.unshift({
+        order_id: id,
+        prize_label: data.prize_label || "",
+        license_key: data.license_key || "",
+        coupon_code: data.coupon_code || "",
+        coupon_percent: data.coupon_percent || 0,
+        at: Math.floor(Date.now() / 1000)
+      });
+    }
+    writeStore(STORE_PRIZES, list.slice(0, 12));
+    renderPrizes();
+  }
+
+  function fillPrizeList(wrapId, listId) {
+    var wrap = document.getElementById(wrapId);
+    var ul = document.getElementById(listId);
+    if (!wrap || !ul) return;
+    var list = readStore(STORE_PRIZES, []);
+    ul.textContent = "";
+    if (!Array.isArray(list) || !list.length) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    list.slice(0, 5).forEach(function (p) {
+      var li = document.createElement("li");
+      li.className = "roleta-prizes__item";
+      var label = document.createElement("span");
+      label.className = "roleta-prizes__label";
+      label.textContent = p.prize_label || "Prêmio";
+      var code = document.createElement("code");
+      code.textContent = p.license_key || p.coupon_code || "";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn--dark btn--xs";
+      btn.textContent = "Copiar";
+      btn.addEventListener("click", function () { copyVal(p.license_key || p.coupon_code, btn, "Copiar"); });
+      li.appendChild(label);
+      li.appendChild(code);
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+  }
+  function renderPrizes() {
+    fillPrizeList("roleta-prizes", "roleta-prizes-list");
+    fillPrizeList("roleta-prizes-form", "roleta-prizes-form-list");
+  }
+
+  function showReady(order) {
+    activeOrder = order;
+    saveActiveOrder({ state: "ready" });
+    stopTimers();
+    showStep("ready");
+    setMsg(readyMsg, "", "");
+    if (goBtn) { goBtn.disabled = false; goBtn.textContent = "GIRAR"; }
+  }
+
+  function revealPrize(data) {
+    pendingResult = data;
+    var idx = typeof data.prize_slice === "number" ? data.prize_slice : 0;
+    savePrize(data);
+    saveActiveOrder({ state: "revealed" });
+    if (currentMode === "caixa") animateCaixaToSlice(idx, function () { renderResult(data); });
+    else animateWheelToSlice(idx, function () { renderResult(data); });
+  }
+
   function renderResult(data) {
     var slice = SLICES[data.prize_slice] || SLICES[0];
     var isCouponOnly = Boolean(data.coupon_code && data.coupon_percent && !data.license_key);
@@ -943,11 +1040,10 @@
         .then(function (d) {
           if (!d || !d.ok) return;
           if (d.status === "paid" && (d.license_key || d.coupon_code)) {
+            showReady({ order_id: orderId, secret: secret, name: activeOrder ? activeOrder.name : "" });
+          } else if (d.status === "expired" || d.status === "cancelled") {
             stopTimers();
-            var idx = typeof d.prize_slice === "number" ? d.prize_slice : 0;
-            setMsg(qrMsg, "Pagamento caiu! Girando...", "ok");
-            if (currentMode === "caixa") animateCaixaToSlice(idx, function () { renderResult(d); });
-            else animateWheelToSlice(idx, function () { renderResult(d); });
+            setMsg(qrMsg, "Esse Pix expirou. Volta e gera outro!", "err");
           }
         })
         .catch(function () {});
@@ -1014,11 +1110,10 @@
 
   stepForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    var email = emailInput ? emailInput.value.trim() : "";
-    var discord = discordInput ? discordInput.value.trim() : "";
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      setMsg(formMsg, "Coloca um e-mail válido pra girar a roleta.", "err");
-      if (emailInput) emailInput.focus();
+    var name = nameInput ? nameInput.value.replace(/\s+/g, " ").trim() : "";
+    if (name.length < 2 || name.length > 40) {
+      setMsg(formMsg, "Coloca teu nome (de 2 a 40 letras) pra gerar o Pix.", "err");
+      if (nameInput) nameInput.focus();
       return;
     }
 
@@ -1028,16 +1123,18 @@
     fetch(API + "/checkout/roulette", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: email, discord: discord }),
+      body: JSON.stringify({ name: name }),
     })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, data: d }; });
       })
       .then(function (r) {
         if (r.ok && r.data && r.data.ok) {
+          activeOrder = { order_id: r.data.order_id, secret: r.data.secret, name: name, state: "qr", expires_at: r.data.expires_at, qr_code: r.data.qr_code || "", qr_img: r.data.qr_code_base64 || "" };
+          saveActiveOrder();
           if (qrImg && r.data.qr_code_base64) qrImg.src = "data:image/png;base64," + r.data.qr_code_base64;
           if (qrCodeInput) qrCodeInput.value = r.data.qr_code || "";
-          setMsg(qrMsg, "Aguardando pagamento... quando cair, gira sozinho!", "ok");
+          setMsg(qrMsg, "Aguardando pagamento... quando cair, o GIRAR libera!", "ok");
           showStep("qr");
           startCountdown(r.data.expires_at);
           startPolling(r.data.order_id, r.data.secret);
@@ -1049,10 +1146,44 @@
         setMsg(formMsg, "Sem conexão com o servidor agora.", "err");
       })
       .then(function () {
-        if (spinBtn) spinBtn.disabled = false;
-        setMode(currentMode);
+        if (spinBtn) { spinBtn.disabled = false; spinBtn.textContent = "Gerar Pix de R$ 1"; }
       });
   });
+
+  if (goBtn) {
+    goBtn.addEventListener("click", function () {
+      if (!activeOrder || spinning) return;
+      goBtn.disabled = true;
+      goBtn.textContent = "Girando...";
+      setMsg(readyMsg, "Conferindo teu pagamento...", "");
+      fetch(API + "/checkout/roulette/spin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ order_id: activeOrder.order_id, secret: activeOrder.secret }),
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, status: res.status, data: d }; });
+        })
+        .then(function (r) {
+          if (r.ok && r.data && r.data.ok && (r.data.license_key || r.data.coupon_code)) {
+            revealPrize(r.data);
+          } else if (r.status === 402) {
+            setMsg(readyMsg, (r.data && r.data.message) || "O pagamento ainda não caiu.", "err");
+            goBtn.disabled = false;
+            goBtn.textContent = "GIRAR";
+          } else {
+            setMsg(readyMsg, (r.data && r.data.message) || "Não deu pra girar agora. Tenta de novo.", "err");
+            goBtn.disabled = false;
+            goBtn.textContent = "GIRAR";
+          }
+        })
+        .catch(function () {
+          setMsg(readyMsg, "Sem conexão com o servidor agora.", "err");
+          goBtn.disabled = false;
+          goBtn.textContent = "GIRAR";
+        });
+    });
+  }
 
   if (qrCopyBtn) qrCopyBtn.addEventListener("click", function () { copyVal(qrCodeInput.value, qrCopyBtn, "Copiar código Pix"); });
   if (resKeyCopy) resKeyCopy.addEventListener("click", function () { copyVal(resKey.value, resKeyCopy, "Copiar key"); });
@@ -1073,18 +1204,63 @@
   if (backBtn) {
     backBtn.addEventListener("click", function () {
       stopTimers();
+      clearActiveOrder();
       showStep("form");
       setMsg(formMsg, "", "");
+      renderPrizes();
     });
   }
   if (againBtn) {
     againBtn.addEventListener("click", function () {
       stopTimers();
+      clearActiveOrder();
       showStep("form");
       setMsg(formMsg, "", "");
+      renderPrizes();
       if (currentMode === "caixa") populateCaixaIdle();
     });
   }
+
+  // Recupera pedido salvo se a pessoa recarregar a página
+  (function restoreOrder() {
+    renderPrizes();
+    var saved = readStore(STORE_ORDER, null);
+    if (!saved || !saved.order_id || !saved.secret) return;
+    activeOrder = saved;
+    if (saved.name && nameInput && !nameInput.value) nameInput.value = saved.name;
+    if (saved.state === "revealed") {
+      fetch(API + "/checkout/roulette/spin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ order_id: saved.order_id, secret: saved.secret }),
+      })
+        .then(function (res) { return res.json().catch(function () { return {}; }); })
+        .then(function (d) {
+          if (d && d.ok && (d.license_key || d.coupon_code)) {
+            savePrize(d);
+            renderResult(d);
+          }
+        })
+        .catch(function () {});
+      return;
+    }
+    if (saved.state === "ready") {
+      showReady(saved);
+      return;
+    }
+    if (saved.qr_code && qrCodeInput) qrCodeInput.value = saved.qr_code;
+    if (saved.qr_img && qrImg) qrImg.src = "data:image/png;base64," + saved.qr_img;
+    showStep("qr");
+    setMsg(qrMsg, "Aguardando pagamento... quando cair, o GIRAR libera!", "ok");
+    if (saved.expires_at) startCountdown(saved.expires_at);
+    startPolling(saved.order_id, saved.secret);
+    fetch(API + "/checkout/status/" + encodeURIComponent(saved.order_id) + "?s=" + encodeURIComponent(saved.secret), { cache: "no-store" })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (d) {
+        if (d && d.status === "paid" && (d.license_key || d.coupon_code)) showReady(saved);
+      })
+      .catch(function () {});
+  })();
 
 
   var freeToggleBtn = document.getElementById("roleta-free-toggle");
@@ -1101,8 +1277,7 @@
   if (freeApplyBtn) {
     freeApplyBtn.addEventListener("click", function () {
       var code = freeCodeInput ? freeCodeInput.value.trim().toUpperCase() : "";
-      var discord = discordInput ? discordInput.value.trim() : "";
-      var email = emailInput ? emailInput.value.trim() : "";
+      var name = nameInput ? nameInput.value.replace(/\s+/g, " ").trim() : "";
       if (!code) {
         setMsg(formMsg, "Coloca teu código de giro grátis (ex: GIRO-XXXX-XXXX).", "err");
         if (freeCodeInput) freeCodeInput.focus();
@@ -1115,7 +1290,7 @@
       fetch(API + "/checkout/roulette/free-spin", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code: code, discord: discord, email: email }),
+        body: JSON.stringify({ code: code, discord: name || undefined }),
       })
         .then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, data: d }; });
@@ -1126,6 +1301,7 @@
             if (freeBox) freeBox.hidden = true;
             setMsg(formMsg, "Giro grátis liberado! Sorteando...", "ok");
             var idx = typeof r.data.prize_slice === "number" ? r.data.prize_slice : 0;
+            savePrize(r.data);
             if (currentMode === "caixa") animateCaixaToSlice(idx, function () { renderResult(r.data); });
             else animateWheelToSlice(idx, function () { renderResult(r.data); });
           } else {

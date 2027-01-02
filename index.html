@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20270102t">
+  <link rel="stylesheet" href="styles.css?v=20270102u">
 </head>
 <body class="app-shell" data-tab="inicio">
   <a class="skip-link" href="#conteudo">Pular pro conteúdo</a>
@@ -696,17 +696,13 @@
             <div class="comic-card comic-card--lime roleta-action-card">
               <!-- ETAPA 1: FORM -->
               <form id="roleta-step-form" class="roleta-step" novalidate>
-                <div class="roleta-fields-row">
+                <div class="roleta-fields-row roleta-fields-row--name">
                   <div>
-                    <label class="field-label" for="roleta-email">Teu e-mail</label>
-                    <input class="field-input" id="roleta-email" type="email" maxlength="120" placeholder="seuemail@gmail.com" required>
-                  </div>
-                  <div>
-                    <label class="field-label" for="roleta-discord">Teu Discord (opcional)</label>
-                    <input class="field-input" id="roleta-discord" type="text" maxlength="60" placeholder="Ex: seunick">
+                    <label class="field-label" for="roleta-name">Teu nome</label>
+                    <input class="field-input" id="roleta-name" type="text" maxlength="40" minlength="2" autocomplete="given-name" placeholder="Ex: Lucas" required>
                   </div>
                 </div>
-                <button class="btn btn--lime btn--full roleta-cta" type="submit" id="roleta-spin-btn">GIRAR POR R$ 1 (sempre sai prêmio)</button>
+                <button class="btn btn--lime btn--full roleta-cta" type="submit" id="roleta-spin-btn">Gerar Pix de R$ 1</button>
                 <div class="roleta-free-bar">
                   <button type="button" class="roleta-free-link" id="roleta-free-toggle">Tenho um giro grátis</button>
                 </div>
@@ -716,6 +712,10 @@
                 </div>
                 <p class="form-msg" id="roleta-msg" role="status" aria-live="polite"></p>
               </form>
+              <div class="roleta-prizes" id="roleta-prizes-form" hidden>
+                <h4 class="roleta-prizes__title">Meus prêmios</h4>
+                <ul class="roleta-prizes__list" id="roleta-prizes-form-list"></ul>
+              </div>
 
               <!-- ETAPA 2: QR PIX R$ 1 -->
               <div id="roleta-step-qr" class="roleta-step" hidden>
@@ -735,6 +735,14 @@
                     <button class="btn btn--dark btn--xs" type="button" id="roleta-back-btn">Voltar</button>
                   </div>
                 </div>
+              </div>
+
+              <!-- ETAPA 2.5: PAGAMENTO CAIU, LIBERA O GIRAR -->
+              <div id="roleta-step-ready" class="roleta-step roleta-ready" hidden>
+                <h3 class="roleta-ready__title" id="roleta-ready-title">Pagamento caiu! Bora girar</h3>
+                <p class="roleta-ready__sub">Teu prêmio já foi sorteado pelo servidor. Clica no GIRAR pra ver o que caiu!</p>
+                <button class="btn btn--lime btn--full roleta-cta roleta-go-btn" type="button" id="roleta-go-btn">GIRAR</button>
+                <p class="form-msg" id="roleta-ready-msg" role="status" aria-live="polite"></p>
               </div>
 
               <!-- ETAPA 3: RESULTADO + KEY + CUPOM + UPSELL -->
@@ -758,6 +766,11 @@
                     <button class="btn btn--dark btn--xs" type="button" id="roleta-coupon-copy">Copiar cupom</button>
                     <button class="btn btn--lime btn--xs" type="button" id="roleta-coupon-use">Usar agora no plano de 30 dias</button>
                   </div>
+                </div>
+
+                <div class="roleta-prizes" id="roleta-prizes" hidden>
+                  <h4 class="roleta-prizes__title">Meus prêmios</h4>
+                  <ul class="roleta-prizes__list" id="roleta-prizes-list"></ul>
                 </div>
 
                 <div class="roleta-upsell" id="roleta-upsell-row">
@@ -1452,10 +1465,10 @@
     </div>
   </div>
 
-  <script src="script.js?v=20270102t" defer></script>
-  <script src="pix.js?v=20270102t" defer></script>
-  <script src="roleta.js?v=20270102t" defer></script>
-  <script src="reviews.js?v=20270102t" defer></script>
-  <script src="affiliate.js?v=20270102t" defer></script>
+  <script src="script.js?v=20270102u" defer></script>
+  <script src="pix.js?v=20270102u" defer></script>
+  <script src="roleta.js?v=20270102u" defer></script>
+  <script src="reviews.js?v=20270102u" defer></script>
+  <script src="affiliate.js?v=20270102u" defer></script>
 </body>
 </html>

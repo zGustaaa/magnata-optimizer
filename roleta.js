@@ -31,6 +31,34 @@
   if (!canvas || !stepForm) return;
 
   var nameInput = document.getElementById("roleta-name");
+  var nameFields = document.querySelector(".roleta-fields-row--name");
+  var rememberedLine = document.getElementById("roleta-remembered");
+  var rememberedName = document.getElementById("roleta-remembered-name");
+  var changeNameBtn = document.getElementById("roleta-change-name");
+  var STORE_NAME = "magnata_roleta_name";
+  var remembered = "";
+  try { remembered = (localStorage.getItem(STORE_NAME) || "").replace(/\s+/g, " ").trim(); } catch (_) { remembered = ""; }
+  if (remembered.length < 2 || remembered.length > 40) remembered = "";
+
+  function showRemembered(on) {
+    if (!rememberedLine || !nameFields) return;
+    var use = on && remembered;
+    rememberedLine.hidden = !use;
+    nameFields.hidden = !!use;
+    if (use && rememberedName) rememberedName.textContent = remembered;
+    if (use && nameInput) nameInput.value = remembered;
+  }
+  function rememberName(name) {
+    remembered = name;
+    try { localStorage.setItem(STORE_NAME, name); } catch (_) {}
+  }
+  if (changeNameBtn) {
+    changeNameBtn.addEventListener("click", function () {
+      showRemembered(false);
+      if (nameInput) { nameInput.focus(); nameInput.select(); }
+    });
+  }
+  showRemembered(true);
   var stepReady = document.getElementById("roleta-step-ready");
   var goBtn = document.getElementById("roleta-go-btn");
   var readyMsg = document.getElementById("roleta-ready-msg");
@@ -779,6 +807,7 @@
     var pf = document.getElementById("roleta-prizes-form");
     if (pf && which !== "form") pf.hidden = true;
     if (which === "form") renderPrizes();
+    if (which === "form") showRemembered(true);
   }
 
   function stopTimers() {
@@ -1110,7 +1139,7 @@
 
   stepForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    var name = nameInput ? nameInput.value.replace(/\s+/g, " ").trim() : "";
+    var name = (rememberedLine && !rememberedLine.hidden && remembered) ? remembered : (nameInput ? nameInput.value.replace(/\s+/g, " ").trim() : "");
     if (name.length < 2 || name.length > 40) {
       setMsg(formMsg, "Coloca teu nome (de 2 a 40 letras) pra gerar o Pix.", "err");
       if (nameInput) nameInput.focus();
@@ -1132,6 +1161,7 @@
         if (r.ok && r.data && r.data.ok) {
           activeOrder = { order_id: r.data.order_id, secret: r.data.secret, name: name, state: "qr", expires_at: r.data.expires_at, qr_code: r.data.qr_code || "", qr_img: r.data.qr_code_base64 || "" };
           saveActiveOrder();
+          rememberName(name);
           if (qrImg && r.data.qr_code_base64) qrImg.src = "data:image/png;base64," + r.data.qr_code_base64;
           if (qrCodeInput) qrCodeInput.value = r.data.qr_code || "";
           setMsg(qrMsg, "Aguardando pagamento... quando cair, o GIRAR libera!", "ok");

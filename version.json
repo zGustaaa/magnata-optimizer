@@ -1,7 +1,7 @@
 {
-  "version": "1.11.29",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.29/MagnataOptimizer.zip",
-  "sha256": "dc8c831403c63d76ce9d213d75f5b1dab7453bc089190d692ee5f70b8dd47746",
-  "notes": "Novidades da v1.11.29:\n• Giro grátis na roleta: 1 por PC, resgata direto no app, sempre sai key de pelo menos 1 dia.\n• Botão \"Resgatar giro grátis\" no Painel e na tela de ativação: clica, pega teu código e cola na roleta ou na caixa do site.\n• Trocar de internet ou usar VPN não dá giro extra: é 1 por PC mesmo.",
-  "releasedAt": "2027-01-02T09:23:40.999Z"
+  "version": "1.11.30",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.30/MagnataOptimizer.zip",
+  "sha256": "5d8fa3c71b94f3fd4dc9a6af0087aa68ac77d43514df368f381324def75a59a4",
+  "notes": "Novidades da v1.11.30:\n• Painel com os cards no visual novo e sem rolar a tela.",
+  "releasedAt": "2027-01-02T09:31:21.099Z"
 }

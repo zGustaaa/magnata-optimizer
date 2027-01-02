@@ -1,6 +1,15 @@
 (function () {
   "use strict";
 
+  function magnataDeviceId() {
+    try {
+      var id = window.MP_DEVICE_SESSION_ID;
+      return (typeof id === "string" && id.trim()) ? id.trim() : "";
+    } catch (_) { return ""; }
+  }
+
+
+
   var API = "https://magnata-license.magnata-optimizer.workers.dev";
 
   // Exatamente na mesma ordem do servidor (ROULETTE_SLICES)
@@ -1152,7 +1161,7 @@
     fetch(API + "/checkout/roulette", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: name }),
+      body: JSON.stringify((function () { var b = { name: name }; var id = magnataDeviceId(); if (id) b.device_id = id; return b; })()),
     })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, data: d }; });

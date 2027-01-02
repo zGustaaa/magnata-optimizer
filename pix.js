@@ -1,6 +1,15 @@
 (function () {
   "use strict";
 
+  function magnataDeviceId() {
+    try {
+      var id = window.MP_DEVICE_SESSION_ID;
+      return (typeof id === "string" && id.trim()) ? id.trim() : "";
+    } catch (_) { return ""; }
+  }
+
+
+
   var API = "https://magnata-license.magnata-optimizer.workers.dev";
   var PRICE_REGULAR = 2499;
   var PRICE_REF = 2299;
@@ -273,6 +282,8 @@
     }
 
     var payload = { email: email, discord: discord, plan: selectedPlan };
+    var deviceId = magnataDeviceId();
+    if (deviceId) payload.device_id = deviceId;
     if (selectedPlan === "30d") {
       var ref = getActiveRef();
       if (ref) payload.ref = ref;

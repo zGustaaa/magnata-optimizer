@@ -121,8 +121,6 @@
   var buyRefApplyBtn = document.getElementById("buy-ref-apply");
   var buyRefClearBtn = document.getElementById("buy-ref-clear");
   var buyRefMsg = document.getElementById("buy-ref-msg");
-  var buyRefDiscordWrap = document.getElementById("buy-ref-discord-wrap");
-  var buyRefCopyDiscordBtn = document.getElementById("buy-ref-copy-discord");
 
   var buyPriceOldEl = document.getElementById("buy-price-old");
   var buyPriceValEl = document.getElementById("buy-price-value");
@@ -162,7 +160,6 @@
     if (buyRefForm) buyRefForm.classList.toggle("is-applied", hasRef);
     if (buyRefInput && hasRef) buyRefInput.value = activeRefCode;
     if (buyRefClearBtn) buyRefClearBtn.hidden = !hasRef;
-    if (buyRefDiscordWrap) buyRefDiscordWrap.hidden = !hasRef;
 
     if (buyPriceOldEl) buyPriceOldEl.hidden = !hasRef;
     if (buyPriceValEl) buyPriceValEl.textContent = hasRef ? "R$ 22,99" : "R$ 24,99";
@@ -173,18 +170,7 @@
     if (pixAmountVal) pixAmountVal.textContent = hasRef ? "R$ 22,99" : "R$ 24,99";
     if (pixStep1Price) pixStep1Price.textContent = hasRef ? "R$ 22,99" : "R$ 24,99";
     if (pixStep2Text) {
-      pixStep2Text.textContent = "";
-      pixStep2Text.appendChild(document.createTextNode(hasRef ? "Mande o comprovante e o código " : "Mande o comprovante no Discord pro "));
-      if (hasRef) {
-        var codeStrong = document.createElement("strong");
-        codeStrong.textContent = activeRefCode;
-        pixStep2Text.appendChild(codeStrong);
-        pixStep2Text.appendChild(document.createTextNode(" no Discord pro "));
-      }
-      var gustaStrong = document.createElement("strong");
-      gustaStrong.textContent = "gustamalandrex";
-      pixStep2Text.appendChild(gustaStrong);
-      pixStep2Text.appendChild(document.createTextNode("."));
+      pixStep2Text.textContent = "Pagou no Pix, tua key é liberada automaticamente na hora.";
     }
     if (pixRefNote) {
       pixRefNote.textContent = hasRef
@@ -228,7 +214,7 @@
           var validCode = normalizeRef(r.data.referral_code) || clean;
           saveStoredRef(validCode);
           applyDiscountUi(validCode);
-          setBuyRefMessage("Indicado por " + validCode + " — desconto aplicado! Pague R$ 22,99 no Pix e mande o comprovante + código no Discord.", "ok");
+          setBuyRefMessage("Indicado por " + validCode + " — desconto aplicado! Pague R$ 22,99 no Pix automático e tua key é liberada na hora.", "ok");
         } else {
           if (source === "manual") {
             setBuyRefMessage((r.data && r.data.message) ? String(r.data.message) : "Código não encontrado. Confere se digitou certinho e tenta de novo.", "err");
@@ -248,7 +234,7 @@
           // Offline fallback: mantém código pré-preenchido pra não perder indicação do link
           saveStoredRef(clean);
           applyDiscountUi(clean);
-          setBuyRefMessage("Código " + clean + " preenchido pelo link! Mande este código no Discord junto com o comprovante.", "ok");
+          setBuyRefMessage("Código " + clean + " preenchido pelo link! Pague no Pix automático e tua key é liberada na hora.", "ok");
         }
       })
       .then(function () {
@@ -273,14 +259,6 @@
       applyDiscountUi("");
       if (buyRefInput) buyRefInput.value = "";
       setBuyRefMessage("Código removido. Preço voltou pra R$ 24,99.", "");
-    });
-  }
-
-  if (buyRefCopyDiscordBtn) {
-    buyRefCopyDiscordBtn.addEventListener("click", function () {
-      if (!activeRefCode) return;
-      var msg = "Oi! Paguei o Pix de R$ 22,99 do Magnata Optimizer. Código de indicação: " + activeRefCode;
-      copyText(msg, buyRefCopyDiscordBtn, "Copiar mensagem com código pro Discord");
     });
   }
 
@@ -391,7 +369,7 @@
       },
       {
         title: "Foco em mais FPS e menos travada (MTA e PC todo)",
-        text: "Pra quem tá cansado de queda de FPS e travada no MTA 1.6 (e em outros jogos também): o Magnata Optimizer otimiza o Windows inteiro de forma segura, sem mexer no jogo e sem risco de ban. Entra pelo meu link e fala o código " + code + " no Discord pra pegar com desconto: " + link
+        text: "Pra quem tá cansado de queda de FPS e travada no MTA 1.6 (e em outros jogos também): o Magnata Optimizer otimiza o Windows inteiro de forma segura, sem mexer no jogo e sem risco de ban. Entra pelo meu link e use o código " + code + " pra pegar com desconto: " + link
       },
       {
         title: "Foco no preço (R$ 24,99 → R$ 22,99 + 7 dias grátis)",

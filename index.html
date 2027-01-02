@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20270102y">
+  <link rel="stylesheet" href="styles.css?v=20270102z">
 </head>
 <body class="app-shell" data-tab="inicio">
   <a class="skip-link" href="#conteudo">Pular pro conteúdo</a>
@@ -38,7 +38,7 @@
   <!-- Banner de indicação (?ref=CODE) — controlado pelo affiliate.js -->
   <div class="ref-banner" id="ref-banner-top" hidden role="status" aria-live="polite">
     <div class="container ref-banner__inner">
-      <p class="ref-banner__text">Tu chegou pelo link de <strong class="ref-banner__code" id="ref-banner-top-code">—</strong> · tua key sai por <strong>R$ 22,99</strong> no Pix! Manda esse código com o comprovante pro <strong>gustamalandrex</strong>.</p>
+      <p class="ref-banner__text">Tu chegou pelo link de <strong class="ref-banner__code" id="ref-banner-top-code">—</strong> · tua key sai por <strong>R$ 22,99</strong> no Pix automático! Pagou, tua key é liberada na hora.</p>
       <button class="btn btn--lime btn--xs" type="button" id="ref-banner-top-copy">Copiar código</button>
     </div>
   </div>
@@ -431,9 +431,6 @@
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
                 Baixar MagnataOptimizer.zip
               </a>
-              <a class="btn btn--dark btn--lg" href="https://discord.gg/R8ThqGhSg" target="_blank" rel="noopener noreferrer">
-                Entrar no Discord Tudo Por KK
-              </a>
             </div>
             <p class="download-panel__meta">Windows 10 / 11 (64 bits) · Download direto do GitHub oficial</p>
           </div>
@@ -458,7 +455,7 @@
         <div class="section__head section__head--tight">
           <span class="sticker sticker--lime">GARANTA TUA KEY</span>
           <h2 id="comprar-title">Comprar a key</h2>
-          <p class="section__sub">Escolhe teu plano (1, 7 ou 30 dias), paga no Pix automático e tua key aparece na tela na hora — ou chama a gente no Discord.</p>
+          <p class="section__sub">Escolhe teu plano (1, 7 ou 30 dias), paga no Pix automático e tua key aparece na tela na hora.</p>
         </div>
 
         <div class="buy-bento">
@@ -496,11 +493,10 @@
               <li id="buy-perk-days">✓ Key válida por 30 dias no teu PC</li>
               <li>✓ Todas as abas liberadas (Otimizador, MTA, Clock, RAM, Disco, Saúde, Limpeza, HUD e 28 Miras)</li>
               <li>✓ Atualizações automáticas inclusas</li>
-              <li>✓ Suporte direto no Discord da comunidade</li>
             </ul>
           </div>
 
-          <!-- COLUNA 2: INDICAÇÃO + DISCORD ALTERNATIVO -->
+          <!-- COLUNA 2: INDICAÇÃO -->
           <div class="buy-mid-col">
             <form class="comic-card ref-apply" id="buy-ref-form" novalidate>
               <div class="ref-apply__head">
@@ -513,36 +509,8 @@
                 <button class="btn btn--dark btn--xs" type="button" id="buy-ref-clear" hidden>Remover</button>
               </div>
               <p class="form-msg" id="buy-ref-msg" role="status" aria-live="polite"></p>
-              <div class="ref-apply__discord" id="buy-ref-discord-wrap" hidden>
-                <button class="btn btn--dark btn--xs" type="button" id="buy-ref-copy-discord">Copiar mensagem com código pro Discord</button>
-              </div>
             </form>
 
-            <div class="comic-card discord-card">
-              <div class="discord-card__head">
-                <svg class="discord-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 5.3A17 17 0 0 0 15.4 4l-.5 1a15.6 15.6 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.1 1.3C1.9 9.2 1.2 13 1.5 16.8a17 17 0 0 0 5.1 2.6l1-1.6a10.8 10.8 0 0 1-1.6-.8l.4-.3a12.2 12.2 0 0 0 11.2 0l.4.3a10.8 10.8 0 0 1-1.6.8l1 1.6a17 17 0 0 0 5.1-2.6c.4-4.4-.7-8.2-3-11.5ZM8.5 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
-                <div>
-                  <h3>Prefere comprar pelo Discord?</h3>
-                  <p>Adiciona um de nós ou cola no servidor oficial:</p>
-                </div>
-              </div>
-
-              <div class="contact-list">
-                <div class="contact-row">
-                  <span class="contact-row__name">gustamalandrex</span>
-                  <button class="btn btn--dark btn--xs copy-btn" type="button" data-copy="gustamalandrex" aria-label="Copiar usuário gustamalandrex">Copiar</button>
-                </div>
-                <div class="contact-row">
-                  <span class="contact-row__name">silva666157</span>
-                  <button class="btn btn--dark btn--xs copy-btn" type="button" data-copy="silva666157" aria-label="Copiar usuário silva666157">Copiar</button>
-                </div>
-              </div>
-
-              <a class="btn btn--discord btn--full btn--sm" href="https://discord.gg/R8ThqGhSg" target="_blank" rel="noopener noreferrer">
-                Entrar no servidor “Tudo Por KK”
-              </a>
-              <p class="sr-only" role="status" aria-live="polite" id="copy-status"></p>
-            </div>
           </div>
 
           <!-- COLUNA 3: PIX AUTOMÁTICO -->
@@ -1046,7 +1014,7 @@
 
           <details class="comic-card faq-item">
             <summary>O antivírus apitou quando baixei, é vírus?</summary>
-            <p>É falso positivo comum com programa independente novo que faz ajustes no Windows. O arquivo sai direto do nosso GitHub oficial e tu pode tirar qualquer dúvida com a gente e com outros clientes no Discord <strong>Tudo Por KK</strong>.</p>
+            <p>É falso positivo comum com programa independente novo que faz ajustes no Windows. O arquivo sai direto do nosso GitHub oficial.</p>
           </details>
 
           <details class="comic-card faq-item">
@@ -1066,7 +1034,7 @@
 
           <details class="comic-card faq-item">
             <summary>Preciso de ajuda ou suporte, onde eu chamo?</summary>
-            <p>Entra no nosso Discord oficial <a href="https://discord.gg/R8ThqGhSg" target="_blank" rel="noopener noreferrer"><strong>Tudo Por KK</strong></a> ou chama o <strong>gustamalandrex</strong> ou o <strong>silva666157</strong> direto no Discord.</p>
+            <p>Chama o <strong>gustamalandrex</strong> ou o <strong>silva666157</strong> direto no Discord.</p>
           </details>
         </div>
       </div>
@@ -1462,7 +1430,6 @@
       <div class="footer__right">
         <a href="#comprar">Comprar key</a>
         <a href="#indique">Afiliados</a>
-        <a href="https://discord.gg/R8ThqGhSg" target="_blank" rel="noopener noreferrer">Discord Tudo Por KK</a>
       </div>
     </div>
   </footer>
@@ -1475,11 +1442,11 @@
     </div>
   </div>
 
-  <script src="script.js?v=20270102y" defer></script>
-  <script src="pix.js?v=20270102y" defer></script>
-  <script src="roleta.js?v=20270102y" defer></script>
-  <script src="reviews.js?v=20270102y" defer></script>
-  <script src="affiliate.js?v=20270102y" defer></script>
+  <script src="script.js?v=20270102z" defer></script>
+  <script src="pix.js?v=20270102z" defer></script>
+  <script src="roleta.js?v=20270102z" defer></script>
+  <script src="reviews.js?v=20270102z" defer></script>
+  <script src="affiliate.js?v=20270102z" defer></script>
   <script src="https://www.mercadopago.com/v2/security.js" view="checkout" async></script>
 </body>
 </html>

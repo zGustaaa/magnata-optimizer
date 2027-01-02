@@ -1,7 +1,7 @@
 {
-  "version": "1.11.23",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.23/MagnataOptimizer.zip",
-  "sha256": "ac0d02340be73808bd3d452a74988c2297b00add6070d31dff519bca9e522688",
-  "notes": "Novidades da v1.11.23:\n• HUD nova no jogo: tudo numa linha só, cada info com sua cor — FPS rosa, RAM verde, CPU azul, GPU amarelo, ms roxo e a hora em branco.\n• A HUD agora mostra a porcentagem de RAM de verdade do teu PC.\n• Dá pra escolher o estilo da HUD: \"Colorido\", \"FPS por faixa\" ou \"Branco limpo\".\n• Trava nova pra nunca abrir duas HUDs ao mesmo tempo, então não aparece número duplicado.\n• Fundos da prévia da mira com um personagem no estilo GTA mirando, e a mira fica bem onde ele aponta.\n• Logo do bonequinho embaixo do menu lateral.\n• Aba Histórico saiu do menu. Teus ajustes continuam salvos, então o \"Voltar como tava\" segue funcionando normal.",
-  "releasedAt": "2027-01-02T04:35:50.000Z"
+  "version": "1.11.24",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.24/MagnataOptimizer.zip",
+  "sha256": "719ab2817e3282928b80d0be1d2fc147c3effb99743a6345e8202da1cf63bff1",
+  "notes": "Novidades da v1.11.24:\n• Embaixo do menu lateral agora fica só o rosto do bonequinho.\n• Saiu o escrito \"MAGNATA OPTIMIZER\" e a bolinha que ficava ali embaixo, deixando o menu mais limpo.",
+  "releasedAt": "2027-01-02T05:11:20.000Z"
 }

@@ -1382,3 +1382,280 @@ kbd {
   .tab-panel.is-entering { animation: none !important; }
   .btn, .comic-card, .comic-frame, .nav__link { transition: none !important; }
 }
+
+/* ==================== NAV: ROLETA SPINNING ICON ==================== */
+.nav__link--roleta {
+  color: #F4FFE6;
+  border-color: rgba(139, 255, 60, 0.55);
+  background: rgba(139, 255, 60, 0.08);
+}
+.nav__link--roleta:hover { border-color: var(--lime); background: rgba(139, 255, 60, 0.16); color: #FFFFFF; }
+.nav__link--roleta.is-active { background: var(--lime); color: var(--ink); border-color: var(--ink); }
+.nav__wheel-ico {
+  width: 15px; height: 15px; flex: 0 0 auto;
+  color: var(--lime);
+  animation: roletaIconSpin 6s linear infinite;
+}
+.nav__link--roleta.is-active .nav__wheel-ico { color: var(--ink); }
+@keyframes roletaIconSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ==================== COMPRAR: PIX AUTOMÁTICO + CUPOM ==================== */
+.pix-step { display: flex; flex-direction: column; gap: 6px; }
+.pix-step[hidden] { display: none; }
+.pix-step__title {
+  font-family: var(--font-display); font-size: 1.42rem; letter-spacing: 0.03em; color: #FFFFFF; margin-top: 2px;
+}
+.pix-step__sub { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+.pix-coupon-row { display: flex; gap: 6px; align-items: center; }
+.pix-coupon-row .field-input { flex: 1 1 auto; min-width: 0; padding: 7px 10px; font-size: 0.84rem; }
+.pix-buy-cta { margin-top: 6px; padding: 12px 16px; font-size: 0.94rem; }
+.pix-wait-pill {
+  display: inline-block; padding: 3px 9px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  background: rgba(139, 255, 60, 0.16); color: var(--lime); border: 1.5px solid rgba(139, 255, 60, 0.45);
+}
+.pix-countdown { font-size: 0.88rem; font-weight: 800; color: var(--hot); margin-top: 4px; }
+.pix-key-box { display: flex; gap: 7px; align-items: center; margin-top: 4px; }
+.pix-key-input {
+  flex: 1 1 auto; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 800; font-size: 0.9rem; color: var(--lime); background: #0B0D10;
+}
+.pix-save-warn {
+  font-size: 0.78rem; color: var(--hot); background: rgba(255, 225, 77, 0.08);
+  border: 1.5px solid rgba(255, 225, 77, 0.3); border-radius: 8px; padding: 7px 10px; line-height: 1.35;
+}
+
+/* ==================== ABA ROLETA / CAIXA DO MAGNATA ==================== */
+.roleta-head-row {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.roleta-head-row h2 { margin-top: 4px; font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1; }
+.roleta-toggle {
+  display: inline-flex; padding: 4px; gap: 4px;
+  background: #0B0D10; border: 2px solid var(--border); border-radius: 12px;
+}
+.roleta-toggle__btn {
+  padding: 7px 18px; border: 0; border-radius: 8px; cursor: pointer;
+  background: transparent; color: var(--muted);
+  font-family: var(--font-body); font-size: 0.86rem; font-weight: 800;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.roleta-toggle__btn.is-active { background: var(--lime); color: var(--ink); }
+
+.roleta-ticker {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 10px; padding: 7px 12px;
+  background: #0E1116; border: 1.5px solid var(--border); border-radius: 10px;
+  overflow: hidden;
+}
+.roleta-ticker[hidden] { display: none; }
+.roleta-ticker__label {
+  flex: 0 0 auto; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em;
+  color: var(--ink); background: var(--lime); padding: 3px 8px; border-radius: 6px;
+}
+.roleta-ticker__track {
+  display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; white-space: nowrap;
+}
+.roleta-ticker__item {
+  font-size: 0.78rem; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 7px; padding: 3px 9px; flex: 0 0 auto;
+}
+
+.roleta-layout {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+.roleta-stage-col {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 14px 16px; position: relative;
+}
+.roleta-wheel-stage {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%;
+}
+.roleta-wheel-stage[hidden], .roleta-caixa-stage[hidden] { display: none; }
+.roleta-pointer {
+  font-size: 1.4rem; line-height: 1; color: var(--lime);
+  text-shadow: 0 2px 6px rgba(139, 255, 60, 0.55); margin-bottom: -10px; z-index: 2;
+}
+#roleta-canvas { max-width: 100%; height: auto; display: block; }
+.roleta-guarantee {
+  font-size: 0.78rem; color: var(--muted); text-align: center; line-height: 1.35; margin-top: 2px;
+}
+
+/* Modo Caixa do Magnata */
+.roleta-caixa-stage {
+  display: flex; flex-direction: column; justify-content: center; gap: 14px; width: 100%;
+}
+.caixa-head { text-align: center; }
+.caixa-head p { font-size: 0.8rem; color: var(--muted); margin-top: 5px; }
+.caixa-viewport {
+  position: relative; width: 100%; height: 148px;
+  background: #0B0D10; border: 2.5px solid #2A313D; border-radius: 14px;
+  overflow: hidden; display: flex; align-items: center;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85);
+}
+.caixa-line {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 3px;
+  background: var(--lime); transform: translateX(-50%); z-index: 4;
+  box-shadow: 0 0 12px rgba(139, 255, 60, 0.85);
+}
+.caixa-marker {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  color: var(--lime); font-size: 0.9rem; line-height: 1; z-index: 5;
+}
+.caixa-marker--top { top: 2px; }
+.caixa-marker--bot { bottom: 2px; }
+.caixa-strip {
+  display: flex; gap: 10px; padding: 0 10px; will-change: transform;
+}
+.caixa-card {
+  width: 116px; height: 112px; flex: 0 0 auto;
+  border-radius: 11px; padding: 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  text-align: center; border: 2px solid var(--border); background: #14171C;
+}
+.caixa-card__odds { font-size: 0.66rem; font-weight: 800; opacity: 0.85; }
+.caixa-card__title { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0.03em; line-height: 1.05; }
+.caixa-card__sub { font-size: 0.68rem; color: var(--muted); }
+.caixa-card--common { border-color: #4D6482; background: linear-gradient(180deg, #1B2432, #121720); color: #D9E5F5; }
+.caixa-card--rare { border-color: #9A66FF; background: linear-gradient(180deg, #2A1D42, #161024); color: #E2CEFF; }
+.caixa-card--gold { border-color: #FFD13B; background: linear-gradient(180deg, #3D2E0F, #1E170A); color: #FFE678; }
+.caixa-card--epic { border-color: #8BFF3C; background: linear-gradient(180deg, #1C3D12, #0F1F0B); color: #8BFF3C; box-shadow: 0 0 14px rgba(139, 255, 60, 0.35); }
+.caixa-card--legend { border-color: #FF4D6A; background: linear-gradient(180deg, #4B131F, #200A10); color: #FF758B; box-shadow: 0 0 16px rgba(255, 77, 106, 0.45); }
+.caixa-card.is-landed { transform: scale(1.06); box-shadow: 0 0 22px rgba(139, 255, 60, 0.75); border-color: var(--lime); }
+
+.caixa-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.rar-dot {
+  font-size: 0.68rem; font-weight: 800; padding: 3px 7px; border-radius: 6px; border: 1px solid var(--border);
+}
+.rar-dot--common { color: #B8D0EE; border-color: #4D6482; }
+.rar-dot--rare { color: #D8B8FF; border-color: #9A66FF; }
+.rar-dot--gold { color: #FFE14D; border-color: #FFD13B; }
+.rar-dot--epic { color: #8BFF3C; border-color: #8BFF3C; }
+.rar-dot--legend { color: #FF6B7E; border-color: #FF4D6A; }
+
+.roleta-side-col { display: flex; flex-direction: column; gap: 12px; }
+.roleta-action-card { padding: 14px 16px; }
+.roleta-step { display: flex; flex-direction: column; gap: 7px; }
+.roleta-step[hidden] { display: none; }
+.roleta-fields-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.roleta-cta { margin-top: 4px; padding: 12px 16px; font-size: 0.96rem; }
+.roleta-free-bar { text-align: right; margin-top: -2px; }
+.roleta-free-link {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  font-size: 0.78rem; font-weight: 700; color: var(--lime); text-decoration: underline;
+}
+.roleta-free-box { display: flex; gap: 7px; align-items: center; }
+.roleta-free-box[hidden] { display: none; }
+.roleta-free-box .field-input { flex: 1 1 auto; padding: 7px 10px; font-size: 0.84rem; }
+
+.roleta-qr-grid { display: grid; grid-template-columns: 126px 1fr; gap: 12px; align-items: center; }
+.roleta-qr-mini img { width: 104px; height: 104px; }
+.roleta-qr-info { display: flex; flex-direction: column; gap: 5px; }
+
+.roleta-result__head h3 { font-family: var(--font-display); font-size: 1.45rem; color: var(--lime); }
+.roleta-result__head p { font-size: 0.8rem; color: var(--muted); }
+.roleta-how { font-size: 0.76rem; color: var(--muted); }
+.roleta-coupon-box {
+  background: rgba(255, 225, 77, 0.08); border: 1.5px solid rgba(255, 225, 77, 0.45);
+  border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;
+}
+.roleta-coupon-box[hidden] { display: none; }
+.roleta-coupon-box__desc { font-size: 0.78rem; font-weight: 800; color: var(--hot); }
+.roleta-coupon-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.roleta-coupon-row .field-input { flex: 1 1 130px; padding: 6px 9px; font-size: 0.82rem; font-family: monospace; color: var(--hot); }
+.roleta-upsell {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  background: #0B0D10; border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 11px;
+  font-size: 0.8rem; color: var(--text);
+}
+.roleta-upsell__btns { display: flex; gap: 6px; }
+
+.roleta-info-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 12px; flex: 1 1 auto; }
+.roleta-odds-card, .roleta-recent-card { padding: 12px 14px; }
+.roleta-odds-card h3, .roleta-recent-card h3 {
+  font-family: var(--font-display); font-size: 1.2rem; letter-spacing: 0.03em; color: #FFFFFF;
+}
+.roleta-odds-sub { font-size: 0.75rem; color: var(--muted); margin: 2px 0 8px; }
+.roleta-odds-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px;
+}
+.roleta-odds-list li {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.76rem; padding: 4px 7px; border-radius: 7px;
+  background: #0B0D10; border: 1px solid var(--border);
+}
+.rar-tag { font-weight: 800; }
+.rar-tag--common { color: #C4D8F2; }
+.rar-tag--rare { color: #D5B8FF; }
+.rar-tag--gold { color: #FFE14D; }
+.rar-tag--epic { color: #8BFF3C; }
+.rar-tag--legend { color: #FF6B7E; }
+
+.roleta-recent-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
+.roleta-recent__item {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  font-size: 0.76rem; padding: 4px 8px; background: #0B0D10; border: 1px solid var(--border); border-radius: 7px;
+}
+.roleta-recent__prize { font-weight: 800; color: var(--lime); }
+.roleta-recent__time { color: var(--muted); font-size: 0.72rem; }
+.roleta-recent__empty { font-size: 0.78rem; color: var(--muted); }
+
+/* ==================== AVALIAÇÕES: PRINT UPLOAD + THUMB + LIGHTBOX ==================== */
+.depo-upload { margin-top: 2px; }
+.depo-upload__row { display: flex; flex-direction: column; gap: 3px; }
+.depo-upload__input {
+  font-size: 0.76rem; color: var(--muted);
+  background: #0B0D10; border: 1.5px solid var(--border); border-radius: 8px; padding: 5px 7px; width: 100%;
+}
+.depo-upload__hint { font-size: 0.7rem; color: var(--muted); }
+.depo-upload__preview {
+  display: flex; align-items: center; gap: 8px; margin-top: 6px;
+}
+.depo-upload__preview[hidden] { display: none; }
+.depo-upload__preview img {
+  width: 54px; height: 38px; object-fit: cover; border-radius: 6px; border: 1.5px solid var(--lime);
+}
+
+.depo-card__thumb-btn {
+  display: block; margin-top: 8px; padding: 0; border: 0; background: none; cursor: zoom-in;
+}
+.depo-card__thumb {
+  max-width: 100%; max-height: 112px; border-radius: 8px;
+  border: 1.5px solid var(--border); display: block; object-fit: cover;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.depo-card__thumb:hover { transform: scale(1.02); border-color: var(--lime); }
+
+.depo-lightbox {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(5, 7, 10, 0.88);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.depo-lightbox[hidden] { display: none; }
+.depo-lightbox__inner {
+  position: relative; max-width: min(92vw, 1080px); max-height: 90vh;
+  background: var(--surface); border: 2px solid var(--lime); border-radius: 14px;
+  padding: 12px; text-align: center;
+}
+.depo-lightbox__inner img { max-width: 100%; max-height: 78vh; border-radius: 8px; display: block; margin: 0 auto; }
+.depo-lightbox__inner p { margin-top: 8px; font-size: 0.84rem; color: var(--muted); }
+.depo-lightbox__close {
+  position: absolute; top: 8px; right: 8px; width: 32px; height: 32px;
+  border-radius: 50%; border: 2px solid var(--ink); background: var(--lime); color: var(--ink);
+  font-weight: 900; cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .roleta-layout { grid-template-columns: 1fr; }
+  .roleta-info-grid { grid-template-columns: 1fr; }
+  .roleta-fields-row { grid-template-columns: 1fr; }
+  .roleta-qr-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+}

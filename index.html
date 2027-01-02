@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20270102i">
+  <link rel="stylesheet" href="styles.css?v=20270102j">
 </head>
 <body class="app-shell" data-tab="inicio">
   <a class="skip-link" href="#conteudo">Pular pro conteúdo</a>
@@ -75,6 +75,12 @@
         </a>
         <a class="nav__link" href="#comprar" role="tab" id="tab-comprar" data-tab="comprar" aria-controls="comprar" aria-selected="false" tabindex="-1">
           <span class="nav__link-face">Comprar</span>
+        </a>
+        <a class="nav__link nav__link--roleta" href="#roleta" role="tab" id="tab-roleta" data-tab="roleta" aria-controls="roleta" aria-selected="false" tabindex="-1" aria-label="Roleta do Magnata — R$ 1">
+          <span class="nav__link-face">
+            <svg class="nav__wheel-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>
+            <span class="nav__label">Roleta</span>
+          </span>
         </a>
         <a class="nav__link nav__link--aff" href="#indique" role="tab" id="tab-indique" data-tab="indique" aria-controls="indique" aria-selected="false" tabindex="-1" aria-label="Afiliados — Ganhe R$ 5">
           <span class="nav-badge" aria-hidden="true">Ganhe R$ 5</span>
@@ -444,7 +450,7 @@
       <div class="container tab-panel__inner">
         <div class="ref-banner ref-banner--inline" id="ref-banner-buy" hidden role="status" aria-live="polite">
           <div class="ref-banner__inner">
-            <p class="ref-banner__text">Indicado por <strong class="ref-banner__code" id="ref-banner-buy-code">—</strong> · preço atualizado pra <strong>R$ 14,99</strong> no Pix! Manda esse código com o comprovante pro <strong>gustamalandrex</strong>.</p>
+            <p class="ref-banner__text">Indicado por <strong class="ref-banner__code" id="ref-banner-buy-code">—</strong> · preço atualizado pra <strong>R$ 14,99</strong> no Pix automático!</p>
             <button class="btn btn--lime btn--xs" type="button" id="ref-banner-buy-copy">Copiar código</button>
           </div>
         </div>
@@ -452,7 +458,7 @@
         <div class="section__head section__head--tight">
           <span class="sticker sticker--lime">GARANTA TUA KEY</span>
           <h2 id="comprar-title">Comprar a key</h2>
-          <p class="section__sub">Paga no Pix pelo QR code aqui do lado e manda o comprovante no Discord — ou chama um de nós direto no Discord e cola no servidor <strong>Tudo Por KK</strong>.</p>
+          <p class="section__sub">Paga no Pix automático aqui do lado e tua key de 30 dias aparece na tela na hora — ou chama a gente no Discord.</p>
         </div>
 
         <div class="buy-bento">
@@ -474,14 +480,30 @@
             </ul>
           </div>
 
-          <!-- COLUNA 2: DISCORD + CÓDIGO DE INDICAÇÃO -->
+          <!-- COLUNA 2: INDICAÇÃO + DISCORD ALTERNATIVO -->
           <div class="buy-mid-col">
+            <form class="comic-card ref-apply" id="buy-ref-form" novalidate>
+              <div class="ref-apply__head">
+                <label class="ref-apply__label" for="buy-ref-input">Código de amigo ou afiliado (opcional)</label>
+                <p class="ref-apply__hint">Coloca o código aqui pra liberar <strong>R$ 14,99</strong> no Pix em vez de R$ 16,99.</p>
+              </div>
+              <div class="ref-apply__row">
+                <input class="field-input" id="buy-ref-input" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Ex: ABC2345" aria-label="Código de quem te indicou">
+                <button class="btn btn--lime btn--xs" type="submit" id="buy-ref-apply">Aplicar</button>
+                <button class="btn btn--dark btn--xs" type="button" id="buy-ref-clear" hidden>Remover</button>
+              </div>
+              <p class="form-msg" id="buy-ref-msg" role="status" aria-live="polite"></p>
+              <div class="ref-apply__discord" id="buy-ref-discord-wrap" hidden>
+                <button class="btn btn--dark btn--xs" type="button" id="buy-ref-copy-discord">Copiar mensagem com código pro Discord</button>
+              </div>
+            </form>
+
             <div class="comic-card discord-card">
               <div class="discord-card__head">
                 <svg class="discord-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 5.3A17 17 0 0 0 15.4 4l-.5 1a15.6 15.6 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.1 1.3C1.9 9.2 1.2 13 1.5 16.8a17 17 0 0 0 5.1 2.6l1-1.6a10.8 10.8 0 0 1-1.6-.8l.4-.3a12.2 12.2 0 0 0 11.2 0l.4.3a10.8 10.8 0 0 1-1.6.8l1 1.6a17 17 0 0 0 5.1-2.6c.4-4.4-.7-8.2-3-11.5ZM8.5 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
                 <div>
-                  <h3>Chama no Discord pra pegar tua key</h3>
-                  <p>Adiciona um de nós ou entra direto no servidor oficial:</p>
+                  <h3>Prefere comprar pelo Discord?</h3>
+                  <p>Adiciona um de nós ou cola no servidor oficial:</p>
                 </div>
               </div>
 
@@ -499,53 +521,236 @@
               <a class="btn btn--discord btn--full btn--sm" href="https://discord.gg/R8ThqGhSg" target="_blank" rel="noopener noreferrer">
                 Entrar no servidor “Tudo Por KK”
               </a>
-
-              <p class="discord-card__foot">Já pagou no Pix? Manda o comprovante no Discord pro <strong>gustamalandrex</strong> que a key sai na sequência.</p>
               <p class="sr-only" role="status" aria-live="polite" id="copy-status"></p>
             </div>
-
-            <form class="comic-card ref-apply" id="buy-ref-form" novalidate>
-              <div class="ref-apply__head">
-                <label class="ref-apply__label" for="buy-ref-input">Tem código de amigo ou afiliado? (opcional)</label>
-                <p class="ref-apply__hint">Coloca o código aqui pra pagar <strong>R$ 14,99</strong> no Pix em vez de R$ 16,99. Se entrou pelo link de indicação, já vem preenchido sozinho.</p>
-              </div>
-              <div class="ref-apply__row">
-                <input class="field-input" id="buy-ref-input" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Ex: ABC2345" aria-label="Código de quem te indicou">
-                <button class="btn btn--lime btn--xs" type="submit" id="buy-ref-apply">Aplicar</button>
-                <button class="btn btn--dark btn--xs" type="button" id="buy-ref-clear" hidden>Remover</button>
-              </div>
-              <p class="form-msg" id="buy-ref-msg" role="status" aria-live="polite"></p>
-              <div class="ref-apply__discord" id="buy-ref-discord-wrap" hidden>
-                <button class="btn btn--dark btn--xs" type="button" id="buy-ref-copy-discord">Copiar mensagem com código pro Discord</button>
-              </div>
-            </form>
           </div>
 
-          <!-- COLUNA 3: PIX CARD -->
+          <!-- COLUNA 3: PIX AUTOMÁTICO -->
           <div class="comic-card pix-card" id="pix">
-            <div class="pix-card__top">
-              <div class="pix-card__qr">
-                <img id="pix-qr-img" src="assets/pix-qr.png" width="588" height="588" loading="lazy" alt="QR code Pix de R$ 16,99 do Magnata Optimizer">
-                <p class="pix-card__amount">Pix <strong id="pix-amount-value">R$ 16,99</strong></p>
+            <!-- ETAPA 1: FORMULÁRIO -->
+            <form class="pix-step" id="pix-step-form" novalidate>
+              <span class="sticker sticker--lime">ENTREGA AUTOMÁTICA</span>
+              <h3 class="pix-step__title">Comprar agora no Pix</h3>
+              <p class="pix-step__sub">Pagou no Pix, tua key de 30 dias aparece aqui na tela na hora — sem esperar ninguém.</p>
+
+              <label class="field-label" for="pix-email">Teu e-mail</label>
+              <input class="field-input" id="pix-email" type="email" maxlength="120" autocomplete="email" placeholder="seuemail@gmail.com" required>
+
+              <label class="field-label" for="pix-discord">Teu Discord (opcional)</label>
+              <input class="field-input" id="pix-discord" type="text" maxlength="60" autocomplete="nickname" placeholder="Ex: seunick">
+
+              <label class="field-label" for="pix-coupon-input">Cupom da Roleta (opcional)</label>
+              <div class="pix-coupon-row">
+                <input class="field-input" id="pix-coupon-input" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Ex: MAG-XXXX-XXXX">
+                <button class="btn btn--dark btn--xs" type="button" id="pix-coupon-apply">Aplicar</button>
+                <button class="btn btn--dark btn--xs" type="button" id="pix-coupon-clear" hidden>Limpar</button>
               </div>
-              <div class="pix-card__steps-col">
-                <span class="sticker">PAGAMENTO NO PIX</span>
-                <h3>Paga no Pix e recebe tua key</h3>
-                <ol class="pix-steps">
-                  <li><span>1</span><p>Paga os <strong id="pix-step1-price">R$ 16,99</strong> no Pix (QR ou copia e cola).</p></li>
-                  <li><span>2</span><p id="pix-step2-text">Manda o comprovante no Discord pro <strong>gustamalandrex</strong>.</p></li>
-                  <li><span>3</span><p>Recebe tua key e ativa no app.</p></li>
-                </ol>
+              <p class="form-msg" id="pix-coupon-msg" role="status" aria-live="polite"></p>
+
+              <button class="btn btn--lime btn--full pix-buy-cta" type="submit" id="pix-buy-btn">Comprar agora no Pix (R$ 16,99)</button>
+              <p class="form-msg" id="pix-msg" role="status" aria-live="polite"></p>
+            </form>
+
+            <!-- ETAPA 2: QR CODE + CONTAGEM -->
+            <div class="pix-step" id="pix-step-qr" hidden>
+              <div class="pix-card__top">
+                <div class="pix-card__qr">
+                  <img id="pix-qr-img" src="assets/pix-qr.png" width="144" height="144" alt="QR Code Pix Magnata Optimizer">
+                  <p class="pix-card__amount">Pix <strong id="pix-amount-value">R$ 16,99</strong></p>
+                </div>
+                <div class="pix-card__steps-col">
+                  <span class="pix-wait-pill">Aguardando pagamento...</span>
+                  <p class="pix-countdown" id="pix-countdown">Expira em 30:00</p>
+                  <ol class="pix-steps">
+                    <li><span>1</span><p>Abre o app do teu banco e lê o QR Code ou cola o código abaixo.</p></li>
+                    <li><span>2</span><p>Não fecha essa tela — assim que cair, a key aparece sozinha.</p></li>
+                  </ol>
+                </div>
+              </div>
+              <div class="pix-copy-wrap">
+                <label class="field-label" for="pix-code">Pix copia e cola</label>
+                <div class="pix-copy-row">
+                  <input class="field-input pix-code-input" id="pix-code" type="text" readonly spellcheck="false" aria-label="Código Pix copia e cola">
+                  <button class="btn btn--lime btn--xs" type="button" id="pix-copy">Copiar código Pix</button>
+                </div>
+                <p class="form-msg" id="pix-qr-msg" role="status" aria-live="polite"></p>
+              </div>
+              <button class="btn btn--dark btn--xs" type="button" id="pix-back-btn">Voltar / gerar outro</button>
+            </div>
+
+            <!-- ETAPA 3: PAGAMENTO CONFIRMADO + KEY -->
+            <div class="pix-step pix-paid" id="pix-step-paid" hidden>
+              <span class="sticker sticker--lime">PAGAMENTO CAIU!</span>
+              <h3 class="pix-step__title">Tua key de 30 dias tá pronta 🎉</h3>
+              <div class="pix-key-box">
+                <input class="field-input pix-key-input" id="pix-key-output" type="text" readonly spellcheck="false" aria-label="Sua key do Magnata Optimizer">
+                <button class="btn btn--lime btn--sm" type="button" id="pix-key-copy">Copiar minha key</button>
+              </div>
+              <p class="pix-save-warn">Salva essa key num lugar seguro (bloco de notas ou zap) — ela vale 30 dias no teu PC.</p>
+              <ol class="pix-steps">
+                <li><span>1</span><p>Baixa e abre o <strong>Magnata Optimizer</strong> no teu PC.</p></li>
+                <li><span>2</span><p>Cola tua key na tela inicial do app.</p></li>
+                <li><span>3</span><p>Clica em <strong>Ativar</strong> e pronto — só jogar liso!</p></li>
+              </ol>
+              <p class="form-msg" id="pix-paid-msg" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 7B: ROLETA / CAIXA DO MAGNATA ==================== -->
+    <section class="tab-panel section section--alt" id="roleta" role="tabpanel" aria-labelledby="tab-roleta" hidden>
+      <div class="container tab-panel__inner">
+        <div class="roleta-head-row">
+          <div>
+            <span class="sticker sticker--lime">SEMPRE SAI KEY · MÍNIMO 1 DIA</span>
+            <h2 id="roleta-title">Roleta do Magnata</h2>
+          </div>
+          <div class="roleta-toggle" role="group" aria-label="Modo de abertura">
+            <button type="button" class="roleta-toggle__btn is-active" data-roleta-mode="roleta" aria-pressed="true">Roleta</button>
+            <button type="button" class="roleta-toggle__btn" data-roleta-mode="caixa" aria-pressed="false">Caixa</button>
+          </div>
+        </div>
+
+        <!-- Ticker de últimos prêmios ganhos (só aparece quando existem giros reais) -->
+        <div class="roleta-ticker" id="roleta-ticker" hidden aria-live="polite">
+          <span class="roleta-ticker__label">ÚLTIMOS PRÊMIOS GANHOS</span>
+          <div class="roleta-ticker__track" id="roleta-ticker-track"></div>
+        </div>
+
+        <div class="roleta-layout">
+          <!-- PALCO VISUAL (RODA OU CAIXA) -->
+          <div class="comic-card roleta-stage-col">
+            <!-- MODO 1: RODA -->
+            <div class="roleta-wheel-stage" id="roleta-wheel-stage">
+              <div class="roleta-pointer" aria-hidden="true">▼</div>
+              <canvas id="roleta-canvas" width="356" height="356" aria-label="Roleta do Magnata com 8 prêmios de keys"></canvas>
+              <p class="roleta-guarantee">Sem derrota: pagou R$ 1,00 no Pix, sempre leva key de verdade (de 1 a 15 dias)!</p>
+            </div>
+
+            <!-- MODO 2: CAIXA DO MAGNATA -->
+            <div class="roleta-caixa-stage" id="roleta-caixa-stage" hidden>
+              <div class="caixa-head">
+                <span class="sticker sticker--hot">CAIXA DO MAGNATA</span>
+                <p>Mesmos prêmios e chances da Roleta — só muda a abertura!</p>
+              </div>
+              <div class="caixa-viewport">
+                <div class="caixa-marker caixa-marker--top" aria-hidden="true">▼</div>
+                <div class="caixa-line" aria-hidden="true"></div>
+                <div class="caixa-strip" id="caixa-strip"></div>
+                <div class="caixa-marker caixa-marker--bot" aria-hidden="true">▲</div>
+              </div>
+              <div class="caixa-legend">
+                <span class="rar-dot rar-dot--common">1 DIA</span>
+                <span class="rar-dot rar-dot--rare">2–3 DIAS</span>
+                <span class="rar-dot rar-dot--gold">1 DIA + CUPOM OFF</span>
+                <span class="rar-dot rar-dot--epic">7 DIAS</span>
+                <span class="rar-dot rar-dot--legend">15 DIAS</span>
               </div>
             </div>
-            <p class="pix-ref" id="pix-ref-note">Veio por um amigo ou afiliado? Coloca o código ao lado pra liberar o Pix de <strong>R$ 14,99</strong> na hora.</p>
-            <div class="pix-copy-wrap">
-              <label class="field-label" for="pix-code">Pix copia e cola</label>
-              <div class="pix-copy-row">
-                <input class="field-input pix-code-input" id="pix-code" type="text" readonly spellcheck="false" value="00020126330014br.gov.bcb.pix011120271291702520400005303986540516.995802BR5917MAGNATA OPTIMIZER6009SAO PAULO62070503***630414FF" aria-label="Código Pix copia e cola">
-                <button class="btn btn--lime btn--xs" type="button" id="pix-copy">Copiar código Pix</button>
+          </div>
+
+          <!-- COLUNA DIREITA: AÇÃO + PRÊMIOS + ÚLTIMOS GIROS -->
+          <div class="roleta-side-col">
+            <div class="comic-card comic-card--lime roleta-action-card">
+              <!-- ETAPA 1: FORM -->
+              <form id="roleta-step-form" class="roleta-step" novalidate>
+                <div class="roleta-fields-row">
+                  <div>
+                    <label class="field-label" for="roleta-email">Teu e-mail</label>
+                    <input class="field-input" id="roleta-email" type="email" maxlength="120" placeholder="seuemail@gmail.com" required>
+                  </div>
+                  <div>
+                    <label class="field-label" for="roleta-discord">Teu Discord (opcional)</label>
+                    <input class="field-input" id="roleta-discord" type="text" maxlength="60" placeholder="Ex: seunick">
+                  </div>
+                </div>
+                <button class="btn btn--lime btn--full roleta-cta" type="submit" id="roleta-spin-btn">GIRAR POR R$ 1 (sempre sai key)</button>
+                <div class="roleta-free-bar">
+                  <button type="button" class="roleta-free-link" id="roleta-free-toggle">Tenho um giro grátis</button>
+                </div>
+                <div class="roleta-free-box" id="roleta-free-box" hidden>
+                  <input class="field-input" id="roleta-free-code" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="GIRO-XXXX-XXXX" aria-label="Código de giro grátis">
+                  <button class="btn btn--lime btn--xs" type="button" id="roleta-free-apply">Usar giro</button>
+                </div>
+                <p class="form-msg" id="roleta-msg" role="status" aria-live="polite"></p>
+              </form>
+
+              <!-- ETAPA 2: QR PIX R$ 1 -->
+              <div id="roleta-step-qr" class="roleta-step" hidden>
+                <div class="roleta-qr-grid">
+                  <div class="pix-card__qr roleta-qr-mini">
+                    <img id="roleta-qr-img" src="assets/pix-qr.png" width="112" height="112" alt="QR Code Pix R$ 1,00">
+                    <p class="pix-card__amount">Pix <strong>R$ 1,00</strong></p>
+                  </div>
+                  <div class="roleta-qr-info">
+                    <span class="pix-wait-pill">Aguardando Pix...</span>
+                    <p class="pix-countdown" id="roleta-countdown">Expira em 30:00</p>
+                    <div class="pix-copy-row">
+                      <input class="field-input pix-code-input" id="roleta-pix-code" type="text" readonly spellcheck="false" aria-label="Pix copia e cola R$ 1">
+                      <button class="btn btn--lime btn--xs" type="button" id="roleta-pix-copy">Copiar código Pix</button>
+                    </div>
+                    <p class="form-msg" id="roleta-qr-msg" role="status" aria-live="polite"></p>
+                    <button class="btn btn--dark btn--xs" type="button" id="roleta-back-btn">Voltar</button>
+                  </div>
+                </div>
               </div>
-              <p class="form-msg" id="pix-msg" role="status" aria-live="polite"></p>
+
+              <!-- ETAPA 3: RESULTADO + KEY + CUPOM + UPSELL -->
+              <div id="roleta-step-result" class="roleta-step roleta-result" hidden>
+                <div class="roleta-result__head">
+                  <h3 id="roleta-res-title">Caiu: 1 DIA! 🎉</h3>
+                  <p id="roleta-res-sub">Tua key tá liberada aqui embaixo:</p>
+                </div>
+                <div class="pix-key-box">
+                  <input class="field-input pix-key-input" id="roleta-res-key" type="text" readonly spellcheck="false" aria-label="Key ganha na roleta">
+                  <button class="btn btn--lime btn--xs" type="button" id="roleta-res-key-copy">Copiar key</button>
+                </div>
+                <p class="roleta-how">Como ativar: abre o Magnata Optimizer → cola a key → clica em Ativar!</p>
+
+                <div class="roleta-coupon-box" id="roleta-coupon-box" hidden>
+                  <p class="roleta-coupon-box__desc" id="roleta-coupon-desc">Bônus: 20% OFF no plano de 30 dias (48h)!</p>
+                  <div class="roleta-coupon-row">
+                    <input class="field-input pix-code-input" id="roleta-coupon-code" type="text" readonly spellcheck="false" aria-label="Cupom ganho">
+                    <button class="btn btn--dark btn--xs" type="button" id="roleta-coupon-copy">Copiar cupom</button>
+                    <button class="btn btn--lime btn--xs" type="button" id="roleta-coupon-use">Usar agora no plano de 30 dias</button>
+                  </div>
+                </div>
+
+                <div class="roleta-upsell">
+                  <span>Curtiu? Pega o plano de 30 dias por <strong>R$ 16,99</strong></span>
+                  <div class="roleta-upsell__btns">
+                    <a class="btn btn--lime btn--xs" href="#comprar">Pegar 30 dias</a>
+                    <button class="btn btn--dark btn--xs" type="button" id="roleta-again-btn">Girar de novo</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PRÊMIOS + ÚLTIMOS GIROS -->
+            <div class="roleta-info-grid">
+              <div class="comic-card roleta-odds-card">
+                <h3>Prêmios e chances reais</h3>
+                <p class="roleta-odds-sub">Sempre sai key, e às vezes vem cupom de desconto pro plano de 30 dias.</p>
+                <ul class="roleta-odds-list">
+                  <li><span class="rar-tag rar-tag--common">1 DIA</span><strong>35%</strong></li>
+                  <li><span class="rar-tag rar-tag--gold">1 DIA + 10% OFF</span><strong>20%</strong></li>
+                  <li><span class="rar-tag rar-tag--rare">2 DIAS</span><strong>15%</strong></li>
+                  <li><span class="rar-tag rar-tag--gold">1 DIA + 20% OFF</span><strong>12%</strong></li>
+                  <li><span class="rar-tag rar-tag--rare">3 DIAS</span><strong>8%</strong></li>
+                  <li><span class="rar-tag rar-tag--gold">1 DIA + 30% OFF</span><strong>5%</strong></li>
+                  <li><span class="rar-tag rar-tag--epic">7 DIAS</span><strong>3,5%</strong></li>
+                  <li><span class="rar-tag rar-tag--legend">15 DIAS</span><strong>1,5%</strong></li>
+                </ul>
+              </div>
+
+              <div class="comic-card roleta-recent-card">
+                <h3>Últimos giros</h3>
+                <ul class="roleta-recent-list" id="roleta-recent-list">
+                  <li class="roleta-recent__empty">Carregando...</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -712,6 +917,18 @@
             <label class="field-label" for="depo-comment">Teu comentário</label>
             <textarea class="field-input field-textarea" id="depo-comment" name="comment" maxlength="300" rows="2" placeholder="O que tu achou do Magnata Optimizer?" required></textarea>
             <p class="depo-count"><span id="depo-count">0</span>/300</p>
+
+            <div class="depo-upload">
+              <label class="field-label" for="depo-image">Manda teu print (opcional)</label>
+              <div class="depo-upload__row">
+                <input class="depo-upload__input" id="depo-image" type="file" accept="image/jpeg,image/png,image/webp">
+                <span class="depo-upload__hint">JPG, PNG ou WebP · aparece após aprovação</span>
+              </div>
+              <div class="depo-upload__preview" id="depo-image-preview-wrap" hidden>
+                <img id="depo-image-preview" alt="Prévia do print">
+                <button class="btn btn--dark btn--xs" type="button" id="depo-image-clear">Remover</button>
+              </div>
+            </div>
 
             <div class="depo-hp" aria-hidden="true"><label>Não preencha<input type="text" id="depo-website" name="website" tabindex="-1" autocomplete="off"></label></div>
 
@@ -1134,9 +1351,18 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20270102i" defer></script>
-  <script src="pix.js?v=20270102i" defer></script>
-  <script src="reviews.js?v=20270102i" defer></script>
-  <script src="affiliate.js?v=20270102i" defer></script>
+    <div class="depo-lightbox" id="depo-lightbox" hidden role="dialog" aria-modal="true" aria-label="Print da avaliação">
+    <div class="depo-lightbox__inner">
+      <button type="button" class="depo-lightbox__close" id="depo-lightbox-close" aria-label="Fechar print">✕</button>
+      <img id="depo-lightbox-img" alt="Print enviado na avaliação">
+      <p id="depo-lightbox-cap"></p>
+    </div>
+  </div>
+
+  <script src="script.js?v=20270102j" defer></script>
+  <script src="pix.js?v=20270102j" defer></script>
+  <script src="roleta.js?v=20270102j" defer></script>
+  <script src="reviews.js?v=20270102j" defer></script>
+  <script src="affiliate.js?v=20270102j" defer></script>
 </body>
 </html>

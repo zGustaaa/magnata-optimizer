@@ -168,10 +168,8 @@
     if (buyPriceValEl) buyPriceValEl.textContent = hasRef ? "R$ 14,99" : "R$ 16,99";
     if (buyPriceNoteEl) buyPriceNoteEl.textContent = hasRef ? ("Desconto de indicação (" + activeRefCode + ") aplicado!") : "Preço que cabe no bolso";
 
-    if (pixQrImg) {
-      pixQrImg.src = hasRef ? PIX_QR_REF : PIX_QR_NORMAL;
-      pixQrImg.alt = hasRef ? "QR code Pix de R$ 14,99 do Magnata Optimizer (com desconto de indicação)" : "QR code Pix de R$ 16,99 do Magnata Optimizer";
-    }
+    window.__magnataRef = activeRefCode;
+    try { window.dispatchEvent(new CustomEvent("magnata:refchange", { detail: { code: activeRefCode } })); } catch (_) {}
     if (pixAmountVal) pixAmountVal.textContent = hasRef ? "R$ 14,99" : "R$ 16,99";
     if (pixStep1Price) pixStep1Price.textContent = hasRef ? "R$ 14,99" : "R$ 16,99";
     if (pixStep2Text) {
@@ -193,9 +191,7 @@
         ? ("Código " + activeRefCode + " aplicado! O QR code e o copia e cola abaixo já estão no valor de R$ 14,99.")
         : "Foi indicado por um amigo ou afiliado? Coloque o código lá em cima pra liberar o Pix de R$ 14,99 na hora.";
     }
-    if (pixCodeInput) {
-      pixCodeInput.value = hasRef ? PIX_CODE_REF : PIX_CODE_NORMAL;
-    }
+
 
     refBanners.forEach(function (b) {
       if (!b.wrap || !b.code) return;

@@ -1,7 +1,7 @@
 {
-  "version": "1.11.22",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.22/MagnataOptimizer.zip",
-  "sha256": "e4c616360893c23d13aafa483a073476a7579fdca2ac9fc30c7f7cc6862f84fc",
-  "notes": "Novidades da v1.11.22:\n• App inteiro no visual das prévias: todas as abas ficaram escuras, no estilo desenhado, do jeito que foi mostrado antes.\n• Cartões lado a lado, em 2 ou 3 colunas, pra cada aba caber na tela sem precisar ficar descendo.\n• Textos curtos e na gíria da quebrada, sem termo técnico complicado nas descrições dos ajustes.\n• Selos novos nos ajustes: \"De boa\", \"Pra quem manja\" e \"Experimental\".\n• Na barra lateral, os nomes agora são \"Painel\" e \"Otimizador\".\n• Banner do Painel esticado de ponta a ponta.",
-  "releasedAt": "2027-01-02T04:09:15.000Z"
+  "version": "1.11.23",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.23/MagnataOptimizer.zip",
+  "sha256": "ac0d02340be73808bd3d452a74988c2297b00add6070d31dff519bca9e522688",
+  "notes": "Novidades da v1.11.23:\n• HUD nova no jogo: tudo numa linha só, cada info com sua cor — FPS rosa, RAM verde, CPU azul, GPU amarelo, ms roxo e a hora em branco.\n• A HUD agora mostra a porcentagem de RAM de verdade do teu PC.\n• Dá pra escolher o estilo da HUD: \"Colorido\", \"FPS por faixa\" ou \"Branco limpo\".\n• Trava nova pra nunca abrir duas HUDs ao mesmo tempo, então não aparece número duplicado.\n• Fundos da prévia da mira com um personagem no estilo GTA mirando, e a mira fica bem onde ele aponta.\n• Logo do bonequinho embaixo do menu lateral.\n• Aba Histórico saiu do menu. Teus ajustes continuam salvos, então o \"Voltar como tava\" segue funcionando normal.",
+  "releasedAt": "2027-01-02T04:35:50.000Z"
 }

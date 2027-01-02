@@ -1473,7 +1473,7 @@ kbd {
 }
 .roleta-stage-col {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 14px 16px; position: relative;
+  padding: 14px 16px; position: relative; min-width: 0; overflow: hidden;
 }
 .roleta-wheel-stage {
   display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%;
@@ -1490,7 +1490,7 @@ kbd {
 
 /* Modo Caixa do Magnata */
 .roleta-caixa-stage {
-  display: flex; flex-direction: column; justify-content: center; gap: 14px; width: 100%;
+  display: flex; flex-direction: column; justify-content: center; gap: 14px; width: 100%; min-width: 0;
 }
 .caixa-head { text-align: center; }
 .caixa-head p { font-size: 0.8rem; color: var(--muted); margin-top: 5px; }
@@ -1540,7 +1540,7 @@ kbd {
 .rar-dot--epic { color: #8BFF3C; border-color: #8BFF3C; }
 .rar-dot--legend { color: #FF6B7E; border-color: #FF4D6A; }
 
-.roleta-side-col { display: flex; flex-direction: column; gap: 12px; }
+.roleta-side-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .roleta-action-card { padding: 14px 16px; }
 .roleta-step { display: flex; flex-direction: column; gap: 7px; }
 .roleta-step[hidden] { display: none; }

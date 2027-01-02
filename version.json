@@ -1,7 +1,7 @@
 {
-  "version": "1.11.30",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.30/MagnataOptimizer.zip",
-  "sha256": "5d8fa3c71b94f3fd4dc9a6af0087aa68ac77d43514df368f381324def75a59a4",
-  "notes": "Novidades da v1.11.30:\n• Painel com os cards no visual novo e sem rolar a tela.",
-  "releasedAt": "2027-01-02T09:31:21.099Z"
+  "version": "1.11.31",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.31/MagnataOptimizer.zip",
+  "sha256": "ae8933dc484834534ab294e972d6f58409db159f23b16b40a5b61d1ec4a0d2a8",
+  "notes": "Novidades da v1.11.31:\n• Painel voltou do jeito que tava.",
+  "releasedAt": "2027-01-02T09:35:31.545Z"
 }

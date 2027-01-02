@@ -2,8 +2,8 @@
   "use strict";
 
   var API = "https://magnata-license.magnata-optimizer.workers.dev";
-  var PRICE_REGULAR = 1699;
-  var PRICE_REF = 1499;
+  var PRICE_REGULAR = 2499;
+  var PRICE_REF = 2299;
 
   var stepForm = document.getElementById("pix-step-form");
   var stepQr = document.getElementById("pix-step-qr");
@@ -97,10 +97,10 @@
     if (buyPriceNoteEl) {
       buyPriceNoteEl.textContent = eff.source
         ? (eff.label + " aplicado no Pix automático!")
-        : "Preço que cabe no bolso — ou R$ 14,99 com código de afiliado!";
+        : "Preço que cabe no bolso — ou R$ 22,99 com código de afiliado!";
     }
     if (activeCoupon && getActiveRef() && activeCoupon.discounted_cents >= PRICE_REF) {
-      setMsg(couponMsg, "Teu código de indicação (R$ 14,99) já sai mais barato que esse cupom — vamos cobrar R$ 14,99!", "ok");
+      setMsg(couponMsg, "Teu código de indicação (R$ 22,99) já sai mais barato que esse cupom — vamos cobrar R$ 22,99!", "ok");
     }
   }
 

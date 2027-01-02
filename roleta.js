@@ -10,7 +10,7 @@
     { index: 2, label: "2 DIAS", shortLabel: "2 DIAS", sub: "Key 48h", days: 2, coupon: 0, odds: "15%", color: "#281D3D", gradInner: "#4E2B85", gradOuter: "#1E0F38", rimTint: "#A774FF", pillBorder: "#9660F5", text: "#EBD8FF", rarity: "rare" },
     { index: 3, label: "35% OFF", shortLabel: "35% OFF", sub: "Cupom 30d", days: 0, coupon: 35, odds: "5%", color: "#453312", gradInner: "#94620D", gradOuter: "#301E04", rimTint: "#FFE055", pillBorder: "#F7C628", text: "#FFF099", rarity: "gold" },
     { index: 4, label: "3 DIAS", shortLabel: "3 DIAS", sub: "Key 72h", days: 3, coupon: 0, odds: "8%", color: "#331F4F", gradInner: "#6531AD", gradOuter: "#261047", rimTint: "#BD8AFF", pillBorder: "#AE74FF", text: "#F3E5FF", rarity: "rare" },
-    { index: 5, label: "50% OFF", shortLabel: "50% OFF", sub: "SUPER CUPOM", days: 0, coupon: 50, odds: "2%", color: "#5C2A06", gradInner: "#C75A08", gradOuter: "#421405", rimTint: "#FFAA2B", pillBorder: "#FFAE2B", text: "#FFF4B8", rarity: "goldfire" },
+    { index: 5, label: "40% OFF", shortLabel: "40% OFF", sub: "SUPER CUPOM", days: 0, coupon: 40, odds: "2%", color: "#5C2A06", gradInner: "#C75A08", gradOuter: "#421405", rimTint: "#FFAA2B", pillBorder: "#FFAE2B", text: "#FFF4B8", rarity: "goldfire" },
     { index: 6, label: "7 DIAS", shortLabel: "7 DIAS", sub: "Semana toda", days: 7, coupon: 0, odds: "3,5%", color: "#1C3B14", gradInner: "#337D16", gradOuter: "#0E2906", rimTint: "#8BFF3C", pillBorder: "#8BFF3C", text: "#C5FF94", rarity: "epic" },
     { index: 7, label: "15 DIAS", shortLabel: "15 DIAS", sub: "PRÊMIO MÁXIMO", days: 15, coupon: 0, odds: "1,5%", color: "#4A151D", gradInner: "#B52035", gradOuter: "#3A0810", rimTint: "#FF5C47", pillBorder: "#FF5B4A", text: "#FFF1C4", rarity: "legend" }
   ];
@@ -582,7 +582,7 @@
         ctx.textBaseline = "middle";
         ctx.fillText(sl.shortLabel, px0 + 15 + (pillW - 22) / 2, 0.5);
       } else {
-        // Fatia de cupom: só Badge % dourado + Nome ("25% OFF", "35% OFF", "50% OFF")
+        // Fatia de cupom: só Badge % dourado + Nome ("25% OFF", "35% OFF", "40% OFF")
         drawPercentTag(ctx, px0 + 15, 0, 19);
         ctx.fillStyle = sl.text;
         ctx.font = "900 12.5px 'Plus Jakarta Sans', sans-serif";
@@ -591,7 +591,7 @@
         ctx.fillText(sl.shortLabel, px0 + 15 + (pillW - 22) / 2, 0.5);
       }
 
-      // Pequena estrela nos jackpots (15 DIAS e 50% OFF) perto da borda externa da fatia
+      // Pequena estrela nos jackpots (15 DIAS e 40% OFF) perto da borda externa da fatia
       if (sl.rarity === "legend" || sl.rarity === "goldfire") {
         ctx.restore();
         ctx.save();
@@ -897,7 +897,7 @@
 
     if (isCouponOnly) {
       var pct = Number(data.coupon_percent);
-      var discounted = (Math.round((1699 * (100 - pct)) / 100) / 100).toFixed(2).replace(".", ",");
+      var discounted = (Math.round((2499 * (100 - pct)) / 100) / 100).toFixed(2).replace(".", ",");
       if (resSub) resSub.textContent = "Tu ganhou cupom de " + pct + "% OFF — o plano de 30 dias sai por R$ " + discounted + "!";
       if (resKeyBlock) resKeyBlock.hidden = true;
       if (resKey) resKey.value = "";
@@ -914,7 +914,7 @@
       if (resKey) resKey.value = data.license_key || "";
       wonCouponCode = "";
       if (resCouponBox) resCouponBox.hidden = true;
-      if (resUpsellText) resUpsellText.innerHTML = "Curtiu? Pega o plano de 30 dias por <strong>R$ 16,99</strong>";
+      if (resUpsellText) resUpsellText.innerHTML = "Curtiu? Pega o plano de 30 dias por <strong>R$ 24,99</strong>";
       if (resUpsellBuy) resUpsellBuy.hidden = false;
     }
     showStep("result");

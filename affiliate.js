@@ -165,13 +165,13 @@
     if (buyRefDiscordWrap) buyRefDiscordWrap.hidden = !hasRef;
 
     if (buyPriceOldEl) buyPriceOldEl.hidden = !hasRef;
-    if (buyPriceValEl) buyPriceValEl.textContent = hasRef ? "R$ 14,99" : "R$ 16,99";
+    if (buyPriceValEl) buyPriceValEl.textContent = hasRef ? "R$ 22,99" : "R$ 24,99";
     if (buyPriceNoteEl) buyPriceNoteEl.textContent = hasRef ? ("Desconto de indicação (" + activeRefCode + ") aplicado!") : "Preço que cabe no bolso";
 
     window.__magnataRef = activeRefCode;
     try { window.dispatchEvent(new CustomEvent("magnata:refchange", { detail: { code: activeRefCode } })); } catch (_) {}
-    if (pixAmountVal) pixAmountVal.textContent = hasRef ? "R$ 14,99" : "R$ 16,99";
-    if (pixStep1Price) pixStep1Price.textContent = hasRef ? "R$ 14,99" : "R$ 16,99";
+    if (pixAmountVal) pixAmountVal.textContent = hasRef ? "R$ 22,99" : "R$ 24,99";
+    if (pixStep1Price) pixStep1Price.textContent = hasRef ? "R$ 22,99" : "R$ 24,99";
     if (pixStep2Text) {
       pixStep2Text.textContent = "";
       pixStep2Text.appendChild(document.createTextNode(hasRef ? "Mande o comprovante e o código " : "Mande o comprovante no Discord pro "));
@@ -188,8 +188,8 @@
     }
     if (pixRefNote) {
       pixRefNote.textContent = hasRef
-        ? ("Código " + activeRefCode + " aplicado! O QR code e o copia e cola abaixo já estão no valor de R$ 14,99.")
-        : "Foi indicado por um amigo ou afiliado? Coloque o código lá em cima pra liberar o Pix de R$ 14,99 na hora.";
+        ? ("Código " + activeRefCode + " aplicado! O QR code e o copia e cola abaixo já estão no valor de R$ 22,99.")
+        : "Foi indicado por um amigo ou afiliado? Coloque o código lá em cima pra liberar o Pix de R$ 22,99 na hora.";
     }
 
 
@@ -228,7 +228,7 @@
           var validCode = normalizeRef(r.data.referral_code) || clean;
           saveStoredRef(validCode);
           applyDiscountUi(validCode);
-          setBuyRefMessage("Indicado por " + validCode + " — desconto aplicado! Pague R$ 14,99 no Pix e mande o comprovante + código no Discord.", "ok");
+          setBuyRefMessage("Indicado por " + validCode + " — desconto aplicado! Pague R$ 22,99 no Pix e mande o comprovante + código no Discord.", "ok");
         } else {
           if (source === "manual") {
             setBuyRefMessage((r.data && r.data.message) ? String(r.data.message) : "Código não encontrado. Confere se digitou certinho e tenta de novo.", "err");
@@ -272,14 +272,14 @@
       clearStoredRef();
       applyDiscountUi("");
       if (buyRefInput) buyRefInput.value = "";
-      setBuyRefMessage("Código removido. Preço voltou pra R$ 16,99.", "");
+      setBuyRefMessage("Código removido. Preço voltou pra R$ 24,99.", "");
     });
   }
 
   if (buyRefCopyDiscordBtn) {
     buyRefCopyDiscordBtn.addEventListener("click", function () {
       if (!activeRefCode) return;
-      var msg = "Oi! Paguei o Pix de R$ 14,99 do Magnata Optimizer. Código de indicação: " + activeRefCode;
+      var msg = "Oi! Paguei o Pix de R$ 22,99 do Magnata Optimizer. Código de indicação: " + activeRefCode;
       copyText(msg, buyRefCopyDiscordBtn, "Copiar mensagem com código pro Discord");
     });
   }
@@ -387,19 +387,19 @@
     return [
       {
         title: "Curta e direta (WhatsApp / Discord)",
-        text: "Quer deixar o MTA e o PC bem mais lisos? Testa o Magnata Optimizer! Entrando pelo meu link o desconto já entra sozinho e você paga só R$ 14,99 (código " + code + "): " + link
+        text: "Quer deixar o MTA e o PC bem mais lisos? Testa o Magnata Optimizer! Entrando pelo meu link o desconto já entra sozinho e você paga só R$ 22,99 (código " + code + "): " + link
       },
       {
         title: "Foco em mais FPS e menos travada (MTA e PC todo)",
         text: "Pra quem tá cansado de queda de FPS e travada no MTA 1.6 (e em outros jogos também): o Magnata Optimizer otimiza o Windows inteiro de forma segura, sem mexer no jogo e sem risco de ban. Entra pelo meu link e fala o código " + code + " no Discord pra pegar com desconto: " + link
       },
       {
-        title: "Foco no preço (R$ 16,99 → R$ 14,99 + 7 dias grátis)",
-        text: "Otimizador de PC bom lá fora sai uns R$ 39, mas o Magnata Optimizer tá só R$ 16,99 — e quem entra pelo meu código " + code + " paga R$ 14,99! Depois você ainda pode indicar amigos e ganhar 7 dias grátis. Garante o seu aqui: " + link
+        title: "Foco no preço (R$ 24,99 → R$ 22,99 + 7 dias grátis)",
+        text: "Otimizador de PC bom lá fora sai uns R$ 39, mas o Magnata Optimizer tá só R$ 24,99 — e quem entra pelo meu código " + code + " paga R$ 22,99! Depois você ainda pode indicar amigos e ganhar 7 dias grátis. Garante o seu aqui: " + link
       },
       {
         title: "Pra grupos de GTA RP / servidor / clã",
-        text: "Salve rapaziada! Quem tá sofrendo com lag na cidade ou PC pesado no MTA:SA, dá uma olhada no Magnata Optimizer. Deixa o PC mais leve, vem com mira customizada, HUD leve e otimização completa. Quem comprar falando meu código " + code + " paga R$ 14,99: " + link
+        text: "Salve rapaziada! Quem tá sofrendo com lag na cidade ou PC pesado no MTA:SA, dá uma olhada no Magnata Optimizer. Deixa o PC mais leve, vem com mira customizada, HUD leve e otimização completa. Quem comprar falando meu código " + code + " paga R$ 22,99: " + link
       }
     ];
   }

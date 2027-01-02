@@ -5,14 +5,14 @@
 
   // Exatamente na mesma ordem do servidor (ROULETTE_SLICES)
   var SLICES = [
-    { index: 0, label: "1 DIA", shortLabel: "1 DIA", sub: "Key 24h", days: 1, coupon: 0, odds: "55%", color: "#1E2633", gradInner: "#283E5C", gradOuter: "#111A29", rimTint: "#6892C4", pillBorder: "#567AA8", text: "#EAF3FF", rarity: "common" },
+    { index: 0, label: "1 DIA", shortLabel: "1 DIA", sub: "Key 24h", days: 1, coupon: 0, odds: "56%", color: "#1E2633", gradInner: "#283E5C", gradOuter: "#111A29", rimTint: "#6892C4", pillBorder: "#567AA8", text: "#EAF3FF", rarity: "common" },
     { index: 1, label: "25% OFF", shortLabel: "25% OFF", sub: "Cupom 30d", days: 0, coupon: 25, odds: "10%", color: "#362C14", gradInner: "#755312", gradOuter: "#261A05", rimTint: "#FFD13B", pillBorder: "#E5B429", text: "#FFE875", rarity: "gold" },
     { index: 2, label: "2 DIAS", shortLabel: "2 DIAS", sub: "Key 48h", days: 2, coupon: 0, odds: "15%", color: "#281D3D", gradInner: "#4E2B85", gradOuter: "#1E0F38", rimTint: "#A774FF", pillBorder: "#9660F5", text: "#EBD8FF", rarity: "rare" },
     { index: 3, label: "35% OFF", shortLabel: "35% OFF", sub: "Cupom 30d", days: 0, coupon: 35, odds: "5%", color: "#453312", gradInner: "#94620D", gradOuter: "#301E04", rimTint: "#FFE055", pillBorder: "#F7C628", text: "#FFF099", rarity: "gold" },
     { index: 4, label: "3 DIAS", shortLabel: "3 DIAS", sub: "Key 72h", days: 3, coupon: 0, odds: "8%", color: "#331F4F", gradInner: "#6531AD", gradOuter: "#261047", rimTint: "#BD8AFF", pillBorder: "#AE74FF", text: "#F3E5FF", rarity: "rare" },
     { index: 5, label: "40% OFF", shortLabel: "40% OFF", sub: "SUPER CUPOM", days: 0, coupon: 40, odds: "2%", color: "#5C2A06", gradInner: "#C75A08", gradOuter: "#421405", rimTint: "#FFAA2B", pillBorder: "#FFAE2B", text: "#FFF4B8", rarity: "goldfire" },
     { index: 6, label: "7 DIAS", shortLabel: "7 DIAS", sub: "Semana toda", days: 7, coupon: 0, odds: "3,5%", color: "#1C3B14", gradInner: "#337D16", gradOuter: "#0E2906", rimTint: "#8BFF3C", pillBorder: "#8BFF3C", text: "#C5FF94", rarity: "epic" },
-    { index: 7, label: "15 DIAS", shortLabel: "15 DIAS", sub: "PRÊMIO MÁXIMO", days: 15, coupon: 0, odds: "1,5%", color: "#4A151D", gradInner: "#B52035", gradOuter: "#3A0810", rimTint: "#FF5C47", pillBorder: "#FF5B4A", text: "#FFF1C4", rarity: "legend" }
+    { index: 7, label: "15 DIAS", shortLabel: "15 DIAS", sub: "PRÊMIO MÁXIMO", days: 15, coupon: 0, odds: "0,5%", color: "#4A151D", gradInner: "#B52035", gradOuter: "#3A0810", rimTint: "#FF5C47", pillBorder: "#FF5B4A", text: "#FFF1C4", rarity: "legend" }
   ];
 
   var canvas = document.getElementById("roleta-canvas");

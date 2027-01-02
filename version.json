@@ -1,7 +1,7 @@
 {
-  "version": "1.11.20",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.20/MagnataOptimizer.zip",
-  "sha256": "08e8c2dc3cc119d81951505454a38777a5998a12285ca37aefc0a432db694d32",
-  "notes": "Novidades da v1.11.20:\n• Limpeza da aba MTA: removido o que sobrou do correr automático.",
-  "releasedAt": "2027-01-01T09:01:55.327Z"
+  "version": "1.11.21",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.21/MagnataOptimizer.zip",
+  "sha256": "fec3065be32eb6be251b4062d716fd119f66c1638efbe9a554e56991c7620b85",
+  "notes": "Novidades da v1.11.21:\n• Abas organizadas e limpas: cada ajuste no seu lugar certo, sem opção repetida.\n• \"Voltar como tava\" do MTA agora desfaz só o que cada opção mexeu, sem apagar outros ajustes do teu jogo.\n• Modo Tryhard (1 clique): juntamos Competitivo e Fluidez Máxima num perfil só pra deixar o PC voando.\n• App inteiro na gíria da quebrada, direto ao ponto e sem termo técnico complicado.\n• Visual novo desenhado estilo gamer: ícone novo do M com foguete, banner esticado no Painel e tela da key redesenhada com animação do foguete.\n• Ícone novo da aba MTA na barra lateral.",
+  "releasedAt": "2027-01-02T03:13:32.000Z"
 }

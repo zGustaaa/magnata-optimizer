@@ -5,8 +5,8 @@
 
   // Exatamente na mesma ordem do servidor (ROULETTE_SLICES)
   var SLICES = [
-    { index: 0, label: "1 DIA", shortLabel: "1 DIA", sub: "Key 24h", days: 1, coupon: 0, odds: "70%", color: "#1E2633", gradInner: "#283E5C", gradOuter: "#111A29", rimTint: "#6892C4", pillBorder: "#567AA8", text: "#EAF3FF", rarity: "common" },
-    { index: 1, label: "25% OFF", shortLabel: "25% OFF", sub: "Cupom 30d", days: 0, coupon: 25, odds: "12%", color: "#362C14", gradInner: "#755312", gradOuter: "#261A05", rimTint: "#FFD13B", pillBorder: "#E5B429", text: "#FFE875", rarity: "gold" },
+    { index: 0, label: "1 DIA", shortLabel: "1 DIA", sub: "Key 24h", days: 1, coupon: 0, odds: "45%", color: "#1E2633", gradInner: "#283E5C", gradOuter: "#111A29", rimTint: "#6892C4", pillBorder: "#567AA8", text: "#EAF3FF", rarity: "common" },
+    { index: 1, label: "25% OFF", shortLabel: "25% OFF", sub: "Cupom 30d", days: 0, coupon: 25, odds: "37%", color: "#362C14", gradInner: "#755312", gradOuter: "#261A05", rimTint: "#FFD13B", pillBorder: "#E5B429", text: "#FFE875", rarity: "gold" },
     { index: 2, label: "2 DIAS", shortLabel: "2 DIAS", sub: "Key 48h", days: 2, coupon: 0, odds: "8%", color: "#281D3D", gradInner: "#4E2B85", gradOuter: "#1E0F38", rimTint: "#A774FF", pillBorder: "#9660F5", text: "#EBD8FF", rarity: "rare" },
     { index: 3, label: "35% OFF", shortLabel: "35% OFF", sub: "Cupom 30d", days: 0, coupon: 35, odds: "4,8%", color: "#453312", gradInner: "#94620D", gradOuter: "#301E04", rimTint: "#FFE055", pillBorder: "#F7C628", text: "#FFF099", rarity: "gold" },
     { index: 4, label: "3 DIAS", shortLabel: "3 DIAS", sub: "Key 72h", days: 3, coupon: 0, odds: "3%", color: "#331F4F", gradInner: "#6531AD", gradOuter: "#261047", rimTint: "#BD8AFF", pillBorder: "#AE74FF", text: "#F3E5FF", rarity: "rare" },

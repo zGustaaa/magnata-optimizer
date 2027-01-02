@@ -1015,7 +1015,7 @@
     writeStore(STORE_ORDER, Object.assign({}, activeOrder, extra || {}));
   }
 
-  function savePrize(data) {
+  function savePrize(data, deferRender) {
     if (!data || !(data.license_key || data.coupon_code)) return;
     var list = readStore(STORE_PRIZES, []);
     if (!Array.isArray(list)) list = [];
@@ -1032,7 +1032,7 @@
       });
     }
     writeStore(STORE_PRIZES, list.slice(0, 12));
-    renderPrizes();
+    if (!deferRender) renderPrizes();
   }
 
   function fillPrizeList(wrapId, listId) {
@@ -1079,7 +1079,8 @@
   function revealPrize(data) {
     pendingResult = data;
     var idx = typeof data.prize_slice === "number" ? data.prize_slice : 0;
-    savePrize(data);
+    // Persiste agora, mas só mostra o prêmio quando a animação termina.
+    savePrize(data, true);
     saveActiveOrder({ state: "revealed" });
     if (currentMode === "caixa") animateCaixaToSlice(idx, function () { renderResult(data); });
     else animateWheelToSlice(idx, function () { renderResult(data); });
@@ -1113,6 +1114,7 @@
       if (resUpsellBuy) resUpsellBuy.hidden = false;
     }
     showStep("result");
+    renderPrizes();
     loadRecent();
   }
 
@@ -1158,9 +1160,11 @@
   }
 
   function loadRecent() {
+    if (spinning) return;
     fetch(API + "/roulette/recent", { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : { spins: [] }; })
       .then(function (d) {
+        if (spinning) return;
         var spins = (d && Array.isArray(d.spins)) ? d.spins : [];
         if (recentList) {
           recentList.textContent = "";
@@ -1402,7 +1406,7 @@
             if (freeBox) freeBox.hidden = true;
             setMsg(formMsg, "Giro grátis liberado! Sorteando...", "ok");
             var idx = typeof r.data.prize_slice === "number" ? r.data.prize_slice : 0;
-            savePrize(r.data);
+            savePrize(r.data, true);
             if (currentMode === "caixa") animateCaixaToSlice(idx, function () { renderResult(r.data); });
             else animateWheelToSlice(idx, function () { renderResult(r.data); });
           } else {

@@ -1,7 +1,7 @@
 {
-  "version": "1.11.26",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.26/MagnataOptimizer.zip",
-  "sha256": "0b433affb50b301b74f9accdcddd3c9a80a7f82c62b787673ad4d88280047544",
-  "notes": "Novidades da v1.11.26:\n• DNS mais rápido com inteligência na aba MTA: testa o DNS da tua internet contra Cloudflare, Google, Quad9, OpenDNS e AdGuard no teu PC, descarta os suspeitos ou que falham e só recomenda trocar quando vale a pena de verdade.\n• Troca num clique com cópia original guardada e botão \"Voltar como tava\".\n• Novo cartão \"O que teu MTA tá precisando\": confere DirectX 9, pacotes do Windows (32 e 64 bits), MTA:SA 1.6 e GTA San Andreas, e instala o que faltar direto da Microsoft com assinatura conferida.\n• Aba MTA mais limpa em grade compacta sem rolagem (tiramos o teste de FPS ideal).",
-  "releasedAt": "2027-01-02T08:13:03.245Z"
+  "version": "1.11.27",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.27/MagnataOptimizer.zip",
+  "sha256": "2e7eb74147bedc3787779af4d7b5c67d58d80b2924692a6b1a56a4c02f9fb45c",
+  "notes": "Novidades da v1.11.27:\n• Turbo no talo pro teu PC: o app olha o teu PC de verdade e já marca tudo que ele aguenta; um clique em \"Bora aplicar tudo\" aplica tudo, cada ajuste com cópia guardada pra voltar.\n• 18 ajustes novos no Otimizador, agora são 43 pra deixar o PC voando no máximo.\n• Otimizador sem rolar: ajustes em 3 colunas com páginas 1, 2, 3.\n• FPS do HUD voltando no MTA: se não der pra ler, o HUD avisa o motivo, tipo quando precisa abrir como administrador.",
+  "releasedAt": "2027-01-02T08:17:15.495Z"
 }

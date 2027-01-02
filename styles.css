@@ -1541,6 +1541,52 @@ kbd {
   position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px);
   pointer-events: none; z-index: 4;
 }
+
+/* Efeitos localizados da roleta: apenas opacidade e transformação nas camadas externas. */
+.roleta-wheel-wrap::before {
+  content: "";
+  position: absolute; inset: -4px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  border: 2px solid rgba(139, 255, 60, 0.85);
+  box-shadow: 0 0 12px 3px rgba(139, 255, 60, 0.55), 0 0 28px 6px rgba(139, 255, 60, 0.28);
+  opacity: 0;
+}
+.roleta-wheel-wrap.is-spinning::before {
+  animation: roletaGlowPulse 1.15s ease-in-out infinite;
+}
+.roleta-wheel-wrap.is-win::before {
+  animation: roletaGlowWin 2.6s ease-out 1;
+}
+.roleta-wheel-wrap.is-win-big::before {
+  border-width: 3px;
+  box-shadow: 0 0 18px 5px rgba(139, 255, 60, 0.75), 0 0 36px 10px rgba(139, 255, 60, 0.4);
+  animation: roletaGlowWin 3.4s ease-out 1;
+}
+.roleta-pointer::before {
+  content: "";
+  position: absolute; inset: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(235, 255, 210, 0.95) 0%, rgba(139, 255, 60, 0.75) 30%, rgba(139, 255, 60, 0) 70%);
+  opacity: var(--ptr-glow, 0);
+  pointer-events: none;
+  z-index: -1;
+}
+.roleta-pointer.is-spin-flicking { z-index: 5; isolation: isolate; }
+@keyframes roletaGlowPulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.995); }
+  50% { opacity: 0.95; transform: scale(1.025); }
+}
+@keyframes roletaGlowWin {
+  0% { opacity: 1; transform: scale(1.08); }
+  20% { opacity: 0.45; transform: scale(1); }
+  40% { opacity: 0.95; transform: scale(1.025); }
+  60% { opacity: 0.4; transform: scale(1); }
+  80% { opacity: 0.75; transform: scale(1.015); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
 .roleta-guarantee {
   font-size: 0.76rem; color: var(--muted); text-align: center; line-height: 1.32; margin-top: 2px;
 }

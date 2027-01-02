@@ -104,6 +104,16 @@
   var spinning = false;
   var winHighlightSlice = -1;
   var winFlashUntil = 0;
+  var winStartedAt = 0;
+  var spinSpeed = 0;
+  var spinTravel = 0;
+  var celebrationRaf = 0;
+  var lightFx = !!((navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+                   (navigator.deviceMemory && navigator.deviceMemory <= 2));
+
+  function isBigPrize(slice) {
+    return !!slice && (slice.days === 7 || slice.days === 15 || slice.coupon === 35 || slice.coupon === 40);
+  }
   var pollTimer = null;
   var countdownTimer = null;
   var wonCouponCode = "";
@@ -228,10 +238,12 @@
     } else if (pointerEl.style.transform) {
       pointerEl.style.transform = "";
     }
+    var glow = elapsed >= 0 && elapsed < 180 ? Math.pow(1 - elapsed / 180, 2) : 0;
+    pointerEl.style.setProperty("--ptr-glow", glow.toFixed(3));
   }
 
   function triggerPointerLand() {
-    if (!pointerEl || prefersReducedMotion()) return;
+    if (!pointerEl) return;
     pointerEl.classList.remove("is-tick", "is-landed");
     void pointerEl.offsetWidth;
     pointerEl.classList.add("is-landed");
@@ -242,6 +254,8 @@
   var fxBurstAlpha = 0;
   var fxBurstColor = "#8BFF3C";
   var fxRunning = false;
+  var fxLastTime = 0;
+  var fxCelebratingBig = false;
 
   function setupCanvasHiDPI(el, logicalSize) {
     if (!el) return { ctx: null, size: logicalSize };
@@ -257,37 +271,43 @@
   }
 
   function launchConfetti(sliceIdx) {
-    if (!fxCanvas || prefersReducedMotion()) return;
+    if (!fxCanvas) return;
     var slice = SLICES[sliceIdx] || SLICES[0];
-    var isJackpot = slice.rarity === "legend" || slice.rarity === "epic" || slice.rarity === "goldfire";
-    var count = isJackpot ? 95 : 48;
+    var isJackpot = isBigPrize(slice);
+    fxCelebratingBig = isJackpot;
+    var count = isJackpot ? (slice.days === 15 ? 220 : 180) : 100;
+    if (lightFx) count = isJackpot ? 120 : 70;
     var palette = isJackpot
       ? (slice.rarity === "legend" ? ["#FF5B4A", "#FFE866", "#8BFF3C", "#FFFFFF", "#FF9F1C"] : ["#8BFF3C", "#D6FF9E", "#FFE866", "#FFFFFF", "#45E520"])
       : ["#8BFF3C", "#FFE866", "#BD8AFF", "#EAF3FF", "#56D4FF"];
-    fxBurstColor = slice.rarity === "legend" ? "#FF5C47" : (slice.rarity === "goldfire" ? "#FFAA2B" : (slice.rarity === "gold" ? "#FFD84D" : "#8BFF3C"));
-    fxBurstAlpha = isJackpot ? 0.92 : 0.65;
+    fxBurstColor = "#8BFF3C";
+    fxBurstAlpha = 1;
     fxParticles = [];
     var cx = 210;
     var cy = 210;
     for (var i = 0; i < count; i++) {
       var ang = Math.random() * Math.PI * 2;
-      var spd = (isJackpot ? 2.8 : 2.0) + Math.random() * (isJackpot ? 5.6 : 4.0);
+      var spd = (isJackpot ? 3.2 : 2.5) + Math.random() * (isJackpot ? 6.2 : 4.8);
+      var secondWave = isJackpot && i % 4 === 3;
       fxParticles.push({
+        delay: secondWave ? 18 : 0,
         x: cx + Math.cos(ang) * (12 + Math.random() * 24),
         y: cy + Math.sin(ang) * (12 + Math.random() * 24),
         vx: Math.cos(ang) * spd,
         vy: Math.sin(ang) * spd - (1.2 + Math.random() * 1.8),
-        w: 4 + Math.random() * 5.5,
+        w: (isJackpot ? 5 : 4) + Math.random() * 6,
         h: 3 + Math.random() * 4,
         rot: Math.random() * Math.PI * 2,
         vrot: (Math.random() - 0.5) * 0.28,
         color: palette[i % palette.length],
         life: 1,
-        decay: 0.011 + Math.random() * 0.012
+        decay: (isJackpot ? 0.006 : 0.008) + Math.random() * 0.008,
       });
     }
     if (!fxRunning) {
       fxRunning = true;
+      fxLastTime = performance.now();
+      renderFxFrame();
       requestAnimationFrame(stepFx);
     }
   }
@@ -310,7 +330,22 @@
       ctx.arc(0, 0, 200, 0, Math.PI * 2);
       ctx.fill();
 
-      var rays = 14;
+      var spread = 1 - fxBurstAlpha;
+      ctx.globalAlpha = Math.min(1, fxBurstAlpha * 1.15);
+      ctx.strokeStyle = "#B8FF85";
+      ctx.lineWidth = (fxCelebratingBig ? 10 : 6) * fxBurstAlpha + 1;
+      ctx.beginPath();
+      ctx.arc(0, 0, 45 + spread * (fxCelebratingBig ? 160 : 145), 0, Math.PI * 2);
+      ctx.stroke();
+      if (fxCelebratingBig) {
+        ctx.globalAlpha = fxBurstAlpha * 0.65;
+        ctx.strokeStyle = "#FFE866";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, 0, 30 + spread * 135, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      var rays = fxCelebratingBig ? 22 : 14;
       ctx.globalAlpha = fxBurstAlpha * 0.36;
       ctx.fillStyle = fxBurstColor;
       for (var r = 0; r < rays; r++) {
@@ -326,6 +361,7 @@
 
     for (var i = 0; i < fxParticles.length; i++) {
       var p = fxParticles[i];
+      if (p.delay > 0) continue;
       ctx.save();
       ctx.globalAlpha = Math.max(0, p.life);
       ctx.translate(p.x, p.y);
@@ -336,22 +372,30 @@
     }
   }
 
-  function stepFx() {
+  function stepFx(now) {
+    var time = typeof now === "number" ? now : performance.now();
+    var dt = Math.max(0, Math.min(3, (time - fxLastTime) / 16.667));
+    fxLastTime = time;
     var alive = false;
     if (fxBurstAlpha > 0.01) {
-      fxBurstAlpha *= 0.93;
+      fxBurstAlpha *= Math.pow(fxCelebratingBig ? 0.955 : 0.94, dt);
       alive = true;
     } else {
       fxBurstAlpha = 0;
     }
     for (var i = fxParticles.length - 1; i >= 0; i--) {
       var p = fxParticles[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.11;
-      p.vx *= 0.985;
-      p.rot += p.vrot;
-      p.life -= p.decay;
+      if (p.delay > 0) {
+        p.delay -= dt;
+        alive = true;
+        continue;
+      }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 0.085 * dt;
+      p.vx *= Math.pow(0.985, dt);
+      p.rot += p.vrot * dt;
+      p.life -= p.decay * dt;
       if (p.life <= 0) fxParticles.splice(i, 1);
       else alive = true;
     }
@@ -480,8 +524,8 @@
     // 2. Lâmpadas marquee ao redor do aro (24 pontos)
     var bulbCount = 24;
     var bulbRingR = (outerBezelR + r) / 2;
-    var chasePhase = reduced ? 0 : (spinning ? Math.floor(t / 55) : Math.floor(t / 380));
-    var winFlashing = !reduced && t < winFlashUntil;
+    var chasePhase = spinning ? Math.floor(spinTravel / (Math.PI * 2) * 6) : (reduced ? 0 : Math.floor(t / 380));
+    var winFlashing = t < winFlashUntil;
     for (var b = 0; b < bulbCount; b++) {
       var ba = (b / bulbCount) * Math.PI * 2 - Math.PI / 2;
       var bx = cx + Math.cos(ba) * bulbRingR;
@@ -489,10 +533,10 @@
       var isLit;
       if (winFlashing) {
         isLit = ((Math.floor(t / 90) + b) % 2) === 0;
-      } else if (reduced) {
-        isLit = (b % 2) === 0;
       } else if (spinning) {
         isLit = ((b - chasePhase) % 3 + 3) % 3 === 0;
+      } else if (reduced) {
+        isLit = (b % 2) === 0;
       } else {
         isLit = ((b + chasePhase) % 2) === 0;
       }
@@ -567,9 +611,18 @@
 
       // Flash de fatia vencedora quando para
       if (winHighlightSlice === i && t < winFlashUntil) {
-        var pulse = 0.22 + 0.16 * Math.sin(t * 0.018);
-        ctx.fillStyle = "rgba(255, 255, 255, " + pulse + ")";
+        var winAge = Math.max(0, t - winStartedAt);
+        var winFade = Math.min(1, (winFlashUntil - t) / 400);
+        var pulse = (0.20 + 0.16 * (0.5 + 0.5 * Math.cos(winAge * 0.012))) * winFade;
+        ctx.fillStyle = "rgba(139, 255, 60, " + pulse + ")";
         ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r - 3, start, end);
+        ctx.closePath();
+        ctx.strokeStyle = "rgba(214, 255, 158, " + ((0.65 + pulse) * winFade > 1 ? 1 : (0.65 + pulse) * winFade) + ")";
+        ctx.lineWidth = isBigPrize(slice) ? 9 + pulse * 12 : 6 + pulse * 10;
+        ctx.stroke();
       }
       ctx.restore();
     }
@@ -689,6 +742,36 @@
         continue;
       }
 
+      ctx.restore();
+    }
+
+    // Rastros leves desenhados atrás do sentido de rotação; somem conforme a roda desacelera.
+    if (spinning && spinSpeed > 0.08) {
+      ctx.save();
+      var blur = Math.min(1, (spinSpeed - 0.08) / 0.72);
+      var trails = lightFx ? 2 : 3;
+      for (var ms = 0; ms < n; ms++) {
+        var edge = angle - Math.PI / 2 + ms * arc;
+        for (var tr = 0; tr < trails; tr++) {
+          var tail = edge - (0.22 + tr * 0.17) * blur;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(edge) * (hubR + 8), cy + Math.sin(edge) * (hubR + 8));
+          ctx.arc(cx, cy, r - 5, edge - (tr + 1) * 0.13 * blur, edge);
+          ctx.arc(cx, cy, hubR + 8, edge, tail, true);
+          ctx.closePath();
+          ctx.fillStyle = SLICES[ms].rimTint;
+          ctx.globalAlpha = 0.055 * blur;
+          ctx.fill();
+        }
+        ctx.beginPath();
+        var streakR = ms % 2 === 0 ? 137 : 88;
+        ctx.arc(cx, cy, streakR, edge - 0.48 * blur, edge);
+        ctx.strokeStyle = "#E5FFD0";
+        ctx.lineWidth = ms % 2 === 0 ? 5 : 3;
+        ctx.lineCap = "round";
+        ctx.globalAlpha = 0.20 * blur;
+        ctx.stroke();
+      }
       ctx.restore();
     }
 
@@ -886,8 +969,16 @@
     spinning = true;
     winHighlightSlice = -1;
     winFlashUntil = 0;
+    spinSpeed = 1;
+    spinTravel = 0;
+    if (celebrationRaf) {
+      cancelAnimationFrame(celebrationRaf);
+      celebrationRaf = 0;
+    }
+    fxParticles = [];
+    fxBurstAlpha = 0;
     if (wheelWrap) {
-      wheelWrap.classList.remove("is-win");
+      wheelWrap.classList.remove("is-win", "is-win-big");
       wheelWrap.classList.add("is-spinning");
     }
     var n = SLICES.length;
@@ -900,9 +991,9 @@
     var delta = targetMod - currentMod;
     if (delta < 0) delta += Math.PI * 2;
 
-    // Mesmo giro com ou sem redução de movimento: 9 voltas e uma longa frenagem.
-    var totalSpin = Math.PI * 2 * 9 + delta;
-    var duration = 7800;
+    // Mesmo giro com ou sem redução de movimento: 12 a 13 voltas e uma longa frenagem.
+    var totalSpin = Math.PI * 2 * 12 + delta;
+    var duration = 11000;
     var t0 = performance.now();
     var lastSepIdx = Math.floor(startAngle / arc);
     var finished = false;
@@ -918,8 +1009,12 @@
       var p = Math.max(0, Math.min(1, (now - t0) / duration));
       // Saída rápida e frenagem progressiva, passando devagar pelas últimas fatias.
       var rest = 1 - p;
-      var remaining = 0.75 * Math.pow(rest, 4) + 0.25 * Math.pow(rest, 1.65);
+      var remaining = 0.75 * Math.pow(rest, 4.2) + 0.25 * Math.pow(rest, 1.7);
       currentAngle = startAngle + totalSpin * (1 - remaining);
+      spinTravel = currentAngle - startAngle;
+      var turnsPerSecond = (0.75 * 4.2 * Math.pow(rest, 3.2) + 0.25 * 1.7 * Math.pow(rest, 0.7)) *
+        (totalSpin / (Math.PI * 2)) / (duration / 1000);
+      spinSpeed = Math.min(1, turnsPerSecond / 4.15);
 
       var sepIdx = Math.floor(currentAngle / arc);
       if (sepIdx !== lastSepIdx) {
@@ -936,21 +1031,39 @@
         clearTimeout(fallbackTimer);
         currentAngle = startAngle + totalSpin;
         spinning = false;
+        spinSpeed = 0;
         if (pointerEl) {
           pointerEl.style.transform = "";
+          pointerEl.style.setProperty("--ptr-glow", "0");
           pointerEl.classList.remove("is-spin-flicking");
         }
         winHighlightSlice = sliceIdx;
-        winFlashUntil = performance.now() + 2600;
+        winStartedAt = performance.now();
+        var wonSlice = SLICES[sliceIdx] || SLICES[0];
+        var bigWin = isBigPrize(wonSlice);
+        winFlashUntil = winStartedAt + (bigWin ? 3400 : 2600);
         if (wheelWrap) {
           wheelWrap.classList.remove("is-spinning");
           wheelWrap.classList.add("is-win");
+          if (bigWin) wheelWrap.classList.add("is-win-big");
         }
         triggerPointerLand();
-        var wonSlice = SLICES[sliceIdx] || SLICES[0];
-        playWinChime(wonSlice.rarity === "epic" || wonSlice.rarity === "legend" || wonSlice.rarity === "goldfire");
+        playWinChime(bigWin);
         launchConfetti(sliceIdx);
         drawWheel(currentAngle, performance.now());
+        if (prefersReducedMotion()) {
+          var lastCelebrationDraw = 0;
+          var celebrate = function (time) {
+            celebrationRaf = 0;
+            if (spinning) return;
+            if (time - lastCelebrationDraw >= 32 || time >= winFlashUntil) {
+              lastCelebrationDraw = time;
+              drawWheel(currentAngle, time);
+            }
+            if (time < winFlashUntil) celebrationRaf = requestAnimationFrame(celebrate);
+          };
+          celebrationRaf = requestAnimationFrame(celebrate);
+        }
         if (onDone) onDone();
       }
     }

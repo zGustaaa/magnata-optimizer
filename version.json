@@ -1,7 +1,7 @@
 {
-  "version": "1.11.25",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.25/MagnataOptimizer.zip",
-  "sha256": "9477815af08dc676a386abd7c84bed242195162aca0a9b08869ab5cfb0ed9a69",
-  "notes": "Novidades da v1.11.25:\n• O círculo da memória voltou, e agora com um foguetão brabo decolando dele, com fogo, fumaça e o cartão tremendo.\n• O número do meio conta pra menos: mostra a memória em uso caindo enquanto o foguete sobe, e no final aparece quanto caiu.\n• O botão de limpar agora faz limpeza pesada de verdade: espreme a memória dos programas, esvazia o cache de arquivos do Windows, joga fora a memória guardada de reserva e compacta o que sobra.\n• O jogo, o Discord e o que tu tá usando na hora ficam de fora, pra não travar.\n• Pra limpeza pesada completa, abre o app como administrador. Se não tiver, ele avisa e faz só a parte dos programas.\n• A limpeza automática continua leve, pra não dar engasgo no meio da partida.",
-  "releasedAt": "2027-01-02T07:20:06.000Z"
+  "version": "1.11.26",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.26/MagnataOptimizer.zip",
+  "sha256": "0b433affb50b301b74f9accdcddd3c9a80a7f82c62b787673ad4d88280047544",
+  "notes": "Novidades da v1.11.26:\n• DNS mais rápido com inteligência na aba MTA: testa o DNS da tua internet contra Cloudflare, Google, Quad9, OpenDNS e AdGuard no teu PC, descarta os suspeitos ou que falham e só recomenda trocar quando vale a pena de verdade.\n• Troca num clique com cópia original guardada e botão \"Voltar como tava\".\n• Novo cartão \"O que teu MTA tá precisando\": confere DirectX 9, pacotes do Windows (32 e 64 bits), MTA:SA 1.6 e GTA San Andreas, e instala o que faltar direto da Microsoft com assinatura conferida.\n• Aba MTA mais limpa em grade compacta sem rolagem (tiramos o teste de FPS ideal).",
+  "releasedAt": "2027-01-02T08:13:03.245Z"
 }

@@ -1,7 +1,7 @@
 {
-  "version": "1.11.31",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.31/MagnataOptimizer.zip",
-  "sha256": "ae8933dc484834534ab294e972d6f58409db159f23b16b40a5b61d1ec4a0d2a8",
-  "notes": "Novidades da v1.11.31:\n• Painel voltou do jeito que tava.",
-  "releasedAt": "2027-01-02T09:35:31.545Z"
+  "version": "1.11.32",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.32/MagnataOptimizer.zip",
+  "sha256": "ff452cf4f0f1511670ec797441655f4bbd674da9706ce6d82591ba3771fd4e2f",
+  "notes": "Novidades da v1.11.32:\n• Botão do giro grátis novinho e brilhando.\n• Agora tem giro grátis a cada 15 dias.",
+  "releasedAt": "2027-01-02T17:53:39.588Z"
 }

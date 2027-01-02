@@ -1,7 +1,7 @@
 {
-  "version": "1.11.27",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.27/MagnataOptimizer.zip",
-  "sha256": "2e7eb74147bedc3787779af4d7b5c67d58d80b2924692a6b1a56a4c02f9fb45c",
-  "notes": "Novidades da v1.11.27:\n• Turbo no talo pro teu PC: o app olha o teu PC de verdade e já marca tudo que ele aguenta; um clique em \"Bora aplicar tudo\" aplica tudo, cada ajuste com cópia guardada pra voltar.\n• 18 ajustes novos no Otimizador, agora são 43 pra deixar o PC voando no máximo.\n• Otimizador sem rolar: ajustes em 3 colunas com páginas 1, 2, 3.\n• FPS do HUD voltando no MTA: se não der pra ler, o HUD avisa o motivo, tipo quando precisa abrir como administrador.",
-  "releasedAt": "2027-01-02T08:17:15.495Z"
+  "version": "1.11.28",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.28/MagnataOptimizer.zip",
+  "sha256": "81f951095f4834ffb8738f3099d17440f1d8165d30ba3e37ed28feace39ff1d3",
+  "notes": "Novidades da v1.11.28:\n• Teus ajustes continuam ligados depois de reiniciar o PC: tudo que tu ativar no Otimizador fica salvo e o app religa sozinho quando o Windows ligar.\n• Volta tudo pro original quando o plano acabar: enquanto a key tiver ativa (com 3 dias de carência offline), teus ajustes ficam firmes; se vencer, o app devolve tudo pro jeito que tava antes (ajustes, energia, DNS e placa de vídeo).\n• Detecção arrumada no Windows em português: energia no talo (sem duplicar plano), USB, placa de vídeo/SSD e rede conferem certinho.\n• Aviso claro no Otimizador mostrando que teus ajustes voltam sozinhos no boot.",
+  "releasedAt": "2027-01-02T08:34:54.892Z"
 }

@@ -5,17 +5,21 @@
 
   // Exatamente na mesma ordem do servidor (ROULETTE_SLICES)
   var SLICES = [
-    { index: 0, label: "1 DIA", shortLabel: "1 DIA", sub: "Key 24h", days: 1, coupon: 0, odds: "35%", color: "#1E2633", text: "#E6E9EF", rarity: "common" },
-    { index: 1, label: "1 DIA + 10% OFF", shortLabel: "1D + 10%", sub: "Key + Cupom", days: 1, coupon: 10, odds: "20%", color: "#362C14", text: "#FFE14D", rarity: "gold" },
-    { index: 2, label: "2 DIAS", shortLabel: "2 DIAS", sub: "Key 48h", days: 2, coupon: 0, odds: "15%", color: "#281D3D", text: "#D5B8FF", rarity: "rare" },
-    { index: 3, label: "1 DIA + 20% OFF", shortLabel: "1D + 20%", sub: "Key + Cupom", days: 1, coupon: 20, odds: "12%", color: "#453312", text: "#FFD13B", rarity: "gold" },
-    { index: 4, label: "3 DIAS", shortLabel: "3 DIAS", sub: "Key 72h", days: 3, coupon: 0, odds: "8%", color: "#331F4F", text: "#E0C4FF", rarity: "rare" },
-    { index: 5, label: "1 DIA + 30% OFF", shortLabel: "1D + 30%", sub: "Key + Cupom", days: 1, coupon: 30, odds: "5%", color: "#573B0E", text: "#FFE875", rarity: "gold" },
-    { index: 6, label: "7 DIAS", shortLabel: "7 DIAS", sub: "Semana toda", days: 7, coupon: 0, odds: "3,5%", color: "#1C3B14", text: "#8BFF3C", rarity: "epic" },
-    { index: 7, label: "15 DIAS", shortLabel: "15 DIAS", sub: "PRÊMIO MÁXIMO", days: 15, coupon: 0, odds: "1,5%", color: "#4A151D", text: "#FF6B7E", rarity: "legend" }
+    { index: 0, label: "1 DIA", shortLabel: "1 DIA", sub: "Key 24h", days: 1, coupon: 0, odds: "35%", color: "#1E2633", gradInner: "#283E5C", gradOuter: "#111A29", rimTint: "#6892C4", pillBorder: "#567AA8", text: "#EAF3FF", rarity: "common" },
+    { index: 1, label: "1 DIA + 10% OFF", shortLabel: "1D + 10%", sub: "Key + Cupom", days: 1, coupon: 10, odds: "20%", color: "#362C14", gradInner: "#6E4F12", gradOuter: "#261A05", rimTint: "#FFD13B", pillBorder: "#E5B429", text: "#FFE875", rarity: "gold" },
+    { index: 2, label: "2 DIAS", shortLabel: "2 DIAS", sub: "Key 48h", days: 2, coupon: 0, odds: "15%", color: "#281D3D", gradInner: "#4E2B85", gradOuter: "#1E0F38", rimTint: "#A774FF", pillBorder: "#9660F5", text: "#EBD8FF", rarity: "rare" },
+    { index: 3, label: "1 DIA + 20% OFF", shortLabel: "1D + 20%", sub: "Key + Cupom", days: 1, coupon: 20, odds: "12%", color: "#453312", gradInner: "#82590F", gradOuter: "#2D1D04", rimTint: "#FFD84D", pillBorder: "#F2BE24", text: "#FFED8A", rarity: "gold" },
+    { index: 4, label: "3 DIAS", shortLabel: "3 DIAS", sub: "Key 72h", days: 3, coupon: 0, odds: "8%", color: "#331F4F", gradInner: "#6531AD", gradOuter: "#261047", rimTint: "#BD8AFF", pillBorder: "#AE74FF", text: "#F3E5FF", rarity: "rare" },
+    { index: 5, label: "1 DIA + 30% OFF", shortLabel: "1D + 30%", sub: "Key + Cupom", days: 1, coupon: 30, odds: "5%", color: "#573B0E", gradInner: "#99640A", gradOuter: "#362003", rimTint: "#FFE36E", pillBorder: "#FFD033", text: "#FFF3A8", rarity: "gold" },
+    { index: 6, label: "7 DIAS", shortLabel: "7 DIAS", sub: "Semana toda", days: 7, coupon: 0, odds: "3,5%", color: "#1C3B14", gradInner: "#337D16", gradOuter: "#0E2906", rimTint: "#8BFF3C", pillBorder: "#8BFF3C", text: "#C5FF94", rarity: "epic" },
+    { index: 7, label: "15 DIAS", shortLabel: "15 DIAS", sub: "PRÊMIO MÁXIMO", days: 15, coupon: 0, odds: "1,5%", color: "#4A151D", gradInner: "#B52035", gradOuter: "#3A0810", rimTint: "#FF5C47", pillBorder: "#FF5B4A", text: "#FFF1C4", rarity: "legend" }
   ];
 
   var canvas = document.getElementById("roleta-canvas");
+  var fxCanvas = document.getElementById("roleta-fx-canvas");
+  var wheelWrap = document.getElementById("roleta-wheel-wrap");
+  var pointerEl = document.getElementById("roleta-pointer");
+  var soundBtn = document.getElementById("roleta-sound-btn");
   var wheelStage = document.getElementById("roleta-wheel-stage");
   var caixaStage = document.getElementById("roleta-caixa-stage");
   var caixaStrip = document.getElementById("caixa-strip");
@@ -56,87 +60,634 @@
   var currentMode = "roleta"; // "roleta" | "caixa"
   var currentAngle = 0;       // radians
   var spinning = false;
+  var winHighlightSlice = -1;
+  var winFlashUntil = 0;
   var pollTimer = null;
   var countdownTimer = null;
   var wonCouponCode = "";
+  var soundEnabled = true;
+  var audioCtx = null;
 
-  // Carrega o mascote/logo pro miolo da roda
+  var reducedMotionMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  function prefersReducedMotion() {
+    return !!(reducedMotionMQ && reducedMotionMQ.matches);
+  }
+
+  // Som (Web Audio API: tick nos pinos + acorde de vitória)
+  function getAudioCtx() {
+    if (!soundEnabled) return null;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
+      return audioCtx;
+    } catch (_) { return null; }
+  }
+
+  function playTick(speedNorm) {
+    var ac = getAudioCtx();
+    if (!ac) return;
+    try {
+      var now = ac.currentTime;
+      var osc = ac.createOscillator();
+      var gain = ac.createGain();
+      osc.type = "triangle";
+      var baseFreq = 520 + Math.min(1, Math.max(0, speedNorm || 0)) * 380;
+      osc.frequency.setValueAtTime(baseFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(170, now + 0.032);
+      gain.gain.setValueAtTime(0.085, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now);
+      osc.stop(now + 0.04);
+    } catch (_) {}
+  }
+
+  function playWinChime(isBig) {
+    var ac = getAudioCtx();
+    if (!ac) return;
+    try {
+      var now = ac.currentTime;
+      var notes = isBig ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [523.25, 659.25, 783.99];
+      for (var i = 0; i < notes.length; i++) {
+        var osc = ac.createOscillator();
+        var gain = ac.createGain();
+        osc.type = "sine";
+        var t = now + i * 0.07;
+        osc.frequency.setValueAtTime(notes[i], t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.09, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(t);
+        osc.stop(t + 0.45);
+      }
+    } catch (_) {}
+  }
+
+  if (soundBtn) {
+    soundBtn.addEventListener("click", function () {
+      soundEnabled = !soundEnabled;
+      soundBtn.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
+      soundBtn.setAttribute("aria-label", soundEnabled ? "Som da roleta ligado" : "Som da roleta desligado");
+      if (soundEnabled) playTick(0.4);
+    });
+  }
+
+  function triggerPointerTick() {
+    if (!pointerEl || prefersReducedMotion()) return;
+    pointerEl.classList.remove("is-tick");
+    void pointerEl.offsetWidth;
+    pointerEl.classList.add("is-tick");
+  }
+
+  function triggerPointerLand() {
+    if (!pointerEl || prefersReducedMotion()) return;
+    pointerEl.classList.remove("is-tick", "is-landed");
+    void pointerEl.offsetWidth;
+    pointerEl.classList.add("is-landed");
+  }
+
+  // Confetti + light burst no fxCanvas
+  var fxParticles = [];
+  var fxBurstAlpha = 0;
+  var fxBurstColor = "#8BFF3C";
+  var fxRunning = false;
+
+  function setupCanvasHiDPI(el, logicalSize) {
+    if (!el) return { ctx: null, size: logicalSize };
+    var dpr = Math.max(2, Math.min(window.devicePixelRatio || 1, 3));
+    var targetPx = Math.round(logicalSize * dpr);
+    if (el.width !== targetPx || el.height !== targetPx) {
+      el.width = targetPx;
+      el.height = targetPx;
+    }
+    var ctx = el.getContext("2d");
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, size: logicalSize };
+  }
+
+  function launchConfetti(sliceIdx) {
+    if (!fxCanvas || prefersReducedMotion()) return;
+    var slice = SLICES[sliceIdx] || SLICES[0];
+    var isJackpot = slice.rarity === "legend" || slice.rarity === "epic";
+    var count = isJackpot ? 95 : 48;
+    var palette = isJackpot
+      ? (slice.rarity === "legend" ? ["#FF5B4A", "#FFE866", "#8BFF3C", "#FFFFFF", "#FF9F1C"] : ["#8BFF3C", "#D6FF9E", "#FFE866", "#FFFFFF", "#45E520"])
+      : ["#8BFF3C", "#FFE866", "#BD8AFF", "#EAF3FF", "#56D4FF"];
+    fxBurstColor = slice.rarity === "legend" ? "#FF5C47" : (slice.rarity === "gold" ? "#FFD84D" : "#8BFF3C");
+    fxBurstAlpha = isJackpot ? 0.92 : 0.65;
+    fxParticles = [];
+    var cx = 210;
+    var cy = 210;
+    for (var i = 0; i < count; i++) {
+      var ang = Math.random() * Math.PI * 2;
+      var spd = (isJackpot ? 2.8 : 2.0) + Math.random() * (isJackpot ? 5.6 : 4.0);
+      fxParticles.push({
+        x: cx + Math.cos(ang) * (12 + Math.random() * 24),
+        y: cy + Math.sin(ang) * (12 + Math.random() * 24),
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - (1.2 + Math.random() * 1.8),
+        w: 4 + Math.random() * 5.5,
+        h: 3 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.28,
+        color: palette[i % palette.length],
+        life: 1,
+        decay: 0.011 + Math.random() * 0.012
+      });
+    }
+    if (!fxRunning) {
+      fxRunning = true;
+      requestAnimationFrame(stepFx);
+    }
+  }
+
+  function renderFxFrame() {
+    var setup = setupCanvasHiDPI(fxCanvas, 420);
+    var ctx = setup.ctx;
+    if (!ctx) return;
+    ctx.clearRect(0, 0, 420, 420);
+
+    if (fxBurstAlpha > 0.01) {
+      ctx.save();
+      ctx.translate(210, 210);
+      var rayGrad = ctx.createRadialGradient(0, 0, 12, 0, 0, 200);
+      rayGrad.addColorStop(0, "rgba(255,255,255," + (fxBurstAlpha * 0.55) + ")");
+      rayGrad.addColorStop(0.35, fxBurstColor + "55");
+      rayGrad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = rayGrad;
+      ctx.beginPath();
+      ctx.arc(0, 0, 200, 0, Math.PI * 2);
+      ctx.fill();
+
+      var rays = 14;
+      ctx.globalAlpha = fxBurstAlpha * 0.36;
+      ctx.fillStyle = fxBurstColor;
+      for (var r = 0; r < rays; r++) {
+        var a = (r / rays) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, 198, a, a + 0.12);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    for (var i = 0; i < fxParticles.length; i++) {
+      var p = fxParticles[i];
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+  }
+
+  function stepFx() {
+    var alive = false;
+    if (fxBurstAlpha > 0.01) {
+      fxBurstAlpha *= 0.93;
+      alive = true;
+    } else {
+      fxBurstAlpha = 0;
+    }
+    for (var i = fxParticles.length - 1; i >= 0; i--) {
+      var p = fxParticles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.11;
+      p.vx *= 0.985;
+      p.rot += p.vrot;
+      p.life -= p.decay;
+      if (p.life <= 0) fxParticles.splice(i, 1);
+      else alive = true;
+    }
+    renderFxFrame();
+    if (alive) {
+      requestAnimationFrame(stepFx);
+    } else {
+      fxRunning = false;
+      var setup = setupCanvasHiDPI(fxCanvas, 420);
+      if (setup.ctx) setup.ctx.clearRect(0, 0, 420, 420);
+    }
+  }
+
+  // Carrega o mascote/logo Magnata pro miolo e pras fatias
   var hubImg = new Image();
   hubImg.src = "assets/logo-192.png";
-  hubImg.onload = function () { drawWheel(currentAngle); };
+  hubImg.onload = function () { drawWheel(currentAngle, performance.now()); };
 
-  function drawWheel(angle) {
-    var ctx = canvas.getContext("2d");
+  function roundRectPath(ctx, x, y, w, h, rad) {
+    var r = Math.min(rad, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawMiniLogo(ctx, x, y, size) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, size / 2, 0, Math.PI * 2);
+    ctx.fillStyle = "#0A0D12";
+    ctx.fill();
+    ctx.lineWidth = 1.25;
+    ctx.strokeStyle = "rgba(139, 255, 60, 0.75)";
+    ctx.stroke();
+    if (hubImg.complete && hubImg.naturalWidth > 0) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, size / 2 - 1, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(hubImg, x - size / 2 + 0.5, y - size / 2 + 0.5, size - 1, size - 1);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = "#8BFF3C";
+      ctx.font = "900 10px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("M", x, y + 0.5);
+    }
+    ctx.restore();
+  }
+
+  function drawPercentTag(ctx, x, y, size) {
+    ctx.save();
+    var r = size / 2;
+    var g = ctx.createLinearGradient(x - r, y - r, x + r, y + r);
+    g.addColorStop(0, "#FFF08A");
+    g.addColorStop(0.5, "#FFD033");
+    g.addColorStop(1, "#D98A00");
+    roundRectPath(ctx, x - r, y - r, size, size, 5);
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.lineWidth = 1.3;
+    ctx.strokeStyle = "#0B0D10";
+    ctx.stroke();
+
+    ctx.fillStyle = "#0B0D10";
+    ctx.font = "900 " + Math.round(size * 0.64) + "px 'Plus Jakarta Sans', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("%", x, y + 0.6);
+    ctx.restore();
+  }
+
+  function drawWheel(angle, nowMs) {
+    var setup = setupCanvasHiDPI(canvas, 380);
+    var ctx = setup.ctx;
     if (!ctx) return;
-    var w = canvas.width;
-    var h = canvas.height;
-    var cx = w / 2;
-    var cy = h / 2;
-    var r = Math.min(cx, cy) - 10;
+    var t = typeof nowMs === "number" ? nowMs : performance.now();
+    var reduced = prefersReducedMotion();
+
+    var size = 380;
+    var cx = size / 2;
+    var cy = size / 2;
+    var outerBezelR = 183;
+    var r = 162;
+    var hubR = 42;
     var n = SLICES.length;
     var arc = (Math.PI * 2) / n;
 
-    ctx.clearRect(0, 0, w, h);
+    ctx.clearRect(0, 0, size, size);
 
-    // Aro externo
+    // 1. Aro metálico externo espesso + borda neon Magnata
     ctx.save();
+    var bezelGrad = ctx.createRadialGradient(cx, cy, r - 2, cx, cy, outerBezelR);
+    bezelGrad.addColorStop(0, "#0A0D12");
+    bezelGrad.addColorStop(0.22, "#1D2430");
+    bezelGrad.addColorStop(0.65, "#0F131A");
+    bezelGrad.addColorStop(1, "#273142");
     ctx.beginPath();
-    ctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
-    ctx.fillStyle = "#0B0D10";
+    ctx.arc(cx, cy, outerBezelR, 0, Math.PI * 2);
+    ctx.fillStyle = bezelGrad;
     ctx.fill();
-    ctx.lineWidth = 4;
+
+    // Linha neon externa Magnata (#8BFF3C)
+    ctx.beginPath();
+    ctx.arc(cx, cy, outerBezelR - 1.5, 0, Math.PI * 2);
+    ctx.lineWidth = 3.5;
     ctx.strokeStyle = "#8BFF3C";
+    ctx.shadowColor = "rgba(139, 255, 60, 0.72)";
+    ctx.shadowBlur = spinning ? 14 : 8;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Anel interno metálico separando o aro das fatias
+    ctx.beginPath();
+    ctx.arc(cx, cy, r + 2.5, 0, Math.PI * 2);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#090B0E";
     ctx.stroke();
     ctx.restore();
 
+    // 2. Lâmpadas marquee ao redor do aro (24 pontos)
+    var bulbCount = 24;
+    var bulbRingR = (outerBezelR + r) / 2;
+    var chasePhase = reduced ? 0 : (spinning ? Math.floor(t / 55) : Math.floor(t / 380));
+    var winFlashing = !reduced && t < winFlashUntil;
+    for (var b = 0; b < bulbCount; b++) {
+      var ba = (b / bulbCount) * Math.PI * 2 - Math.PI / 2;
+      var bx = cx + Math.cos(ba) * bulbRingR;
+      var by = cy + Math.sin(ba) * bulbRingR;
+      var isLit;
+      if (winFlashing) {
+        isLit = ((Math.floor(t / 90) + b) % 2) === 0;
+      } else if (reduced) {
+        isLit = (b % 2) === 0;
+      } else if (spinning) {
+        isLit = ((b - chasePhase) % 3 + 3) % 3 === 0;
+      } else {
+        isLit = ((b + chasePhase) % 2) === 0;
+      }
+      var bulbColor = (b % 3 === 0) ? "#8BFF3C" : ((b % 3 === 1) ? "#FFF5C0" : "#FFD13B");
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(bx, by, isLit ? 4.1 : 3.2, 0, Math.PI * 2);
+      if (isLit) {
+        ctx.fillStyle = bulbColor;
+        ctx.shadowColor = bulbColor;
+        ctx.shadowBlur = spinning ? 11 : 7;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.arc(bx - 0.8, by - 0.8, 1.3, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+      } else {
+        ctx.fillStyle = "#2A3240";
+        ctx.fill();
+        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 3. Fatias com gradientes por raridade + shimmer nas raras/épicas/lendárias
     for (var i = 0; i < n; i++) {
       var slice = SLICES[i];
       // Fatia i começa no topo (-PI/2) quando angle = 0
       var start = angle - Math.PI / 2 + i * arc;
       var end = start + arc;
+      var mid = start + arc / 2;
 
+      ctx.save();
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.arc(cx, cy, r, start, end);
       ctx.closePath();
-      ctx.fillStyle = slice.color;
-      ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = "#0B0D10";
-      ctx.stroke();
 
-      // Texto da fatia
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(start + arc / 2);
-      ctx.textAlign = "right";
-      ctx.fillStyle = slice.text;
-      ctx.font = "800 15px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText(slice.shortLabel, r - 14, 5);
+      var sGrad = ctx.createRadialGradient(cx, cy, hubR * 0.7, cx, cy, r);
+      sGrad.addColorStop(0, slice.gradOuter);
+      sGrad.addColorStop(0.55, slice.gradInner);
+      sGrad.addColorStop(1, slice.gradOuter);
+      ctx.fillStyle = sGrad;
+      ctx.fill();
+
+      // Destaque na borda externa de cada fatia conforme raridade
+      ctx.clip();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r - 2, start, end);
+      ctx.lineWidth = (slice.rarity === "legend" || slice.rarity === "epic") ? 5.5 : 3;
+      ctx.strokeStyle = slice.rimTint;
+      ctx.globalAlpha = (slice.rarity === "legend" || slice.rarity === "epic") ? 0.85 : 0.45;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Shimmer sutil em 7 DIAS (epic) e 15 DIAS (legend)
+      if ((slice.rarity === "epic" || slice.rarity === "legend") && !reduced) {
+        var sweep = ((t * 0.00055 + i * 0.37) % 1.4) - 0.2;
+        var sx = cx + Math.cos(mid) * (hubR + sweep * (r - hubR));
+        var sy = cy + Math.sin(mid) * (hubR + sweep * (r - hubR));
+        var shGrad = ctx.createRadialGradient(sx, sy, 2, sx, sy, 48);
+        shGrad.addColorStop(0, slice.rarity === "legend" ? "rgba(255, 232, 140, 0.36)" : "rgba(180, 255, 115, 0.32)");
+        shGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = shGrad;
+        ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+      }
+
+      // Flash de fatia vencedora quando para
+      if (winHighlightSlice === i && t < winFlashUntil) {
+        var pulse = 0.22 + 0.16 * Math.sin(t * 0.018);
+        ctx.fillStyle = "rgba(255, 255, 255, " + pulse + ")";
+        ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+      }
       ctx.restore();
     }
 
-    // Miolo central com logo Magnata
+    // 4. Separadores finos brilhantes + pinos metálicos na borda
+    for (var j = 0; j < n; j++) {
+      var sepAngle = angle - Math.PI / 2 + j * arc;
+      var sx1 = cx + Math.cos(sepAngle) * hubR;
+      var sy1 = cy + Math.sin(sepAngle) * hubR;
+      var sx2 = cx + Math.cos(sepAngle) * r;
+      var sy2 = cy + Math.sin(sepAngle) * r;
+
+      ctx.save();
+      // Contorno escuro cel-shaded
+      ctx.beginPath();
+      ctx.moveTo(sx1, sy1);
+      ctx.lineTo(sx2, sy2);
+      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = "#080A0E";
+      ctx.stroke();
+      // Linha brilhante fina no meio
+      ctx.beginPath();
+      ctx.moveTo(sx1, sy1);
+      ctx.lineTo(sx2, sy2);
+      ctx.lineWidth = 1.15;
+      ctx.strokeStyle = "rgba(218, 255, 184, 0.55)";
+      ctx.stroke();
+
+      // Pino metálico no topo de cada separador
+      var px = cx + Math.cos(sepAngle) * (r - 1);
+      var py = cy + Math.sin(sepAngle) * (r - 1);
+      ctx.beginPath();
+      ctx.arc(px, py, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = "#E9F3FF";
+      ctx.fill();
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = "#0B0D10";
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 5. Badges escuros estilo pill DENTRO de cada fatia com logo Magnata / % OFF (sempre legíveis, nunca de cabeça pra baixo)
+    for (var k = 0; k < n; k++) {
+      var sl = SLICES[k];
+      var midA = angle - Math.PI / 2 + (k + 0.5) * arc;
+      // Normaliza midA em [-PI, PI]
+      var normA = Math.atan2(Math.sin(midA), Math.cos(midA));
+      var onLeft = Math.cos(normA) < 0;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(midA);
+
+      // Posiciona o centro da pill no raio médio da fatia (entre hubR=42 e r=162)
+      var pillCenterR = 101;
+      ctx.translate(pillCenterR, 0);
+      if (onLeft) ctx.rotate(Math.PI);
+
+      var isDiscount = sl.coupon > 0;
+      var pillW = isDiscount ? 104 : 92;
+      var pillH = isDiscount ? 31 : 28;
+      var px0 = -pillW / 2;
+      var py0 = -pillH / 2;
+
+      // Sombra e fundo escuro da pill
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.65)";
+      ctx.shadowBlur = 7;
+      ctx.shadowOffsetY = 2;
+      roundRectPath(ctx, px0, py0, pillW, pillH, 9);
+      ctx.fillStyle = "rgba(8, 11, 16, 0.90)";
+      ctx.fill();
+      ctx.restore();
+
+      // Borda colorida pela raridade
+      roundRectPath(ctx, px0, py0, pillW, pillH, 9);
+      ctx.lineWidth = (sl.rarity === "legend" || sl.rarity === "epic") ? 2 : 1.45;
+      ctx.strokeStyle = sl.pillBorder;
+      if (sl.rarity === "legend" || sl.rarity === "epic") {
+        ctx.shadowColor = sl.pillBorder;
+        ctx.shadowBlur = 8;
+      }
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      if (!isDiscount) {
+        // Fatia de dias: Logo Magnata M + Nome do prêmio ("1 DIA", "7 DIAS", "15 DIAS")
+        drawMiniLogo(ctx, px0 + 15, 0, 20);
+        ctx.fillStyle = sl.text;
+        ctx.font = "900 12.5px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(sl.shortLabel, px0 + 15 + (pillW - 22) / 2, 0.5);
+      } else {
+        // Fatia de desconto: Logo Magnata (1 dia garantido) + texto 2 linhas + Badge % dourado
+        drawMiniLogo(ctx, px0 + 13, 0, 17);
+        drawPercentTag(ctx, px0 + pillW - 13, 0, 17);
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#C9E0C0";
+        ctx.font = "800 8.5px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("1 DIA", 0, -6.2);
+
+        ctx.fillStyle = sl.text;
+        ctx.font = "900 11.5px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("+" + sl.coupon + "% OFF", 0, 6.2);
+      }
+
+      // Pequena estrela/coroa no 15 DIAS perto da borda externa da fatia
+      if (sl.rarity === "legend") {
+        ctx.restore();
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(midA);
+        ctx.fillStyle = "#FFE866";
+        ctx.font = "900 10px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("★", r - 9, 0);
+        ctx.restore();
+        continue;
+      }
+
+      ctx.restore();
+    }
+
+    // 6. Miolo central glossy com logo Magnata
+    ctx.save();
+    // Sombra do miolo sobre as fatias
     ctx.beginPath();
-    ctx.arc(cx, cy, 40, 0, Math.PI * 2);
-    ctx.fillStyle = "#0B0D10";
+    ctx.arc(cx, cy, hubR + 3, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(0,0,0,0.55)";
+    ctx.shadowColor = "rgba(0,0,0,0.8)";
+    ctx.shadowBlur = 12;
     ctx.fill();
-    ctx.lineWidth = 3.5;
-    ctx.strokeStyle = "#8BFF3C";
+    ctx.shadowBlur = 0;
+
+    // Anel metálico do hub
+    var hubRingGrad = ctx.createLinearGradient(cx - hubR, cy - hubR, cx + hubR, cy + hubR);
+    hubRingGrad.addColorStop(0, "#D9FFA8");
+    hubRingGrad.addColorStop(0.45, "#8BFF3C");
+    hubRingGrad.addColorStop(1, "#2A7A00");
+    ctx.beginPath();
+    ctx.arc(cx, cy, hubR, 0, Math.PI * 2);
+    ctx.fillStyle = hubRingGrad;
+    ctx.fill();
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = "#0B0D10";
     ctx.stroke();
 
+    // Fundo escuro interno do hub
+    ctx.beginPath();
+    ctx.arc(cx, cy, hubR - 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#0A0D12";
+    ctx.fill();
+
+    // Logo Magnata no centro
     if (hubImg.complete && hubImg.naturalWidth > 0) {
       ctx.save();
       ctx.beginPath();
-      ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+      ctx.arc(cx, cy, hubR - 6, 0, Math.PI * 2);
       ctx.clip();
-      ctx.drawImage(hubImg, cx - 34, cy - 34, 68, 68);
+      var imgD = (hubR - 6) * 2;
+      ctx.drawImage(hubImg, cx - (hubR - 6), cy - (hubR - 6), imgD, imgD);
       ctx.restore();
     } else {
       ctx.fillStyle = "#8BFF3C";
-      ctx.font = "800 11px 'Plus Jakarta Sans', sans-serif";
+      ctx.font = "900 11px 'Plus Jakarta Sans', sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("MAGNATA", cx, cy + 4);
+      ctx.textBaseline = "middle";
+      ctx.fillText("MAGNATA", cx, cy);
+    }
+
+    // Reflexo glossy de vidro na metade superior do hub
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, hubR - 5, 0, Math.PI * 2);
+    ctx.clip();
+    var glossGrad = ctx.createLinearGradient(cx, cy - hubR, cx, cy + 4);
+    glossGrad.addColorStop(0, "rgba(255, 255, 255, 0.34)");
+    glossGrad.addColorStop(0.55, "rgba(255, 255, 255, 0.06)");
+    glossGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+    ctx.beginPath();
+    ctx.ellipse(cx, cy - hubR * 0.42, hubR * 0.85, hubR * 0.56, 0, 0, Math.PI * 2);
+    ctx.fillStyle = glossGrad;
+    ctx.fill();
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  // Loop leve de brilho/marquee quando a aba Roleta está visível
+  var idleRafId = 0;
+  var lastIdleDraw = 0;
+  function isWheelVisible() {
+    var sec = document.getElementById("roleta");
+    return !!(sec && !sec.hidden && currentMode === "roleta");
+  }
+  function idleLoop(now) {
+    idleRafId = requestAnimationFrame(idleLoop);
+    if (spinning || prefersReducedMotion() || !isWheelVisible()) return;
+    if (now - lastIdleDraw >= 70) {
+      lastIdleDraw = now;
+      drawWheel(currentAngle, now);
     }
   }
 
@@ -146,6 +697,23 @@
     var badge = document.createElement("span");
     badge.className = "caixa-card__odds";
     badge.textContent = slice.odds;
+
+    var art = document.createElement("div");
+    art.className = "caixa-card__art";
+    var img = document.createElement("img");
+    img.className = "caixa-card__logo";
+    img.src = "assets/logo-192.png";
+    img.alt = "Magnata Optimizer";
+    img.width = 28;
+    img.height = 28;
+    art.appendChild(img);
+    if (slice.coupon > 0) {
+      var pct = document.createElement("span");
+      pct.className = "caixa-card__pct";
+      pct.textContent = "%";
+      art.appendChild(pct);
+    }
+
     var title = document.createElement("strong");
     title.className = "caixa-card__title";
     title.textContent = slice.shortLabel;
@@ -153,6 +721,7 @@
     sub.className = "caixa-card__sub";
     sub.textContent = slice.sub;
     div.appendChild(badge);
+    div.appendChild(art);
     div.appendChild(title);
     div.appendChild(sub);
     return div;
@@ -185,7 +754,7 @@
         : "GIRAR POR R$ 1 (sempre sai key)";
     }
     if (currentMode === "caixa") populateCaixaIdle();
-    else drawWheel(currentAngle);
+    else drawWheel(currentAngle, performance.now());
   }
 
   for (var m = 0; m < modeBtns.length; m++) {
@@ -229,6 +798,12 @@
 
   function animateWheelToSlice(sliceIdx, onDone) {
     spinning = true;
+    winHighlightSlice = -1;
+    winFlashUntil = 0;
+    if (wheelWrap) {
+      wheelWrap.classList.remove("is-win");
+      wheelWrap.classList.add("is-spinning");
+    }
     var n = SLICES.length;
     var arc = (Math.PI * 2) / n;
     // O ponteiro fica no topo (-PI/2). Para o centro da fatia sliceIdx parar no topo:
@@ -238,19 +813,44 @@
     var currentMod = ((startAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
     var delta = targetMod - currentMod;
     if (delta < 0) delta += Math.PI * 2;
-    var totalSpin = Math.PI * 2 * 5 + delta; // 5 voltas completas + parada exata
-    var duration = 4200;
+
+    var reduced = prefersReducedMotion();
+    var totalSpin = reduced ? delta : (Math.PI * 2 * 6 + delta); // 6 voltas completas + parada exata
+    var duration = reduced ? 320 : 5400;
     var t0 = performance.now();
+    var lastSepIdx = Math.floor(startAngle / arc);
 
     function frame(now) {
       var p = Math.min(1, (now - t0) / duration);
-      // easeOutQuart
-      var eased = 1 - Math.pow(1 - p, 4);
+      // easeOut suave (~5.4s com desaceleração bem natural)
+      var eased = reduced ? p : (1 - Math.pow(1 - p, 4.3));
       currentAngle = startAngle + totalSpin * eased;
-      drawWheel(currentAngle);
-      if (p < 1) requestAnimationFrame(frame);
-      else {
+
+      if (!reduced) {
+        var sepIdx = Math.floor(currentAngle / arc);
+        if (sepIdx !== lastSepIdx) {
+          lastSepIdx = sepIdx;
+          playTick(1 - p);
+          triggerPointerTick();
+        }
+      }
+
+      drawWheel(currentAngle, now);
+      if (p < 1) {
+        requestAnimationFrame(frame);
+      } else {
         spinning = false;
+        winHighlightSlice = sliceIdx;
+        winFlashUntil = performance.now() + 2600;
+        if (wheelWrap) {
+          wheelWrap.classList.remove("is-spinning");
+          wheelWrap.classList.add("is-win");
+        }
+        triggerPointerLand();
+        var wonSlice = SLICES[sliceIdx] || SLICES[0];
+        playWinChime(wonSlice.rarity === "epic" || wonSlice.rarity === "legend");
+        launchConfetti(sliceIdx);
+        drawWheel(currentAngle, performance.now());
         if (onDone) onDone();
       }
     }
@@ -544,15 +1144,33 @@
   } catch (_) {}
 
   // Inicializa roda + lista
-  drawWheel(0);
+  drawWheel(0, performance.now());
   populateCaixaIdle();
   loadRecent();
+  if (!prefersReducedMotion()) {
+    idleRafId = requestAnimationFrame(idleLoop);
+  }
 
   // Hook de prévia visual (apenas para captura de screenshots de validação)
-  window.__roletaPreview = function (mode, step) {
+  window.__roletaPreview = function (mode, step, sliceOverride) {
     stopTimers();
+    spinning = false;
+    winHighlightSlice = -1;
+    winFlashUntil = 0;
+    if (wheelWrap) wheelWrap.classList.remove("is-spinning", "is-win");
     setMode(mode || "roleta");
-    if (step === "qr") {
+
+    if (step === "midspin") {
+      spinning = true;
+      if (wheelWrap) wheelWrap.classList.add("is-spinning");
+      currentAngle = 1.92; // meio do giro com marquee ativo
+      drawWheel(currentAngle, performance.now());
+      triggerPointerTick();
+      showStep("qr");
+      if (qrCodeInput) qrCodeInput.value = "00020126580014br.gov.bcb.pix0136roleta-magnata-r1-preview";
+      if (qrCountdown) qrCountdown.textContent = "Pagamento confirmado!";
+      setMsg(qrMsg, "Pagamento caiu! Girando a Roleta do Magnata...", "ok");
+    } else if (step === "qr") {
       if (qrCodeInput) qrCodeInput.value = "00020126580014br.gov.bcb.pix0136roleta-magnata-r1-preview";
       if (qrCountdown) qrCountdown.textContent = "Expira em 29:52";
       setMsg(qrMsg, "Aguardando pagamento... quando cair, gira sozinho!", "ok");
@@ -565,16 +1183,22 @@
         caixaStrip.style.transform = "translateX(-920px)";
       }
     } else if (step === "result") {
-      var demoSlice = 3; // 1 DIA + 20% OFF
+      var demoSlice = typeof sliceOverride === "number" ? sliceOverride : 7; // padrão 15 DIAS ou outro slice
+      var sl = SLICES[demoSlice] || SLICES[7];
       var arc = (Math.PI * 2) / SLICES.length;
       currentAngle = (Math.PI * 2 - (demoSlice + 0.5) * arc);
-      drawWheel(currentAngle);
+      winHighlightSlice = demoSlice;
+      winFlashUntil = performance.now() + 3000;
+      if (wheelWrap) wheelWrap.classList.add("is-win");
+      drawWheel(currentAngle, performance.now());
+      triggerPointerLand();
+      launchConfetti(demoSlice);
       if (mode === "caixa" && caixaStrip) {
         var WIN_POS = 12;
         caixaStrip.style.transition = "none";
         caixaStrip.textContent = "";
         for (var i = 0; i < 20; i++) {
-          var s = i === WIN_POS ? SLICES[demoSlice] : SLICES[i % SLICES.length];
+          var s = i === WIN_POS ? sl : SLICES[i % SLICES.length];
           var c = buildCaixaCard(s);
           if (i === WIN_POS) c.classList.add("is-winner-slot", "is-landed");
           caixaStrip.appendChild(c);
@@ -584,13 +1208,15 @@
       }
       renderResult({
         prize_slice: demoSlice,
-        prize_label: "1 DIA + 20% OFF",
-        prize_days: 1,
+        prize_label: sl.label,
+        prize_days: sl.days,
         license_key: "MAGNATA-ROL1-2027-DEMO",
-        coupon_code: "MAG-8K2P-4Q9X",
-        coupon_percent: 20,
+        coupon_code: sl.coupon > 0 ? "MAG-8K2P-4Q9X" : "",
+        coupon_percent: sl.coupon || 0,
       });
     } else {
+      currentAngle = 0;
+      drawWheel(currentAngle, performance.now());
       showStep("form");
     }
   };

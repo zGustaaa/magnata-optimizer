@@ -857,30 +857,35 @@
     if (delta < 0) delta += Math.PI * 2;
 
     var reduced = prefersReducedMotion();
-    var totalSpin = reduced ? delta : (Math.PI * 2 * 6 + delta); // 6 voltas completas + parada exata
-    var duration = reduced ? 320 : 5400;
+    // O giro é o principal da roleta: mesmo com os efeitos do Windows desativados,
+    // a roda dá várias voltas, só que um pouco mais curta.
+    var totalSpin = Math.PI * 2 * (reduced ? 4 : 6) + delta;
+    var duration = reduced ? 4500 : 5400;
     var t0 = performance.now();
     var lastSepIdx = Math.floor(startAngle / arc);
+    var finished = false;
 
     function frame(now) {
-      var p = Math.min(1, (now - t0) / duration);
-      // easeOut suave (~5.4s com desaceleração bem natural)
-      var eased = reduced ? p : (1 - Math.pow(1 - p, 4.3));
+      if (finished) return;
+      var p = Math.max(0, Math.min(1, (now - t0) / duration));
+      // Desacelera suavemente até parar.
+      var eased = 1 - Math.pow(1 - p, 3);
       currentAngle = startAngle + totalSpin * eased;
 
-      if (!reduced) {
-        var sepIdx = Math.floor(currentAngle / arc);
-        if (sepIdx !== lastSepIdx) {
-          lastSepIdx = sepIdx;
-          playTick(1 - p);
-          triggerPointerTick();
-        }
+      var sepIdx = Math.floor(currentAngle / arc);
+      if (sepIdx !== lastSepIdx) {
+        lastSepIdx = sepIdx;
+        playTick(1 - p);
+        triggerPointerTick();
       }
 
       drawWheel(currentAngle, now);
       if (p < 1) {
         requestAnimationFrame(frame);
       } else {
+        finished = true;
+        clearTimeout(fallbackTimer);
+        currentAngle = startAngle + totalSpin;
         spinning = false;
         winHighlightSlice = sliceIdx;
         winFlashUntil = performance.now() + 2600;
@@ -896,6 +901,8 @@
         if (onDone) onDone();
       }
     }
+    // Se o navegador pausar os quadros (aba em segundo plano), conclui o giro.
+    var fallbackTimer = setTimeout(function () { frame(performance.now()); }, duration + 300);
     requestAnimationFrame(frame);
   }
 

@@ -1,7 +1,7 @@
 {
-  "version": "1.11.28",
-  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.28/MagnataOptimizer.zip",
-  "sha256": "81f951095f4834ffb8738f3099d17440f1d8165d30ba3e37ed28feace39ff1d3",
-  "notes": "Novidades da v1.11.28:\n• Teus ajustes continuam ligados depois de reiniciar o PC: tudo que tu ativar no Otimizador fica salvo e o app religa sozinho quando o Windows ligar.\n• Volta tudo pro original quando o plano acabar: enquanto a key tiver ativa (com 3 dias de carência offline), teus ajustes ficam firmes; se vencer, o app devolve tudo pro jeito que tava antes (ajustes, energia, DNS e placa de vídeo).\n• Detecção arrumada no Windows em português: energia no talo (sem duplicar plano), USB, placa de vídeo/SSD e rede conferem certinho.\n• Aviso claro no Otimizador mostrando que teus ajustes voltam sozinhos no boot.",
-  "releasedAt": "2027-01-02T08:34:54.892Z"
+  "version": "1.11.29",
+  "url": "https://github.com/zGustaaa/magnata-optimizer/releases/download/v1.11.29/MagnataOptimizer.zip",
+  "sha256": "dc8c831403c63d76ce9d213d75f5b1dab7453bc089190d692ee5f70b8dd47746",
+  "notes": "Novidades da v1.11.29:\n• Giro grátis na roleta: 1 por PC, resgata direto no app, sempre sai key de pelo menos 1 dia.\n• Botão \"Resgatar giro grátis\" no Painel e na tela de ativação: clica, pega teu código e cola na roleta ou na caixa do site.\n• Trocar de internet ou usar VPN não dá giro extra: é 1 por PC mesmo.",
+  "releasedAt": "2027-01-02T09:23:40.999Z"
 }

@@ -30,26 +30,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20270102b">
+  <link rel="stylesheet" href="styles.css?v=20270102c">
 </head>
-<body>
+<body class="app-shell" data-tab="inicio">
   <a class="skip-link" href="#conteudo">Pular pro conteúdo</a>
 
   <!-- Banner de indicação (?ref=CODE) — controlado pelo affiliate.js -->
   <div class="ref-banner" id="ref-banner-top" hidden role="status" aria-live="polite">
     <div class="container ref-banner__inner">
       <p class="ref-banner__text">Tu chegou pelo link de <strong class="ref-banner__code" id="ref-banner-top-code">—</strong> · tua key sai por <strong>R$ 14,99</strong> no Pix! Manda esse código com o comprovante pro <strong>gustamalandrex</strong>.</p>
-      <button class="btn btn--lime btn--sm" type="button" id="ref-banner-top-copy">Copiar código</button>
+      <button class="btn btn--lime btn--xs" type="button" id="ref-banner-top-copy">Copiar código</button>
     </div>
   </div>
 
-  <!-- TOPO / NAVBAR -->
+  <!-- TOPO / NAVBAR COM ABAS -->
   <header class="topbar" id="topo">
     <div class="container topbar__inner">
-      <a class="brand" href="#topo" aria-label="Magnata Optimizer — voltar pro topo">
+      <a class="brand" href="#inicio" data-tab-link="inicio" aria-label="Magnata Optimizer — ir pra aba Início">
         <picture>
           <source srcset="assets/icon-256.webp" type="image/webp">
-          <img class="brand__logo" src="assets/logo-256.png" alt="Ícone Magnata Optimizer" width="44" height="44">
+          <img class="brand__logo" src="assets/logo-256.png" alt="Ícone Magnata Optimizer" width="40" height="40">
         </picture>
         <span class="brand__text">
           <strong>MAGNATA</strong>
@@ -57,93 +57,118 @@
         </span>
       </a>
 
-      <nav class="nav" id="menu" aria-label="Navegação principal">
-        <a href="#perfis">Perfis</a>
-        <a href="#recursos">Recursos</a>
-        <a href="#hud-mira">HUD &amp; Mira</a>
-        <a href="#como-instalar">Instalar</a>
-        <a href="#comprar">Comprar</a>
-        <a href="#indique">Afiliados</a>
-        <a href="#depoimentos">Avaliações</a>
-        <a href="#faq">Dúvidas</a>
-        <a href="#recursos-novos">Novidades</a>
+      <nav class="nav" id="menu" role="tablist" aria-label="Abas do site">
+        <a class="nav__link is-active" href="#inicio" role="tab" id="tab-inicio" data-tab="inicio" aria-controls="inicio" aria-selected="true" tabindex="0">
+          <span class="nav__link-face">Início</span>
+        </a>
+        <a class="nav__link" href="#perfis" role="tab" id="tab-perfis" data-tab="perfis" aria-controls="perfis" aria-selected="false" tabindex="-1">
+          <span class="nav__link-face">Perfis</span>
+        </a>
+        <a class="nav__link" href="#recursos" role="tab" id="tab-recursos" data-tab="recursos" aria-controls="recursos" aria-selected="false" tabindex="-1">
+          <span class="nav__link-face">Recursos</span>
+        </a>
+        <a class="nav__link" href="#hud-mira" role="tab" id="tab-hud-mira" data-tab="hud-mira" aria-controls="hud-mira" aria-selected="false" tabindex="-1">
+          <span class="nav__link-face">HUD &amp; Mira</span>
+        </a>
+        <a class="nav__link" href="#como-instalar" role="tab" id="tab-como-instalar" data-tab="como-instalar" aria-controls="como-instalar" aria-selected="false" tabindex="-1">
+          <span class="nav__link-face">Instalar</span>
+        </a>
+        <a class="nav__link" href="#comprar" role="tab" id="tab-comprar" data-tab="comprar" aria-controls="comprar" aria-selected="false" tabindex="-1">
+          <span class="nav__link-face">Comprar</span>
+        </a>
+        <a class="nav__link nav__link--aff" href="#indique" role="tab" id="tab-indique" data-tab="indique" aria-controls="indique" aria-selected="false" tabindex="-1" aria-label="Afiliados — Ganhe R$ 5">
+          <span class="nav-badge" aria-hidden="true">Ganhe R$ 5</span>
+          <span class="nav__link-face"><span class="nav__label">Afiliados</span></span>
+        </a>
+        <a class="nav__link nav__link--fire" href="#depoimentos" role="tab" id="tab-depoimentos" data-tab="depoimentos" aria-controls="depoimentos" aria-selected="false" tabindex="-1" aria-label="Avaliações">
+          <span class="nav__link-face">
+            <span class="nav__flames" aria-hidden="true"></span>
+            <span class="nav__fire-ico" aria-hidden="true">🔥</span>
+            <span class="nav__label">Avaliações</span>
+          </span>
+        </a>
+        <a class="nav__link" href="#faq" role="tab" id="tab-faq" data-tab="faq" aria-controls="faq" aria-selected="false" tabindex="-1">
+          <span class="nav__link-face">Dúvidas</span>
+        </a>
+        <a class="nav__link" href="#recursos-novos" role="tab" id="tab-recursos-novos" data-tab="recursos-novos" aria-controls="recursos-novos" aria-selected="false" tabindex="-1">
+          <span class="nav__link-face">Novidades</span>
+        </a>
       </nav>
 
       <div class="topbar__actions">
-        <a class="btn btn--lime btn--sm" href="#download">Baixar grátis</a>
-        <button class="menu-btn" type="button" id="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
-          <span></span><span></span><span></span>
-        </button>
+        <a class="btn btn--lime btn--sm topbar__dl" href="#download" role="tab" id="tab-download" data-tab="download" aria-controls="download" aria-selected="false" tabindex="-1">Baixar grátis</a>
       </div>
     </div>
   </header>
 
-  <main id="conteudo">
+  <main id="conteudo" class="tab-stage">
 
-    <!-- ==================== HERO ==================== -->
-    <section class="hero halftone-bg" id="inicio" aria-labelledby="hero-title">
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <span class="sticker sticker--lime">MTA:SA 1.6 · GTA RP · WINDOWS 10/11</span>
-          <h1 class="hero__title" id="hero-title">
-            DEIXA O PC <span class="text-lime">VOANDO</span> E TIRA O LAG DO MTA!
-          </h1>
-          <p class="hero__lead">
-            Feito na medida pra quem joga <strong>MTA:SA 1.6 e GTA RP</strong> — e ainda dá aquele gás no Windows inteiro e nos teus outros jogos. Tudo em português direto ao ponto, sem mexer nos arquivos do servidor e com botão <strong>“Voltar como tava”</strong> pra qualquer ajuste.
-          </p>
+    <!-- ==================== ABA 1: INÍCIO (HERO) ==================== -->
+    <section class="tab-panel hero halftone-bg is-active" id="inicio" role="tabpanel" aria-labelledby="tab-inicio">
+      <div class="tab-panel__inner hero__wrap">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <span class="sticker sticker--lime">MTA:SA 1.6 · GTA RP · WINDOWS 10/11</span>
+            <h1 class="hero__title" id="hero-title">
+              DEIXA O PC <span class="text-lime">VOANDO</span> E TIRA O LAG DO MTA!
+            </h1>
+            <p class="hero__lead">
+              Feito na medida pra quem joga <strong>MTA:SA 1.6 e GTA RP</strong> — e ainda dá aquele gás no Windows inteiro e nos teus outros jogos. Tudo em português direto ao ponto, sem mexer nos arquivos do servidor e com botão <strong>“Voltar como tava”</strong> pra qualquer ajuste.
+            </p>
 
-          <div class="hero__ctas">
-            <a class="btn btn--lime btn--lg" href="https://github.com/zGustaaa/magnata-optimizer/releases/latest/download/MagnataOptimizer.zip" target="_blank" rel="noopener noreferrer">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-              Baixar grátis (v1.11.22)
-            </a>
-            <a class="btn btn--dark btn--lg" href="#comprar">
-              Pegar key · R$ 16,99/30 dias
-            </a>
+            <div class="hero__ctas">
+              <a class="btn btn--lime btn--lg" href="https://github.com/zGustaaa/magnata-optimizer/releases/latest/download/MagnataOptimizer.zip" target="_blank" rel="noopener noreferrer">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                Baixar grátis (v1.11.22)
+              </a>
+              <a class="btn btn--dark btn--lg" href="#comprar">
+                Pegar key · R$ 16,99/30 dias
+              </a>
+            </div>
+
+            <ul class="hero__pills" aria-label="Destaques rápidos">
+              <li>✓ 100% no teu PC</li>
+              <li>✓ Volta como tava num clique</li>
+              <li>✓ Aguenta 3 dias sem internet</li>
+              <li>✓ Atualiza sozinho</li>
+            </ul>
           </div>
 
-          <ul class="hero__pills" aria-label="Destaques rápidos">
-            <li>✓ 100% no teu PC</li>
-            <li>✓ Volta como tava num clique</li>
-            <li>✓ Aguenta 3 dias sem internet</li>
-            <li>✓ Atualiza sozinho</li>
-          </ul>
+          <div class="hero__art">
+            <div class="comic-frame">
+              <span class="comic-frame__tag">VISUAL NOVO!</span>
+              <picture>
+                <source srcset="assets/banner-gamer-sm.webp 720w, assets/banner-gamer.webp 1280w" sizes="(max-width: 768px) 94vw, 600px" type="image/webp">
+                <img src="assets/banner-gamer.jpg" alt="Mascote do Magnata Optimizer com boné, óculos escuros e corrente de ouro ao lado de um PC gamer verde neon" width="1280" height="720" fetchpriority="high">
+              </picture>
+              <div class="comic-frame__caption">
+                <span><strong>Painel completo</strong> · Otimizador, MTA, Clock, RAM, Disco, HUD &amp; 28 Miras</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="hero__art">
-          <div class="comic-frame">
-            <span class="comic-frame__tag">VISUAL NOVO!</span>
-            <picture>
-              <source srcset="assets/banner-gamer-sm.webp 720w, assets/banner-gamer.webp 1280w" sizes="(max-width: 768px) 94vw, 600px" type="image/webp">
-              <img src="assets/banner-gamer.jpg" alt="Mascote do Magnata Optimizer com boné, óculos escuros e corrente de ouro ao lado de um PC gamer verde neon" width="1280" height="720" fetchpriority="high">
-            </picture>
-            <div class="comic-frame__caption">
-              <span><strong>Painel completo</strong> · Otimizador, MTA, Clock, RAM, Disco, HUD &amp; 28 Miras</span>
-            </div>
+        <!-- FAIXA VELOCIDADE -->
+        <div class="speed-strip" aria-hidden="true">
+          <div class="speed-strip__track">
+            <span>⚡ PERFIS DE 1 CLIQUE</span>
+            <span>🎯 28 MIRAS + CHROMA</span>
+            <span>🚀 NÚCLEO TURBO PRO MTA</span>
+            <span>📊 HUD DE FPS (F8)</span>
+            <span>🧹 LIMPEZA DE RAM &amp; DISCO</span>
+            <span>↩️ VOLTAR COMO TAVA</span>
+            <span>⚡ PERFIS DE 1 CLIQUE</span>
+            <span>🎯 28 MIRAS + CHROMA</span>
+            <span>🚀 NÚCLEO TURBO PRO MTA</span>
+            <span>📊 HUD DE FPS (F8)</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FAIXA VELOCIDADE -->
-    <div class="speed-strip" aria-hidden="true">
-      <div class="speed-strip__track">
-        <span>⚡ PERFIS DE 1 CLIQUE</span>
-        <span>🎯 28 MIRAS + CHROMA</span>
-        <span>🚀 NÚCLEO TURBO PRO MTA</span>
-        <span>📊 HUD DE FPS (F8)</span>
-        <span>🧹 LIMPEZA DE RAM &amp; DISCO</span>
-        <span>↩️ VOLTAR COMO TAVA</span>
-        <span>⚡ PERFIS DE 1 CLIQUE</span>
-        <span>🎯 28 MIRAS + CHROMA</span>
-        <span>🚀 NÚCLEO TURBO PRO MTA</span>
-        <span>📊 HUD DE FPS (F8)</span>
-      </div>
-    </div>
-
-    <!-- ==================== PERFIS DE 1 CLIQUE ==================== -->
-    <section class="section" id="perfis" aria-labelledby="perfis-title">
-      <div class="container">
+    <!-- ==================== ABA 2: PERFIS DE 1 CLIQUE ==================== -->
+    <section class="tab-panel section halftone-bg-soft" id="perfis" role="tabpanel" aria-labelledby="tab-perfis" hidden>
+      <div class="container tab-panel__inner">
         <div class="section__head">
           <span class="sticker">PASSO 1 · SEM ENROLAÇÃO</span>
           <h2 id="perfis-title">5 perfis prontos num clique</h2>
@@ -184,10 +209,10 @@
       </div>
     </section>
 
-    <!-- ==================== RECURSOS REAIS DO APP ==================== -->
-    <section class="section section--alt halftone-bg-soft" id="recursos" aria-labelledby="recursos-title">
-      <div class="container">
-        <div class="section__head">
+    <!-- ==================== ABA 3: RECURSOS REAIS DO APP ==================== -->
+    <section class="tab-panel section section--alt halftone-bg-soft" id="recursos" role="tabpanel" aria-labelledby="tab-recursos" hidden>
+      <div class="container tab-panel__inner">
+        <div class="section__head section__head--tight">
           <span class="sticker sticker--lime">TUDO NUM PAINEL SÓ</span>
           <h2 id="recursos-title">O que tem dentro do Magnata</h2>
           <p class="section__sub">Cada coisa no seu lugar, sem opção repetida e sem papo complicado. Tudo salva cópia antes de mudar pra tu poder voltar quando quiser.</p>
@@ -197,8 +222,10 @@
         <div class="comic-card comic-card--lime mta-spotlight" id="mta">
           <div class="mta-spotlight__head">
             <span class="sticker sticker--hot">ABA EXCLUSIVA · MTA:SA 1.6</span>
-            <h3>Foco pesado no MTA e no GTA RP</h3>
-            <p>Ferramentas feitas de verdade pro cliente do MTA:SA 1.6 — cada ajuste guarda sua própria cópia, então desfazer um não apaga os outros.</p>
+            <div>
+              <h3>Foco pesado no MTA e no GTA RP</h3>
+              <p>Ferramentas feitas de verdade pro cliente do MTA:SA 1.6 — cada ajuste guarda sua própria cópia, então desfazer um não apaga os outros.</p>
+            </div>
           </div>
           <ul class="mta-list">
             <li>
@@ -226,37 +253,37 @@
 
         <!-- GRADE DAS OUTRAS ABAS -->
         <div class="features-grid">
-          <article class="comic-card">
+          <article class="comic-card feature-card">
             <span class="card-tag">ABA RAM</span>
             <h3>Memória RAM &amp; “Recém-ligado”</h3>
             <p>Limpa memória presa que outros programas esquecem aberta. E o modo <strong>Deixar zerado igual recém-ligado</strong> mostra a lista antes de fechar qualquer coisa — nada fecha sem tu confirmar.</p>
           </article>
 
-          <article class="comic-card">
+          <article class="comic-card feature-card">
             <span class="card-tag">ABA DISCO</span>
             <h3>Tira o Disco de 100%</h3>
             <p>Mostra ao vivo qual programa tá esmagando teu HD ou SSD agora, com ajustes seguros pra segurar pré-carregamento, pausar busca do Windows e cortar envio de atualização.</p>
           </article>
 
-          <article class="comic-card">
+          <article class="comic-card feature-card">
             <span class="card-tag">ABA CLOCK</span>
             <h3>Gás no Processador (sem overclock)</h3>
             <p>Lê a velocidade real de cada núcleo do processador, mostra a comparação <strong>Antes → Depois</strong> de verdade e destrava os núcleos dormindo sem arriscar tua máquina.</p>
           </article>
 
-          <article class="comic-card">
+          <article class="comic-card feature-card">
             <span class="card-tag">ABA LIMPEZA</span>
             <h3>Limpeza Completa em 2 níveis</h3>
             <p>Varre sujeira temporária do PC no nível seguro e tem limpeza de arquivos antigos por idade pra liberar espaço sem apagar tuas coisas importantes.</p>
           </article>
 
-          <article class="comic-card">
+          <article class="comic-card feature-card">
             <span class="card-tag">ABA SAÚDE</span>
             <h3>Saúde e Reparo do PC</h3>
             <p>Dá um confere nos arquivos do Windows e conserta o que tiver quebrado num clique. O reparo de arquivos funciona até <strong>100% sem internet</strong>.</p>
           </article>
 
-          <article class="comic-card">
+          <article class="comic-card feature-card">
             <span class="card-tag">SEGURANÇA &amp; CONTROLE</span>
             <h3>Histórico, Backup &amp; Auto-Update</h3>
             <p>Tudo que tu mexeu fica anotado na aba <strong>Histórico</strong> com botão <strong>Voltar como tava</strong>. O app atualiza sozinho ao abrir e tua licença aguenta até <strong>3 dias offline</strong>.</p>
@@ -265,9 +292,9 @@
       </div>
     </section>
 
-    <!-- ==================== HUD & 28 MIRAS ==================== -->
-    <section class="section" id="hud-mira" aria-labelledby="hud-mira-title">
-      <div class="container">
+    <!-- ==================== ABA 4: HUD & 28 MIRAS ==================== -->
+    <section class="tab-panel section halftone-bg-soft" id="hud-mira" role="tabpanel" aria-labelledby="tab-hud-mira" hidden>
+      <div class="container tab-panel__inner">
         <div class="section__head">
           <span class="sticker">DENTRO DO JOGO</span>
           <h2 id="hud-mira-title">HUD de FPS + 28 Miras na tela</h2>
@@ -280,7 +307,6 @@
             <span class="card-tag">ABA HUD · ATALHO F8</span>
             <h3>Contador de FPS fininho no topo</h3>
             <p>Mostra o que importa sem tampar tua visão: <strong>FPS real</strong>, <strong>tempo de quadro (ms)</strong> e <strong>1% low</strong>. Dá pra escolher a transparência, arrastar pro canto que preferir e ligar ou esconder na hora apertando <kbd>F8</kbd>.</p>
-
             <div class="hud-mock" aria-label="Exemplo ilustrativo do visual do HUD">
               <span class="hud-mock__badge">EXEMPLO VISUAL DO HUD</span>
               <div class="hud-bar">
@@ -340,9 +366,9 @@
       </div>
     </section>
 
-    <!-- ==================== REQUISITOS + PASSO A PASSO ==================== -->
-    <section class="section section--alt" id="como-instalar" aria-labelledby="instalar-title">
-      <div class="container">
+    <!-- ==================== ABA 5: INSTALAR + REQUISITOS ==================== -->
+    <section class="tab-panel section section--alt" id="como-instalar" role="tabpanel" aria-labelledby="tab-como-instalar" hidden>
+      <div class="container tab-panel__inner">
         <div class="section__head">
           <span class="sticker">RAPIDINHO DE USAR</span>
           <h2 id="instalar-title">Como instalar e ativar</h2>
@@ -386,9 +412,9 @@
       </div>
     </section>
 
-    <!-- ==================== DOWNLOAD + COMPRAR KEY ==================== -->
-    <section class="section halftone-bg-soft" id="download" aria-labelledby="download-title">
-      <div class="container">
+    <!-- ==================== ABA 6: DOWNLOAD ==================== -->
+    <section class="tab-panel section halftone-bg-soft" id="download" role="tabpanel" aria-labelledby="tab-download" hidden>
+      <div class="container tab-panel__inner tab-panel__inner--center">
         <div class="comic-card comic-card--lime download-panel">
           <div class="download-panel__copy">
             <span class="sticker sticker--hot">DOWNLOAD OFICIAL · v1.11.22</span>
@@ -413,24 +439,24 @@
       </div>
     </section>
 
-    <!-- ==================== COMPRAR KEY & PIX ==================== -->
-    <section class="section section--alt" id="comprar" aria-labelledby="comprar-title">
-      <div class="container">
+    <!-- ==================== ABA 7: COMPRAR KEY & PIX ==================== -->
+    <section class="tab-panel section section--alt" id="comprar" role="tabpanel" aria-labelledby="tab-comprar" hidden>
+      <div class="container tab-panel__inner">
         <div class="ref-banner ref-banner--inline" id="ref-banner-buy" hidden role="status" aria-live="polite">
           <div class="ref-banner__inner">
             <p class="ref-banner__text">Indicado por <strong class="ref-banner__code" id="ref-banner-buy-code">—</strong> · preço atualizado pra <strong>R$ 14,99</strong> no Pix! Manda esse código com o comprovante pro <strong>gustamalandrex</strong>.</p>
-            <button class="btn btn--lime btn--sm" type="button" id="ref-banner-buy-copy">Copiar código</button>
+            <button class="btn btn--lime btn--xs" type="button" id="ref-banner-buy-copy">Copiar código</button>
           </div>
         </div>
 
-        <div class="section__head">
+        <div class="section__head section__head--tight">
           <span class="sticker sticker--lime">GARANTA TUA KEY</span>
           <h2 id="comprar-title">Comprar a key</h2>
-          <p class="section__sub">Paga no Pix pelo QR code aqui embaixo e manda o comprovante no Discord — ou chama um de nós direto no Discord e cola no servidor <strong>Tudo Por KK</strong>.</p>
+          <p class="section__sub">Paga no Pix pelo QR code aqui do lado e manda o comprovante no Discord — ou chama um de nós direto no Discord e cola no servidor <strong>Tudo Por KK</strong>.</p>
         </div>
 
-        <div class="buy-grid">
-          <!-- PREÇO -->
+        <div class="buy-bento">
+          <!-- COLUNA 1: PREÇO -->
           <div class="comic-card comic-card--lime price-card">
             <div class="price-card__top">
               <span class="sticker sticker--hot">PREÇO JUSTO</span>
@@ -448,217 +474,226 @@
             </ul>
           </div>
 
-          <!-- CONTATO DISCORD -->
-          <div class="comic-card discord-card">
-            <div class="discord-card__head">
-              <svg class="discord-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 5.3A17 17 0 0 0 15.4 4l-.5 1a15.6 15.6 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.1 1.3C1.9 9.2 1.2 13 1.5 16.8a17 17 0 0 0 5.1 2.6l1-1.6a10.8 10.8 0 0 1-1.6-.8l.4-.3a12.2 12.2 0 0 0 11.2 0l.4.3a10.8 10.8 0 0 1-1.6.8l1 1.6a17 17 0 0 0 5.1-2.6c.4-4.4-.7-8.2-3-11.5ZM8.5 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
-              <div>
-                <h3>Chama no Discord pra pegar tua key</h3>
-                <p>Adiciona um de nós ou entra direto no servidor oficial:</p>
+          <!-- COLUNA 2: DISCORD + CÓDIGO DE INDICAÇÃO -->
+          <div class="buy-mid-col">
+            <div class="comic-card discord-card">
+              <div class="discord-card__head">
+                <svg class="discord-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 5.3A17 17 0 0 0 15.4 4l-.5 1a15.6 15.6 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.1 1.3C1.9 9.2 1.2 13 1.5 16.8a17 17 0 0 0 5.1 2.6l1-1.6a10.8 10.8 0 0 1-1.6-.8l.4-.3a12.2 12.2 0 0 0 11.2 0l.4.3a10.8 10.8 0 0 1-1.6.8l1 1.6a17 17 0 0 0 5.1-2.6c.4-4.4-.7-8.2-3-11.5ZM8.5 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
+                <div>
+                  <h3>Chama no Discord pra pegar tua key</h3>
+                  <p>Adiciona um de nós ou entra direto no servidor oficial:</p>
+                </div>
+              </div>
+
+              <div class="contact-list">
+                <div class="contact-row">
+                  <span class="contact-row__name">gustamalandrex</span>
+                  <button class="btn btn--dark btn--xs copy-btn" type="button" data-copy="gustamalandrex" aria-label="Copiar usuário gustamalandrex">Copiar</button>
+                </div>
+                <div class="contact-row">
+                  <span class="contact-row__name">silva666157</span>
+                  <button class="btn btn--dark btn--xs copy-btn" type="button" data-copy="silva666157" aria-label="Copiar usuário silva666157">Copiar</button>
+                </div>
+              </div>
+
+              <a class="btn btn--discord btn--full btn--sm" href="https://discord.gg/R8ThqGhSg" target="_blank" rel="noopener noreferrer">
+                Entrar no servidor “Tudo Por KK”
+              </a>
+
+              <p class="discord-card__foot">Já pagou no Pix? Manda o comprovante no Discord pro <strong>gustamalandrex</strong> que a key sai na sequência.</p>
+              <p class="sr-only" role="status" aria-live="polite" id="copy-status"></p>
+            </div>
+
+            <form class="comic-card ref-apply" id="buy-ref-form" novalidate>
+              <div class="ref-apply__head">
+                <label class="ref-apply__label" for="buy-ref-input">Tem código de amigo ou afiliado? (opcional)</label>
+                <p class="ref-apply__hint">Coloca o código aqui pra pagar <strong>R$ 14,99</strong> no Pix em vez de R$ 16,99. Se entrou pelo link de indicação, já vem preenchido sozinho.</p>
+              </div>
+              <div class="ref-apply__row">
+                <input class="field-input" id="buy-ref-input" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Ex: ABC2345" aria-label="Código de quem te indicou">
+                <button class="btn btn--lime btn--xs" type="submit" id="buy-ref-apply">Aplicar</button>
+                <button class="btn btn--dark btn--xs" type="button" id="buy-ref-clear" hidden>Remover</button>
+              </div>
+              <p class="form-msg" id="buy-ref-msg" role="status" aria-live="polite"></p>
+              <div class="ref-apply__discord" id="buy-ref-discord-wrap" hidden>
+                <button class="btn btn--dark btn--xs" type="button" id="buy-ref-copy-discord">Copiar mensagem com código pro Discord</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- COLUNA 3: PIX CARD -->
+          <div class="comic-card pix-card" id="pix">
+            <div class="pix-card__top">
+              <div class="pix-card__qr">
+                <img id="pix-qr-img" src="assets/pix-qr.png" width="588" height="588" loading="lazy" alt="QR code Pix de R$ 16,99 do Magnata Optimizer">
+                <p class="pix-card__amount">Pix <strong id="pix-amount-value">R$ 16,99</strong></p>
+              </div>
+              <div class="pix-card__steps-col">
+                <span class="sticker">PAGAMENTO NO PIX</span>
+                <h3>Paga no Pix e recebe tua key</h3>
+                <ol class="pix-steps">
+                  <li><span>1</span><p>Paga os <strong id="pix-step1-price">R$ 16,99</strong> no Pix (QR ou copia e cola).</p></li>
+                  <li><span>2</span><p id="pix-step2-text">Manda o comprovante no Discord pro <strong>gustamalandrex</strong>.</p></li>
+                  <li><span>3</span><p>Recebe tua key e ativa no app.</p></li>
+                </ol>
               </div>
             </div>
-
-            <div class="contact-row">
-              <span class="contact-row__name">gustamalandrex</span>
-              <button class="btn btn--dark btn--xs copy-btn" type="button" data-copy="gustamalandrex" aria-label="Copiar usuário gustamalandrex">Copiar</button>
+            <p class="pix-ref" id="pix-ref-note">Veio por um amigo ou afiliado? Coloca o código ao lado pra liberar o Pix de <strong>R$ 14,99</strong> na hora.</p>
+            <div class="pix-copy-wrap">
+              <label class="field-label" for="pix-code">Pix copia e cola</label>
+              <div class="pix-copy-row">
+                <input class="field-input pix-code-input" id="pix-code" type="text" readonly spellcheck="false" value="00020126330014br.gov.bcb.pix011120271291702520400005303986540516.995802BR5917MAGNATA OPTIMIZER6009SAO PAULO62070503***630414FF" aria-label="Código Pix copia e cola">
+                <button class="btn btn--lime btn--xs" type="button" id="pix-copy">Copiar código Pix</button>
+              </div>
+              <p class="form-msg" id="pix-msg" role="status" aria-live="polite"></p>
             </div>
-            <div class="contact-row">
-              <span class="contact-row__name">silva666157</span>
-              <button class="btn btn--dark btn--xs copy-btn" type="button" data-copy="silva666157" aria-label="Copiar usuário silva666157">Copiar</button>
-            </div>
-
-            <a class="btn btn--discord btn--full" href="https://discord.gg/R8ThqGhSg" target="_blank" rel="noopener noreferrer">
-              Entrar no servidor “Tudo Por KK”
-            </a>
-
-            <p class="discord-card__foot">Já pagou no Pix? Manda o comprovante no Discord pro <strong>gustamalandrex</strong> que a key sai na sequência.</p>
-            <p class="sr-only" role="status" aria-live="polite" id="copy-status"></p>
-          </div>
-        </div>
-
-        <!-- CAMPO DE CÓDIGO DE INDICAÇÃO -->
-        <form class="comic-card ref-apply" id="buy-ref-form" novalidate>
-          <div class="ref-apply__head">
-            <label class="ref-apply__label" for="buy-ref-input">Tem código de amigo ou afiliado? (opcional)</label>
-            <p class="ref-apply__hint">Coloca o código aqui pra pagar <strong>R$ 14,99</strong> no Pix em vez de R$ 16,99. Se entrou pelo link de indicação, já vem preenchido sozinho.</p>
-          </div>
-          <div class="ref-apply__row">
-            <input class="field-input" id="buy-ref-input" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Ex: ABC2345" aria-label="Código de quem te indicou">
-            <button class="btn btn--lime btn--sm" type="submit" id="buy-ref-apply">Aplicar código</button>
-            <button class="btn btn--dark btn--sm" type="button" id="buy-ref-clear" hidden>Remover</button>
-          </div>
-          <p class="form-msg" id="buy-ref-msg" role="status" aria-live="polite"></p>
-          <div class="ref-apply__discord" id="buy-ref-discord-wrap" hidden>
-            <button class="btn btn--dark btn--sm" type="button" id="buy-ref-copy-discord">Copiar mensagem com código pro Discord</button>
-          </div>
-        </form>
-
-        <!-- PIX CARD -->
-        <div class="comic-card pix-card" id="pix">
-          <div class="pix-card__qr">
-            <img id="pix-qr-img" src="assets/pix-qr.png" width="588" height="588" loading="lazy" alt="QR code Pix de R$ 16,99 do Magnata Optimizer">
-            <p class="pix-card__amount">Pix <strong id="pix-amount-value">R$ 16,99</strong></p>
-          </div>
-          <div class="pix-card__info">
-            <span class="sticker">PAGAMENTO NO PIX</span>
-            <h3>Paga no Pix e recebe tua key</h3>
-            <ol class="pix-steps">
-              <li><span>1</span><p>Paga os <strong id="pix-step1-price">R$ 16,99</strong> no Pix (escaneia o QR ou usa o copia e cola).</p></li>
-              <li><span>2</span><p id="pix-step2-text">Manda o comprovante no Discord pro <strong>gustamalandrex</strong>.</p></li>
-              <li><span>3</span><p>Recebe tua key e ativa no app.</p></li>
-            </ol>
-            <p class="pix-ref" id="pix-ref-note">Veio por um amigo ou afiliado? Coloca o código ali em cima pra liberar o Pix de <strong>R$ 14,99</strong> na hora.</p>
-            <label class="field-label" for="pix-code">Pix copia e cola</label>
-            <div class="pix-copy-row">
-              <input class="field-input pix-code-input" id="pix-code" type="text" readonly spellcheck="false" value="00020126330014br.gov.bcb.pix011120271291702520400005303986540516.995802BR5917MAGNATA OPTIMIZER6009SAO PAULO62070503***630414FF" aria-label="Código Pix copia e cola">
-              <button class="btn btn--lime btn--sm" type="button" id="pix-copy">Copiar código Pix</button>
-            </div>
-            <p class="form-msg" id="pix-msg" role="status" aria-live="polite"></p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== INDIQUE E GANHE / AFILIADOS ==================== -->
-    <section class="section halftone-bg-soft" id="indique" aria-labelledby="indique-title">
-      <div class="container">
-        <div class="section__head">
+    <!-- ==================== ABA 8: INDIQUE E GANHE / AFILIADOS ==================== -->
+    <section class="tab-panel section halftone-bg-soft" id="indique" role="tabpanel" aria-labelledby="tab-indique" hidden>
+      <div class="container tab-panel__inner">
+        <div class="section__head section__head--tight">
           <span class="sticker sticker--hot">R$ 5 + 7 DIAS GRÁTIS POR VENDA</span>
           <h2 id="indique-title">Indique amigos e ganhe grana + dias</h2>
           <p class="section__sub">Teu amigo paga só <strong>R$ 14,99</strong> usando teu link ou código, e tu leva <strong>R$ 5 + 7 dias grátis</strong> a cada compra confirmada. Sem aprovação demorada!</p>
         </div>
 
-        <ol class="steps-grid steps-grid--compact">
-          <li class="comic-card step-card">
-            <span class="step-num">1</span>
-            <h3>Cria tua conta grátis</h3>
-            <p>Faz teu cadastro aqui embaixo em segundos e já pega teu link exclusivo.</p>
-          </li>
-          <li class="comic-card step-card">
-            <span class="step-num">2</span>
-            <h3>Manda pra rapaziada</h3>
-            <p>Divulga no Discord, WhatsApp, live ou grupo de MTA/RP.</p>
-          </li>
-          <li class="comic-card step-card">
-            <span class="step-num">3</span>
-            <h3>Teu amigo paga menos</h3>
-            <p>Quem entra pelo teu link já vê o Pix com desconto: <strong>R$ 14,99</strong>.</p>
-          </li>
-          <li class="comic-card step-card">
-            <span class="step-num">4</span>
-            <h3>Tu fatura</h3>
-            <p>Comprou com teu código? Entra <strong>+R$ 5</strong> e <strong>+7 dias grátis</strong> direto no teu painel.</p>
-          </li>
-        </ol>
+        <div class="aff-split">
+          <ol class="steps-grid steps-grid--2x2">
+            <li class="comic-card step-card">
+              <span class="step-num">1</span>
+              <h3>Cria tua conta grátis</h3>
+              <p>Faz teu cadastro aqui do lado em segundos e já pega teu link exclusivo.</p>
+            </li>
+            <li class="comic-card step-card">
+              <span class="step-num">2</span>
+              <h3>Manda pra rapaziada</h3>
+              <p>Divulga no Discord, WhatsApp, live ou grupo de MTA/RP.</p>
+            </li>
+            <li class="comic-card step-card">
+              <span class="step-num">3</span>
+              <h3>Teu amigo paga menos</h3>
+              <p>Quem entra pelo teu link já vê o Pix com desconto: <strong>R$ 14,99</strong>.</p>
+            </li>
+            <li class="comic-card step-card">
+              <span class="step-num">4</span>
+              <h3>Tu fatura</h3>
+              <p>Comprou com teu código? Entra <strong>+R$ 5</strong> e <strong>+7 dias grátis</strong> direto no teu painel.</p>
+            </li>
+          </ol>
 
-        <!-- ÁREA DE AFILIADOS (IDs preservados pro affiliate.js) -->
-        <div class="comic-card aff-card" id="afiliado">
-          <div id="aff-entry">
-            <span class="sticker sticker--lime">ÁREA DE AFILIADOS</span>
-            <h3 class="aff-card__title">Pega teu link exclusivo agora</h3>
-            <p class="aff-card__sub">Cria tua conta de afiliado em segundos e já sai com link pronto + mensagens prontas pra mandar pra galera.</p>
-            <div class="aff-entry__actions">
-              <button class="btn btn--lime" type="button" id="aff-open-login">Sou afiliado / Entrar</button>
-              <button class="btn btn--dark" type="button" id="aff-open-signup">Quero ser afiliado (criar conta)</button>
-            </div>
-          </div>
-
-          <div id="aff-auth" hidden>
-            <div class="aff-tabs" role="tablist" aria-label="Acesso de afiliado">
-              <button class="aff-tab is-active" type="button" role="tab" id="aff-tab-login" aria-selected="true">Entrar</button>
-              <button class="aff-tab" type="button" role="tab" id="aff-tab-signup" aria-selected="false">Criar conta grátis</button>
-            </div>
-
-            <form id="aff-login-form" class="stack-form" novalidate>
-              <label class="field-label" for="aff-login-email">E-mail</label>
-              <input class="field-input" id="aff-login-email" type="email" maxlength="120" autocomplete="email" placeholder="seu@email.com" required>
-              <label class="field-label" for="aff-login-pass">Senha</label>
-              <input class="field-input" id="aff-login-pass" type="password" maxlength="128" autocomplete="current-password" placeholder="Sua senha" required>
-              <button class="btn btn--lime" type="submit">Entrar no painel</button>
-              <p class="form-msg" id="aff-login-msg" role="status" aria-live="polite"></p>
-            </form>
-
-            <form id="aff-signup-form" class="stack-form" hidden novalidate>
-              <label class="field-label" for="aff-signup-name">Seu nome ou apelido</label>
-              <input class="field-input" id="aff-signup-name" type="text" maxlength="60" autocomplete="name" placeholder="Ex: Lucas RP" required>
-              <label class="field-label" for="aff-signup-email">E-mail (usado pra entrar)</label>
-              <input class="field-input" id="aff-signup-email" type="email" maxlength="120" autocomplete="email" placeholder="seu@email.com" required>
-              <label class="field-label" for="aff-signup-pass">Crie uma senha (mínimo 6 caracteres)</label>
-              <input class="field-input" id="aff-signup-pass" type="password" maxlength="128" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required>
-              <label class="field-label" for="aff-signup-pix">Chave Pix pra receber (opcional)</label>
-              <input class="field-input" id="aff-signup-pix" type="text" maxlength="120" autocomplete="off" placeholder="CPF, e-mail, telefone ou chave aleatória">
-              <button class="btn btn--lime" type="submit">Criar conta e entrar</button>
-              <p class="form-msg" id="aff-signup-msg" role="status" aria-live="polite"></p>
-            </form>
-          </div>
-
-          <div id="aff-dash" hidden>
-            <div class="aff-dash__head">
-              <div>
-                <span class="sticker sticker--lime">PAINEL DO AFILIADO</span>
-                <h3 class="aff-card__title">Salve, <span id="aff-name">Afiliado</span>!</h3>
-              </div>
-              <div class="aff-dash__btns">
-                <button class="btn btn--dark btn--xs" type="button" id="aff-refresh">Atualizar</button>
-                <button class="btn btn--dark btn--xs" type="button" id="aff-logout">Sair</button>
+          <!-- ÁREA DE AFILIADOS (IDs preservados pro affiliate.js) -->
+          <div class="comic-card aff-card inner-scroll" id="afiliado">
+            <div id="aff-entry">
+              <span class="sticker sticker--lime">ÁREA DE AFILIADOS</span>
+              <h3 class="aff-card__title">Pega teu link exclusivo agora</h3>
+              <p class="aff-card__sub">Cria tua conta de afiliado em segundos e já sai com link pronto + mensagens prontas pra mandar pra galera.</p>
+              <div class="aff-entry__actions">
+                <button class="btn btn--lime" type="button" id="aff-open-login">Sou afiliado / Entrar</button>
+                <button class="btn btn--dark" type="button" id="aff-open-signup">Quero ser afiliado (criar conta)</button>
               </div>
             </div>
 
-            <div class="aff-share">
-              <label class="field-label" for="aff-link">Teu link exclusivo de indicação</label>
-              <div class="aff-share__row">
-                <input class="field-input" id="aff-link" type="text" readonly spellcheck="false" aria-label="Seu link exclusivo de indicação">
-                <button class="btn btn--lime btn--sm" type="button" id="aff-copy-link">Copiar link</button>
+            <div id="aff-auth" hidden>
+              <div class="aff-tabs" role="tablist" aria-label="Acesso de afiliado">
+                <button class="aff-tab is-active" type="button" role="tab" id="aff-tab-login" aria-selected="true">Entrar</button>
+                <button class="aff-tab" type="button" role="tab" id="aff-tab-signup" aria-selected="false">Criar conta grátis</button>
               </div>
-              <p class="aff-muted">Quem abrir esse link já entra com teu código preenchido e o desconto de <strong>R$ 14,99</strong> no Pix.</p>
-              <div class="aff-code-bar">
-                <span>Teu código: <strong id="aff-code">—</strong></span>
-                <button class="btn btn--dark btn--xs" type="button" id="aff-copy-code">Copiar código</button>
-              </div>
-            </div>
 
-            <div class="aff-stats">
-              <div class="ref-stat"><b id="aff-count">0</b><span>Indicações confirmadas</span></div>
-              <div class="ref-stat"><b id="aff-days">0</b><span>Dias grátis ganhos</span></div>
-              <div class="ref-stat ref-stat--money"><b id="aff-receivable">R$ 0</b><span>R$ a receber</span></div>
-            </div>
-            <p class="aff-muted" id="aff-days-note"></p>
-
-            <div class="aff-section">
-              <h4>Pedir pra receber / Chamar no Discord</h4>
-              <p class="aff-muted">Quando tiver saldo, registra teu pedido aqui e chama o <strong>gustamalandrex</strong> no Discord.</p>
-              <form id="aff-payout-form" class="stack-form" novalidate>
-                <input class="field-input" id="aff-payout-note" type="text" maxlength="200" placeholder="Seu Discord ou chave Pix (opcional)">
-                <div class="aff-payout-actions">
-                  <button class="btn btn--lime btn--sm" type="submit" id="aff-payout-btn">Pedir pra receber</button>
-                  <button class="btn btn--dark btn--xs" type="button" id="aff-copy-discord">Copiar gustamalandrex</button>
-                </div>
-                <p class="form-msg" id="aff-payout-msg" role="status" aria-live="polite"></p>
+              <form id="aff-login-form" class="stack-form" novalidate>
+                <label class="field-label" for="aff-login-email">E-mail</label>
+                <input class="field-input" id="aff-login-email" type="email" maxlength="120" autocomplete="email" placeholder="seu@email.com" required>
+                <label class="field-label" for="aff-login-pass">Senha</label>
+                <input class="field-input" id="aff-login-pass" type="password" maxlength="128" autocomplete="current-password" placeholder="Sua senha" required>
+                <button class="btn btn--lime" type="submit">Entrar no painel</button>
+                <p class="form-msg" id="aff-login-msg" role="status" aria-live="polite"></p>
               </form>
-              <div class="aff-payout-list" id="aff-payout-list"></div>
+
+              <form id="aff-signup-form" class="stack-form" hidden novalidate>
+                <label class="field-label" for="aff-signup-name">Seu nome ou apelido</label>
+                <input class="field-input" id="aff-signup-name" type="text" maxlength="60" autocomplete="name" placeholder="Ex: Lucas RP" required>
+                <label class="field-label" for="aff-signup-email">E-mail (usado pra entrar)</label>
+                <input class="field-input" id="aff-signup-email" type="email" maxlength="120" autocomplete="email" placeholder="seu@email.com" required>
+                <label class="field-label" for="aff-signup-pass">Crie uma senha (mínimo 6 caracteres)</label>
+                <input class="field-input" id="aff-signup-pass" type="password" maxlength="128" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required>
+                <label class="field-label" for="aff-signup-pix">Chave Pix pra receber (opcional)</label>
+                <input class="field-input" id="aff-signup-pix" type="text" maxlength="120" autocomplete="off" placeholder="CPF, e-mail, telefone ou chave aleatória">
+                <button class="btn btn--lime" type="submit">Criar conta e entrar</button>
+                <p class="form-msg" id="aff-signup-msg" role="status" aria-live="polite"></p>
+              </form>
             </div>
 
-            <div class="aff-section" id="aff-templates">
-              <h4>Mensagens prontas pra divulgar</h4>
-              <p class="aff-muted">Já preenchidas com teu link e teu código — só copiar e mandar pra galera!</p>
-              <div class="aff-templates-list" id="aff-templates-list"></div>
+            <div id="aff-dash" hidden>
+              <div class="aff-dash__head">
+                <div>
+                  <span class="sticker sticker--lime">PAINEL DO AFILIADO</span>
+                  <h3 class="aff-card__title">Salve, <span id="aff-name">Afiliado</span>!</h3>
+                </div>
+                <div class="aff-dash__btns">
+                  <button class="btn btn--dark btn--xs" type="button" id="aff-refresh">Atualizar</button>
+                  <button class="btn btn--dark btn--xs" type="button" id="aff-logout">Sair</button>
+                </div>
+              </div>
+
+              <div class="aff-share">
+                <label class="field-label" for="aff-link">Teu link exclusivo de indicação</label>
+                <div class="aff-share__row">
+                  <input class="field-input" id="aff-link" type="text" readonly spellcheck="false" aria-label="Seu link exclusivo de indicação">
+                  <button class="btn btn--lime btn--sm" type="button" id="aff-copy-link">Copiar link</button>
+                </div>
+                <p class="aff-muted">Quem abrir esse link já entra com teu código preenchido e o desconto de <strong>R$ 14,99</strong> no Pix.</p>
+                <div class="aff-code-bar">
+                  <span>Teu código: <strong id="aff-code">—</strong></span>
+                  <button class="btn btn--dark btn--xs" type="button" id="aff-copy-code">Copiar código</button>
+                </div>
+              </div>
+
+              <div class="aff-stats">
+                <div class="ref-stat"><b id="aff-count">0</b><span>Indicações confirmadas</span></div>
+                <div class="ref-stat"><b id="aff-days">0</b><span>Dias grátis ganhos</span></div>
+                <div class="ref-stat ref-stat--money"><b id="aff-receivable">R$ 0</b><span>R$ a receber</span></div>
+              </div>
+              <p class="aff-muted" id="aff-days-note"></p>
+
+              <div class="aff-section">
+                <h4>Pedir pra receber / Chamar no Discord</h4>
+                <p class="aff-muted">Quando tiver saldo, registra teu pedido aqui e chama o <strong>gustamalandrex</strong> no Discord.</p>
+                <form id="aff-payout-form" class="stack-form" novalidate>
+                  <input class="field-input" id="aff-payout-note" type="text" maxlength="200" placeholder="Seu Discord ou chave Pix (opcional)">
+                  <div class="aff-payout-actions">
+                    <button class="btn btn--lime btn--sm" type="submit" id="aff-payout-btn">Pedir pra receber</button>
+                    <button class="btn btn--dark btn--xs" type="button" id="aff-copy-discord">Copiar gustamalandrex</button>
+                  </div>
+                  <p class="form-msg" id="aff-payout-msg" role="status" aria-live="polite"></p>
+                </form>
+                <div class="aff-payout-list" id="aff-payout-list"></div>
+              </div>
+
+              <div class="aff-section" id="aff-templates">
+                <h4>Mensagens prontas pra divulgar</h4>
+                <p class="aff-muted">Já preenchidas com teu link e teu código — só copiar e mandar pra galera!</p>
+                <div class="aff-templates-list" id="aff-templates-list"></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== DEPOIMENTOS REAIS (AO VIVO) ==================== -->
-    <section class="section section--alt" id="depoimentos" aria-labelledby="depo-title">
-      <div class="container">
-        <div class="section__head">
+    <!-- ==================== ABA 9: AVALIAÇÕES REAIS (AO VIVO) ==================== -->
+    <section class="tab-panel section section--alt" id="depoimentos" role="tabpanel" aria-labelledby="tab-depoimentos" hidden>
+      <div class="container tab-panel__inner">
+        <div class="section__head section__head--tight">
           <span class="sticker">PAPO RETO DE QUEM USA</span>
           <h2 id="depo-title">Avaliações reais</h2>
           <p class="section__sub">Aqui só entra o que cliente falou de verdade — nada inventado.</p>
         </div>
 
         <div class="depo-layout">
-          <form class="comic-card stack-form" id="depo-form" novalidate>
+          <form class="comic-card stack-form depo-form" id="depo-form" novalidate>
             <h3>Deixa tua avaliação</h3>
             <p class="aff-muted">Já usa o Magnata Optimizer? Conta pra rapaziada o que tu achou.</p>
 
@@ -675,7 +710,7 @@
             </div>
 
             <label class="field-label" for="depo-comment">Teu comentário</label>
-            <textarea class="field-input field-textarea" id="depo-comment" name="comment" maxlength="300" rows="3" placeholder="O que tu achou do Magnata Optimizer?" required></textarea>
+            <textarea class="field-input field-textarea" id="depo-comment" name="comment" maxlength="300" rows="2" placeholder="O que tu achou do Magnata Optimizer?" required></textarea>
             <p class="depo-count"><span id="depo-count">0</span>/300</p>
 
             <div class="depo-hp" aria-hidden="true"><label>Não preencha<input type="text" id="depo-website" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -686,7 +721,7 @@
 
           <div class="depo-list-wrap">
             <h3 class="depo-list__title">O que a galera mandou</h3>
-            <div class="depo-grid" id="depo-grid" aria-live="polite">
+            <div class="depo-grid inner-scroll" id="depo-grid" aria-live="polite">
               <article class="comic-card depo-card">
                 <blockquote class="depo-card__text">“Melhorou”</blockquote>
                 <p class="depo-card__name">BOB MARLEY</p>
@@ -698,9 +733,9 @@
       </div>
     </section>
 
-    <!-- ==================== DÚVIDAS FREQUENTES (FAQ) ==================== -->
-    <section class="section" id="faq" aria-labelledby="faq-title">
-      <div class="container">
+    <!-- ==================== ABA 10: DÚVIDAS FREQUENTES (FAQ) ==================== -->
+    <section class="tab-panel section halftone-bg-soft" id="faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+      <div class="container tab-panel__inner">
         <div class="section__head">
           <span class="sticker sticker--lime">TIRA-DÚVIDAS</span>
           <h2 id="faq-title">Perguntas que a galera sempre faz</h2>
@@ -741,23 +776,25 @@
       </div>
     </section>
 
-    <!-- ==================== NOVIDADES / CHANGELOG (#recursos-novos) ==================== -->
-    <section class="section section--alt halftone-bg-soft" id="recursos-novos" aria-labelledby="novos-title">
-      <div class="container">
-        <div class="section__head">
-          <span class="sticker sticker--hot">ATUALIZAÇÕES · AUTO-UPDATE</span>
-          <h2 id="novos-title">Novidades e histórico de versões</h2>
-          <p class="section__sub">O app tá sempre evoluindo e atualiza sozinho quando tu abre. Confere o que chegou nas últimas versões:</p>
+    <!-- ==================== ABA 11: NOVIDADES / CHANGELOG ==================== -->
+    <section class="tab-panel section section--alt halftone-bg-soft" id="recursos-novos" role="tabpanel" aria-labelledby="tab-recursos-novos" hidden>
+      <div class="container tab-panel__inner">
+        <div class="nov-top">
+          <div class="section__head section__head--tight">
+            <span class="sticker sticker--hot">ATUALIZAÇÕES · AUTO-UPDATE</span>
+            <h2 id="novos-title">Novidades e histórico de versões</h2>
+            <p class="section__sub">O app tá sempre evoluindo e atualiza sozinho quando tu abre. Confere o que chegou nas últimas versões:</p>
+          </div>
+          <div class="wide-banner">
+            <picture>
+              <source srcset="assets/banner-esticado.webp" type="image/webp">
+              <img src="assets/banner-esticado.jpg" alt="Banner largo Magnata Optimizer com mascote, PC gamer e logotipo M com foguete" width="1280" height="300" loading="lazy">
+            </picture>
+          </div>
         </div>
 
-        <div class="wide-banner">
-          <picture>
-            <source srcset="assets/banner-esticado.webp" type="image/webp">
-            <img src="assets/banner-esticado.jpg" alt="Banner largo Magnata Optimizer com mascote, PC gamer e logotipo M com foguete" width="1280" height="300" loading="lazy">
-          </picture>
-        </div>
-
-        <div class="changelog-grid">
+        <div class="changelog-scroll inner-scroll">
+          <div class="changelog-grid">
           <article class="comic-card comic-card--lime changelog-card">
             <span class="novo-badge">v1.11.22 · Novo</span>
             <h3>O que chegou na versão 1.11.22</h3>
@@ -1010,51 +1047,27 @@
           </article>
           </div>
         </details>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ==================== RODAPÉ ==================== -->
+  <!-- ==================== RODAPÉ COMPACTO ==================== -->
   <footer class="footer">
-    <div class="container footer__inner">
-      <div class="footer__top">
-        <a class="brand" href="#topo" aria-label="Magnata Optimizer — voltar pro topo">
-          <picture>
-            <source srcset="assets/icon-256.webp" type="image/webp">
-            <img class="brand__logo" src="assets/logo-256.png" alt="Ícone Magnata Optimizer" width="40" height="40" loading="lazy">
-          </picture>
-          <span class="brand__text">
-            <strong>MAGNATA</strong>
-            <span>OPTIMIZER</span>
-          </span>
-        </a>
-
-        <nav class="footer__links" aria-label="Links do rodapé">
-          <a href="#perfis">Perfis</a>
-          <a href="#recursos">Recursos</a>
-          <a href="#hud-mira">HUD &amp; Mira</a>
-          <a href="#como-instalar">Instalar</a>
-          <a href="#download">Download</a>
-          <a href="#comprar">Comprar key</a>
-          <a href="#indique">Afiliados</a>
-          <a href="#depoimentos">Avaliações</a>
-        <a href="#faq">Dúvidas</a>
-          <a href="#recursos-novos">Novidades</a>
-          <a href="https://discord.gg/R8ThqGhSg" target="_blank" rel="noopener noreferrer">Discord Tudo Por KK</a>
-        </nav>
-      </div>
-
-      <div class="footer__bottom">
-        <p class="footer__copy">© 2027 Magnata Optimizer. Todos os direitos reservados.</p>
-        <p class="footer__disclaimer">Feito pra quem joga MTA:SA e GTA RP. Projeto independente — sem afiliação, patrocínio ou endosso da Rockstar Games, Take-Two Interactive ou da equipe do Multi Theft Auto (MTA).</p>
+    <div class="container footer__bar">
+      <p class="footer__copy">© 2027 <strong>Magnata Optimizer</strong> · Projeto independente — sem afiliação com Rockstar Games, Take-Two ou equipe do MTA.</p>
+      <div class="footer__right">
+        <a href="#comprar">Comprar key</a>
+        <a href="#indique">Afiliados</a>
+        <a href="https://discord.gg/R8ThqGhSg" target="_blank" rel="noopener noreferrer">Discord Tudo Por KK</a>
       </div>
     </div>
   </footer>
 
-  <script src="script.js?v=20270102b" defer></script>
-  <script src="pix.js?v=20270102b" defer></script>
-  <script src="reviews.js?v=20270102b" defer></script>
-  <script src="affiliate.js?v=20270102b" defer></script>
+  <script src="script.js?v=20270102c" defer></script>
+  <script src="pix.js?v=20270102c" defer></script>
+  <script src="reviews.js?v=20270102c" defer></script>
+  <script src="affiliate.js?v=20270102c" defer></script>
 </body>
 </html>

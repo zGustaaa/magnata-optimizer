@@ -127,23 +127,54 @@
     } catch (_) { return null; }
   }
 
+  var lastTickAudio = -Infinity;
+  var tickNoiseBuffer = null;
+  var lastPointerTick = -Infinity;
+
   function playTick(speedNorm) {
     var ac = getAudioCtx();
     if (!ac) return;
     try {
+      var wall = performance.now();
+      if (wall - lastTickAudio < 55) return;
+      lastTickAudio = wall;
       var now = ac.currentTime;
+      var speed = Math.min(1, Math.max(0, speedNorm || 0));
+
+      if (!tickNoiseBuffer || tickNoiseBuffer.sampleRate !== ac.sampleRate) {
+        var length = Math.max(1, Math.floor(ac.sampleRate * 0.025));
+        tickNoiseBuffer = ac.createBuffer(1, length, ac.sampleRate);
+        var data = tickNoiseBuffer.getChannelData(0);
+        for (var i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+      }
+      var noise = ac.createBufferSource();
+      var filter = ac.createBiquadFilter();
+      var noiseGain = ac.createGain();
+      noise.buffer = tickNoiseBuffer;
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(2400 + speed * 600, now);
+      filter.Q.setValueAtTime(1.2, now);
+      noiseGain.gain.setValueAtTime(0.0001, now);
+      noiseGain.gain.exponentialRampToValueAtTime(speed > 0.6 ? 0.11 : 0.16, now + 0.002);
+      noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.023);
+      noise.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(ac.destination);
+      noise.start(now);
+      noise.stop(now + 0.025);
+
       var osc = ac.createOscillator();
       var gain = ac.createGain();
       osc.type = "triangle";
-      var baseFreq = 520 + Math.min(1, Math.max(0, speedNorm || 0)) * 380;
-      osc.frequency.setValueAtTime(baseFreq, now);
-      osc.frequency.exponentialRampToValueAtTime(170, now + 0.032);
-      gain.gain.setValueAtTime(0.085, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
+      osc.frequency.setValueAtTime(780 + speed * 300, now);
+      osc.frequency.exponentialRampToValueAtTime(210, now + 0.025);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.065, now + 0.002);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
       osc.connect(gain);
       gain.connect(ac.destination);
       osc.start(now);
-      osc.stop(now + 0.04);
+      osc.stop(now + 0.032);
     } catch (_) {}
   }
 
@@ -184,6 +215,19 @@
     pointerEl.classList.remove("is-tick");
     void pointerEl.offsetWidth;
     pointerEl.classList.add("is-tick");
+  }
+
+  function updatePointerFlick(now) {
+    if (!pointerEl) return;
+    var elapsed = now - lastPointerTick;
+    var deg = 0;
+    if (elapsed >= 0 && elapsed < 180) {
+      var q = elapsed / 180;
+      deg = -16 * Math.exp(-4 * q) * Math.cos(q * Math.PI * 1.5) * (1 - q);
+      pointerEl.style.transform = "translateX(-50%) rotate(" + deg.toFixed(2) + "deg)";
+    } else if (pointerEl.style.transform) {
+      pointerEl.style.transform = "";
+    }
   }
 
   function triggerPointerLand() {
@@ -856,29 +900,34 @@
     var delta = targetMod - currentMod;
     if (delta < 0) delta += Math.PI * 2;
 
-    var reduced = prefersReducedMotion();
-    // O giro é o principal da roleta: mesmo com os efeitos do Windows desativados,
-    // a roda dá várias voltas, só que um pouco mais curta.
-    var totalSpin = Math.PI * 2 * (reduced ? 4 : 6) + delta;
-    var duration = reduced ? 4500 : 5400;
+    // Mesmo giro com ou sem redução de movimento: 9 voltas e uma longa frenagem.
+    var totalSpin = Math.PI * 2 * 9 + delta;
+    var duration = 7800;
     var t0 = performance.now();
     var lastSepIdx = Math.floor(startAngle / arc);
     var finished = false;
+    lastPointerTick = -Infinity;
+    if (pointerEl) {
+      pointerEl.classList.remove("is-tick", "is-landed");
+      pointerEl.style.transform = "";
+      pointerEl.classList.add("is-spin-flicking");
+    }
 
     function frame(now) {
       if (finished) return;
       var p = Math.max(0, Math.min(1, (now - t0) / duration));
-      // Desacelera suavemente até parar.
-      var eased = 1 - Math.pow(1 - p, 3);
-      currentAngle = startAngle + totalSpin * eased;
+      // Saída rápida e frenagem progressiva, passando devagar pelas últimas fatias.
+      var rest = 1 - p;
+      var remaining = 0.75 * Math.pow(rest, 4) + 0.25 * Math.pow(rest, 1.65);
+      currentAngle = startAngle + totalSpin * (1 - remaining);
 
       var sepIdx = Math.floor(currentAngle / arc);
       if (sepIdx !== lastSepIdx) {
         lastSepIdx = sepIdx;
         playTick(1 - p);
-        triggerPointerTick();
+        lastPointerTick = now;
       }
-
+      updatePointerFlick(now);
       drawWheel(currentAngle, now);
       if (p < 1) {
         requestAnimationFrame(frame);
@@ -887,6 +936,10 @@
         clearTimeout(fallbackTimer);
         currentAngle = startAngle + totalSpin;
         spinning = false;
+        if (pointerEl) {
+          pointerEl.style.transform = "";
+          pointerEl.classList.remove("is-spin-flicking");
+        }
         winHighlightSlice = sliceIdx;
         winFlashUntil = performance.now() + 2600;
         if (wheelWrap) {
@@ -1199,6 +1252,7 @@
   if (goBtn) {
     goBtn.addEventListener("click", function () {
       if (!activeOrder || spinning) return;
+      getAudioCtx();
       goBtn.disabled = true;
       goBtn.textContent = "Girando...";
       setMsg(readyMsg, "Conferindo teu pagamento...", "");
@@ -1324,6 +1378,7 @@
     freeApplyBtn.addEventListener("click", function () {
       var code = freeCodeInput ? freeCodeInput.value.trim().toUpperCase() : "";
       var name = nameInput ? nameInput.value.replace(/\s+/g, " ").trim() : "";
+      getAudioCtx();
       if (!code) {
         setMsg(formMsg, "Coloca teu código de giro grátis (ex: GIRO-XXXX-XXXX).", "err");
         if (freeCodeInput) freeCodeInput.focus();

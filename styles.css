@@ -1888,3 +1888,7 @@ kbd {
   background-repeat: no-repeat;
   background-attachment: scroll;
 }
+
+.roleta-pointer.is-spin-flicking {
+  animation: none !important;
+}
